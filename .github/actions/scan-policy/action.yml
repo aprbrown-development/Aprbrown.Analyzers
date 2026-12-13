@@ -1,0 +1,33 @@
+name: Scan policy
+description: >-
+  Lists osv-scanner's findings and the repo's Exceptions in the job summary, and
+  fails on a known malicious package, a CRITICAL or HIGH vulnerability with a
+  fixed version, or an Exception without a reason and an expiry.
+
+inputs:
+  results:
+    description: osv-scanner's JSON results.
+    required: true
+  osv-config:
+    description: osv-scanner's Exception file; one that doesn't exist means no Exceptions.
+    default: osv-scanner.toml
+  trivy-ignore:
+    description: Trivy's Exception file; one that doesn't exist means no Exceptions.
+    default: .trivyignore.yaml
+
+runs:
+  using: composite
+  steps:
+    - name: Apply the Scan's policy
+      # An explicit bash runs with pipefail, so tee keeps the script's exit code.
+      shell: bash
+      env:
+        RESULTS: ${{ inputs.results }}
+        OSV_CONFIG: ${{ inputs.osv-config }}
+        TRIVY_IGNORE: ${{ inputs.trivy-ignore }}
+      run: >-
+        python3 "$GITHUB_ACTION_PATH/scan_policy.py"
+        --results "$RESULTS"
+        --osv-config "$OSV_CONFIG"
+        --trivy-ignore "$TRIVY_IGNORE"
+        | tee -a "$GITHUB_STEP_SUMMARY"
