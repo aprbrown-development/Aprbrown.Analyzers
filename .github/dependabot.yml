@@ -1,15 +1,38 @@
 version: 2
 updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+      exclude:
+        - aprbrown-development/Standards
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
   - package-ecosystem: nuget
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+      exclude:
+        - Aprbrown.Analyzers
     allow:
-      - dependency-name: Aprbrown.Analyzers
-      - dependency-name: Meziantou.Analyzer
-      - dependency-name: StyleCop.Analyzers
+      - dependency-type: all
+    ignore:
+      - dependency-name: Microsoft.CodeAnalysis.CSharp
+      - dependency-name: Microsoft.CodeAnalysis.CSharp.Workspaces
     groups:
       vendor-analyzers:
         patterns:
           - Meziantou.Analyzer
           - StyleCop.Analyzers
+      nuget:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - Aprbrown.Analyzers
