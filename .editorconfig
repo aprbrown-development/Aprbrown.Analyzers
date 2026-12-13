@@ -8,6 +8,29 @@
 
 root = true
 
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,csx,csproj,props,targets,py}]
+indent_size = 4
+
+[*.{md,markdown}]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
+
+[*.{cmd,bat}]
+end_of_line = crlf
+
+[*.{csproj,props,targets}]
+indent_size = 2
+
 [*.cs]
 
 # --- Restoring the analyzer-authoring safety net -----------------------------------------------
