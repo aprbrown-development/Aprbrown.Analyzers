@@ -11,7 +11,8 @@
 #   scripts/deploy.sh
 #
 # Rerunning is safe. A tag already on origin at main's commit is resumed rather than refused, so a
-# run that timed out waiting for the approval click picks up where it stopped.
+# run that timed out waiting for the approval click or the nuget.org listing picks up where it
+# stopped, even once the version is listed.
 
 set -euo pipefail
 
@@ -52,7 +53,6 @@ published() {
   curl -fsS "https://api.nuget.org/v3-flatcontainer/$PACKAGE_ID/index.json" \
     | grep -qF "\"$version\""
 }
-published && fail "$version is already on nuget.org; author the next CHANGELOG.md section first"
 
 ./scripts/verify-release.sh "$version"
 
@@ -64,6 +64,7 @@ if [[ -n $tagged && $tagged != "$commit" ]]; then
 fi
 
 if [[ -z $tagged ]]; then
+  published && fail "$version is already on nuget.org; author the next CHANGELOG.md section first"
   # A person at a terminal confirms the push here. Under /deploy, typing the command was the go-ahead,
   # and there is no terminal to answer.
   if [[ -t 0 ]]; then
