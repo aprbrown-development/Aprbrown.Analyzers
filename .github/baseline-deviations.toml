@@ -1,0 +1,8 @@
+[[deviations]]
+file = ".github/workflows/ci.yml"
+rule = "markdown paths-ignore"
+reason = """\
+Markdown is a build input here: AnalyzerReleases.Shipped.md and AnalyzerReleases.Unshipped.md are \
+AdditionalFiles of the analyzer, docs/consuming.md is packed as the package README and read by the \
+tests, and the release-gate tests read CHANGELOG.md.\
+"""
