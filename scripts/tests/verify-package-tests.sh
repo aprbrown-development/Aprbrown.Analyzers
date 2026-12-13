@@ -105,14 +105,14 @@ GOOD_README="$REPO_ROOT/docs/consuming.md"
 
 # Every entry the packed-file list names, so a case can add one too many or swap one entry's
 # content and be refused for exactly that.
-ALLOWLISTED=(
-  'Aprbrown.Analyzers.nuspec='"$NUSPEC"
+ALLOWLISTED_EXCEPT_NUSPEC=(
   'analyzers/dotnet/cs/Aprbrown.Analyzers.dll='"$STUB"
   'analyzers/dotnet/cs/Aprbrown.Analyzers.CodeFixes.dll='"$STUB"
   'build/Aprbrown.Analyzers.globalconfig='"$STUB"
   'build/Aprbrown.Analyzers.props='"$STUB"
   'build/Aprbrown.Analyzers.targets='"$STUB"
 )
+ALLOWLISTED=('Aprbrown.Analyzers.nuspec='"$NUSPEC" "${ALLOWLISTED_EXCEPT_NUSPEC[@]}")
 
 # --- the allowlist ------------------------------------------------------------------------------
 # A pack glob that quietly widens. Nothing downstream of the allowlist would notice an extra file,
@@ -133,7 +133,7 @@ assert_vendor_dependencies_refused() {
   make_nuspec "$case_dir/Aprbrown.Analyzers.nuspec" "$@"
   make_nupkg "$case_dir/case.nupkg" \
     "Aprbrown.Analyzers.nuspec=$case_dir/Aprbrown.Analyzers.nuspec" \
-    "${ALLOWLISTED[@]:1}" "README.md=$GOOD_README"
+    "${ALLOWLISTED_EXCEPT_NUSPEC[@]}" "README.md=$GOOD_README"
   assert_refused "$want_message" "$name" "$case_dir/case.nupkg"
 }
 

@@ -14,7 +14,7 @@ version fight at adoption: `EveIndustryTools` pinned a different Meziantou versi
 In practice, that left Dependabot raising vendor bumps in every repository of the fleet, and they
 went red. The seal held: no rule outside the shipped config fired anywhere. Every analyzer failure
 was a detection change in a rule the house ruleset enables. StyleCop 1.2.0-beta.556 → 1.3.180
-extended `SA1202`–`SA1204` to records. A repository therefore met upstream changes at whatever moment
+extended `SA1202`–`SA1204` to records. A repository therefore met vendor changes at whatever moment
 Dependabot chose, often bundled with unrelated packages whose own failures (`CS1705`, `NU1004`) hid
 the cause.
 
@@ -58,4 +58,5 @@ the cause.
   config. Vendor defaults then fire unsealed: loud, not silent.
 - `src/Aprbrown.Analyzers`, which builds against the published package one release behind, takes its
   vendor analyzers from that package. Every other project here references them directly at the pinned
-  versions.
+  versions. Until that pin reaches the first release carrying them, the analyzer project runs no vendor
+  rules.

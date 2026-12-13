@@ -152,9 +152,10 @@ info "package contents match the §4.2 allowlist"
 # rules in the shipped config get an assembly to bind to. An exact range keeps the vendor version
 # the one this release names; an exclude attribute, which pack writes for any private asset, would
 # keep the analyzers out of the consumer's compiler while restore still succeeds.
+VENDOR_ANALYZERS=(Meziantou.Analyzer StyleCop.Analyzers)
 DEPENDENCIES="$(grep -oE '<dependency [^>]*>' "$NUSPEC" | LC_ALL=C sort || true)"
 DEPENDENCY_IDS="$(sed -nE 's/.* id="([^"]*)".*/\1/p' <<< "$DEPENDENCIES" | tr '\n' ' ')"
-[ "$DEPENDENCY_IDS" = "Meziantou.Analyzer StyleCop.Analyzers " ] \
+[ "$DEPENDENCY_IDS" = "${VENDOR_ANALYZERS[*]} " ] \
   || fail "the package should depend on exactly Meziantou.Analyzer and StyleCop.Analyzers; found: ${DEPENDENCY_IDS:-none}"
 while IFS= read -r dependency; do
   grep -qE ' version="\[[^],]+\]"' <<< "$dependency" \
@@ -373,8 +374,7 @@ set -e
 check_diagnostics "$SEVERITY_LOG" "without TreatWarningsAsErrors"
 info "the fixture raised exactly its declared diagnostics, each at the severity it ships at"
 
-# The comparison above already fails on an SA0001, which no marker can declare. Named here because
-# it is the one diagnostic the shipped config names only to silence, and the blanket cannot.
+# The comparison above would already fail on it; this names the cause.
 if grep -q 'SA0001' "$BUILD_LOG" "$SEVERITY_LOG"; then
   fail "SA0001 reached the fixture build; the shipped config should silence it"
 fi
@@ -394,7 +394,7 @@ cat > "$DROP_TARGETS" <<'EOF'
   </Target>
 </Project>
 EOF
-for vendor in Meziantou.Analyzer StyleCop.Analyzers; do
+for vendor in "${VENDOR_ANALYZERS[@]}"; do
   GUARD_LOG="$WORK/guard-$vendor.log"
   set +e
   dotnet build "$FIXTURE" --no-restore \

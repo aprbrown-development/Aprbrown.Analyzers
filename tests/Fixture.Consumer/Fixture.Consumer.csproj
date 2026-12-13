@@ -21,8 +21,8 @@
 
   <ItemGroup>
     <!--
-      The only reference, as in docs/consuming.md: Meziantou.Analyzer and StyleCop.Analyzers arrive
-      as the package's own dependencies. Kettle.cs and Ordering.cs fire only if they do, and the
+      The only reference: Meziantou.Analyzer and StyleCop.Analyzers arrive as the package's own
+      dependencies. Kettle.cs and Ordering.cs fire only if they do, and the
       fixture generates no documentation file, so SA0001 stays silent only if the shipped config
       reaches it.
     -->

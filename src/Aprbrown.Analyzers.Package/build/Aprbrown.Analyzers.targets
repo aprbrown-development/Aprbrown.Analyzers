@@ -1,13 +1,7 @@
 <Project>
   <!--
-    Imported automatically for any project that references the Aprbrown.Analyzers package
-    (NuGet build/<PackageId>.targets convention).
-
-    The package carries Meziantou.Analyzer and StyleCop.Analyzers as dependencies, and the shipped
-    config enumerates their rules. A restore can still leave one out of the compilation: NuGet's
-    resolver drops an exact-pinned dependency without a warning when central transitive pinning sets
-    a higher version, and an ExcludeAssets on the package reference drops both. Either way the build
-    stays green while every rule of that vendor is unenforced, so this fails it instead.
+    A restore can leave a vendor analyzer out of the compilation without a warning: NuGet's resolver
+    drops an exact-pinned dependency when central transitive pinning sets a higher version.
   -->
   <Target Name="AprbrownAnalyzersRequireVendorAnalyzers" BeforeTargets="CoreCompile">
     <ItemGroup>
