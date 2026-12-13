@@ -62,8 +62,19 @@ class Finding:
         return self.severity == MALICIOUS or (self.severity in FAILING_SEVERITIES and bool(self.fixed_versions))
 
 
+class ExpiringException:
+    """An Exception that applies until its ``expiry``, which a subclass provides."""
+
+    expiry: object
+
+    def in_force(self, today):
+        """Whether the Exception still applies on ``today``: its expiry is a date after it."""
+        expiry = _as_date(self.expiry)
+        return expiry is not None and expiry > today
+
+
 @dataclass(frozen=True)
-class ExceptionEntry:
+class ExceptionEntry(ExpiringException):
     """One Exception as its file states it: the expiry is a date only once it parses as one."""
 
     file: ExceptionFile
@@ -82,18 +93,17 @@ class ExceptionEntry:
         elif _as_date(self.expiry) is None:
             yield f"`{self.id}` has an `{self.file.expiry_key}` that isn't a date: `{self.expiry}`."
 
-    def in_force(self, today):
-        """Whether the Exception still applies on ``today``: its expiry is a date after it."""
-        expiry = _as_date(self.expiry)
-        return expiry is not None and expiry > today
-
 
 @dataclass(frozen=True)
-class PackageOverrideException:
-    """An ``osv-scanner.toml`` package override that hides every finding of a package, which is never valid."""
+class PackageOverrideException(ExpiringException):
+    """An ``osv-scanner.toml`` package override that hides every finding of a package, which is never valid.
+
+    It has no expiry, so it is never in force.
+    """
 
     package: str
     file: ExceptionFile = OSV_CONFIG
+    expiry: None = None
 
     def problems(self):
         """Yield the one problem such an override always has."""
@@ -101,10 +111,6 @@ class PackageOverrideException:
             f"the `PackageOverrides` entry for `{self.package}` ignores the package's findings outright; "
             "give each finding its own `IgnoredVulns` Exception instead."
         )
-
-    def in_force(self, today):
-        """Never: the Scan doesn't accept the override."""
-        return False
 
 
 def evaluate(results, osv_config, trivy_ignore, today, root=""):
@@ -118,7 +124,8 @@ def evaluate(results, osv_config, trivy_ignore, today, root=""):
     known malicious package can't be one.
 
     Args:
-        results: osv-scanner's ``--format json`` output, decoded.
+        results: osv-scanner's ``--format json --all-packages`` output,
+            decoded, which lists every lockfile scanned, clean ones included.
         osv_config: ``osv-scanner.toml``, decoded by ``tomllib``; empty when absent.
         trivy_ignore: Text of ``.trivyignore.yaml``; empty when absent.
         today: The date Exceptions' expiries are compared against.
@@ -144,6 +151,8 @@ def evaluate(results, osv_config, trivy_ignore, today, root=""):
         lines += [f"**{_count(problems, 'invalid Exception')}:**", "", *problems, ""]
     if not sources:
         lines += ["No lockfiles found, so nothing was scanned.", ""]
+    elif not findings:
+        lines += [f"Scanned {_count(sources, 'lockfile')}; no vulnerabilities found.", ""]
     if failing:
         verb = "fails" if len(failing) == 1 else "fail"
         lines += _findings_table(f"**{_count(failing, 'finding')} {verb} the Scan.**", failing)
@@ -185,31 +194,60 @@ def _yaml_section_entries(text, section):
     entries = []
     in_section = False
     key_indent = None
+    for number, indent, content in _yaml_content_lines(text):
+        if indent == 0 and not content.startswith("- "):
+            in_section = _opens_block_section(number, content, section)
+        elif in_section:
+            key_indent = _read_entry_line(entries, number, indent, content, key_indent, section)
+    return entries
+
+
+def _yaml_content_lines(text):
+    """Yield each line that isn't blank or a comment as its 1-based number, its indent and its stripped content."""
     for number, raw in enumerate(text.splitlines(), start=1):
         line = raw.rstrip()
-        stripped = line.lstrip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        indent = len(line) - len(stripped)
-        if indent == 0 and not stripped.startswith("- "):
-            key, _, value = stripped.partition(":")
-            in_section = key.strip() == section
-            if in_section and _scalar(value) not in ("", "[]"):
-                raise ValueError(f"line {number}: write `{section}` as a block list")
-            continue
-        if not in_section:
-            continue
-        if stripped.startswith("- ") and (key_indent is None or indent < key_indent):
-            stripped = stripped[2:].lstrip()
-            key_indent = len(line) - len(stripped)
-            entries.append({})
-        elif indent != key_indent:
-            continue
-        key, separator, value = stripped.partition(":")
-        if not separator or not entries or key.startswith(("{", "[")):
-            raise ValueError(f"line {number}: unsupported YAML in `{section}`: {stripped}")
-        entries[-1][key.strip()] = _scalar(value)
-    return entries
+        content = line.lstrip()
+        if content and not content.startswith("#"):
+            yield number, len(line) - len(content), content
+
+
+def _opens_block_section(number, content, section):
+    """Whether a top-level key line opens ``section``.
+
+    Raises:
+        ValueError: It opens ``section`` with a value on the same line other than ``[]``.
+    """
+    key, _, value = content.partition(":")
+    if key.strip() != section:
+        return False
+    if _scalar(value) not in ("", "[]"):
+        raise ValueError(f"line {number}: write `{section}` as a block list")
+    return True
+
+
+def _read_entry_line(entries, number, indent, content, key_indent, section):
+    """Add one line of ``section`` to ``entries``: a ``- key: value`` starts an entry, a ``key: value`` at its keys' indent extends it.
+
+    Lines indented deeper than the entry's keys, such as a nested ``paths`` list, are skipped.
+
+    Returns:
+        The indent of the current entry's keys.
+
+    Raises:
+        ValueError: The line is neither a ``key: value`` nor the start of an entry, or uses flow style.
+    """
+    if content.startswith("- ") and (key_indent is None or indent < key_indent):
+        item = content[2:].lstrip()
+        key_indent = indent + len(content) - len(item)
+        content = item
+        entries.append({})
+    elif indent != key_indent:
+        return key_indent
+    key, separator, value = content.partition(":")
+    if not separator or not entries or key.startswith(("{", "[")):
+        raise ValueError(f"line {number}: unsupported YAML in `{section}`: {content}")
+    entries[-1][key.strip()] = _scalar(value)
+    return key_indent
 
 
 def _scalar(value):
@@ -220,6 +258,8 @@ def _scalar(value):
 
 
 def _as_date(value):
+    if value is None:
+        return None
     if isinstance(value, datetime.datetime):
         return value.date()
     if isinstance(value, datetime.date):

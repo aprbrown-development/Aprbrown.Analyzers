@@ -27,15 +27,19 @@ def package(vulns, max_severity="", name="Newtonsoft.Json", version="12.0.3", ec
         {"ids": [v["id"]], "aliases": [v["id"], *v["aliases"]], "max_severity": max_severity}
         for v in vulns
     ]
-    return {
-        "package": {"name": name, "version": version, "ecosystem": ecosystem},
-        "vulnerabilities": vulns,
-        "groups": groups,
-    }
+    return {**clean_package(name, version, ecosystem), "vulnerabilities": vulns, "groups": groups}
+
+
+def clean_package(name="Serilog", version="3.1.1", ecosystem="NuGet"):
+    return {"package": {"name": name, "version": version, "ecosystem": ecosystem}}
+
+
+def source(*packages, path=LOCKFILE):
+    return {"source": {"path": path, "type": "lockfile"}, "packages": list(packages)}
 
 
 def results(*packages):
-    return {"results": [{"source": {"path": LOCKFILE, "type": "lockfile"}, "packages": list(packages)}]}
+    return {"results": [source(*packages)]}
 
 
 def run(osv_results, osv_config=None, trivy_ignore=""):
@@ -48,6 +52,29 @@ class EvaluateTests(unittest.TestCase):
 
         self.assertEqual(exit_code, 0)
         self.assertIn("nothing was scanned", summary)
+
+    def test_clean_lockfiles_pass_saying_how_many_were_scanned_and_no_vulnerabilities_found(self):
+        osv_results = {"results": [
+            source(clean_package()),
+            source(clean_package(name="six", version="1.16.0", ecosystem="PyPI"), path=f"{ROOT}/requirements.txt"),
+        ]}
+
+        summary, exit_code = run(osv_results)
+
+        self.assertEqual(exit_code, 0)
+        self.assertNotIn("nothing was scanned", summary)
+        self.assertIn("Scanned 2 lockfiles; no vulnerabilities found.", summary)
+
+    def test_clean_packages_beside_a_finding_are_left_out_of_the_table(self):
+        osv_results = results(clean_package(), package([vuln("GHSA-29mw-wpgm-hmr9")], max_severity="5.3"))
+
+        summary, exit_code = run(osv_results)
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn("1 finding listed without failing:", summary)
+        self.assertIn("| Newtonsoft.Json | 12.0.3 | GHSA-29mw-wpgm-hmr9 | MEDIUM |", summary)
+        self.assertNotIn("Serilog", summary)
+        self.assertNotIn("no vulnerabilities found", summary)
 
     def test_fixable_high_fails_listing_package_version_id_severity_and_fix(self):
         osv_results = results(package([vuln("GHSA-5crp-9r3c-p9vr", fixed="13.0.1")], max_severity="7.5"))
@@ -250,6 +277,38 @@ misconfigurations: []
             summary,
         )
         self.assertNotIn("CVE-2026-0001", summary)
+
+    def test_secret_exceptions_in_flow_style_are_refused(self):
+        trivy_ignore = """\
+# Test fixtures only.
+secrets: [{id: github-pat}]
+"""
+
+        with self.assertRaisesRegex(ValueError, r"^line 2: write `secrets` as a block list$"):
+            run(results(), trivy_ignore=trivy_ignore)
+
+    def test_secret_exception_in_unsupported_yaml_is_refused(self):
+        trivy_ignore = """\
+secrets:
+  - id: github-pat
+    expired_at: 2026-12-31
+  - {id: aws-access-key-id}
+"""
+
+        with self.assertRaisesRegex(ValueError, r"^line 4: unsupported YAML in `secrets`: \{id: aws-access-key-id\}$"):
+            run(results(), trivy_ignore=trivy_ignore)
+
+    def test_empty_secrets_section_means_no_secret_exceptions(self):
+        trivy_ignore = """\
+secrets: []
+misconfigurations:
+  - id: AVD-DS-0002
+"""
+
+        summary, exit_code = run(results(), trivy_ignore=trivy_ignore)
+
+        self.assertEqual(exit_code, 0)
+        self.assertNotIn("Exception", summary)
 
     def test_expired_exception_is_not_listed_as_in_force(self):
         osv_config = {"IgnoredVulns": [

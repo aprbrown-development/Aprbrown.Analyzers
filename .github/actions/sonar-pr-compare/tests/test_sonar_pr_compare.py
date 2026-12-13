@@ -6,6 +6,7 @@ SERVER = "https://sonar.example"
 MAIN = "Mixologist"
 PR = "Mixologist-pr-7"
 REVISION = "3f2c9a1e8b7d6c5f4a3b2c1d0e9f8a7b6c5d4e3f"
+MAIN_REVISION = "9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d"
 
 
 def issue(project, path, rule="csharpsquid:S1000", hash_="h1", line=10, key="k", message="Fix this.", status="OPEN"):
@@ -23,10 +24,10 @@ def issue(project, path, rule="csharpsquid:S1000", hash_="h1", line=10, key="k",
 
 
 class FakeSonar:
-    def __init__(self, issues, coverage=None, page_size=500, pr_revisions=(REVISION,)):
+    def __init__(self, issues, coverage=None, page_size=500, pr_revisions=(REVISION,), main_revisions=(MAIN_REVISION,)):
         self.issues = issues
         self.coverage = coverage or {}
-        self.pr_revisions = pr_revisions
+        self.revisions = {PR: pr_revisions, MAIN: main_revisions}
         self.page_size = page_size
         self.requests = []
 
@@ -46,10 +47,10 @@ class FakeSonar:
             measures = [] if value is None else [{"metric": "coverage", "value": value}]
             return {"component": {"key": params["component"], "measures": measures}}
         if path == "/api/project_analyses/search":
-            assert params["project"] == PR
-            if self.pr_revisions is None:
+            revisions = self.revisions[params["project"]]
+            if revisions is None:
                 raise NotFound(path)
-            analyses = [{"key": f"A{n}", "revision": r} for n, r in enumerate(self.pr_revisions)]
+            analyses = [{"key": f"A{n}"} | ({"revision": r} if r else {}) for n, r in enumerate(revisions)]
             page_size = int(params["ps"])
             return {"paging": {"pageIndex": 1, "pageSize": page_size, "total": len(analyses)}, "analyses": analyses[:page_size]}
         raise AssertionError(f"unexpected request {path}")
@@ -92,6 +93,51 @@ class CompareTests(unittest.TestCase):
         self.assertIn("missing", summary)
         self.assertIn(REVISION, summary)
         self.assertNotIn("No new issues", summary)
+
+    def test_main_project_never_analysed_fails_with_how_to_seed_it(self):
+        sonar = FakeSonar({MAIN: [], PR: [issue(PR, "src/Web/Curator.cs", key="AX1")]}, main_revisions=())
+
+        summary, exit_code = run(sonar)
+
+        self.assertEqual(exit_code, 1)
+        self.assertIn(f"`{MAIN}` has never been analysed", summary)
+        self.assertIn("gh workflow run ci.yml --ref <branch>", summary)
+        self.assertNotIn("src/Web/Curator.cs", summary)
+        self.assertNotIn("/api/issues/search", [path for path, _ in sonar.requests])
+
+    def test_main_project_that_does_not_exist_fails_as_never_analysed(self):
+        sonar = FakeSonar({PR: []}, main_revisions=None)
+
+        summary, exit_code = run(sonar)
+
+        self.assertEqual(exit_code, 1)
+        self.assertIn("never been analysed", summary)
+
+    def test_stale_pr_project_is_reported_before_an_unanalysed_main(self):
+        sonar = FakeSonar({MAIN: [], PR: []}, pr_revisions=(), main_revisions=())
+
+        summary, exit_code = run(sonar)
+
+        self.assertEqual(exit_code, 1)
+        self.assertIn("missing", summary)
+        self.assertNotIn("never been analysed", summary)
+
+    def test_main_project_analysed_without_a_revision_still_compares(self):
+        sonar = FakeSonar({MAIN: [], PR: []}, main_revisions=(None,))
+
+        summary, exit_code = run(sonar)
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn("No new issues", summary)
+
+    def test_main_project_analysed_with_no_issues_compares_as_usual(self):
+        sonar = FakeSonar({MAIN: [], PR: [issue(PR, "src/Web/Curator.cs", key="AX1")]})
+
+        summary, exit_code = run(sonar)
+
+        self.assertEqual(exit_code, 1)
+        self.assertIn("1 new issue", summary)
+        self.assertNotIn("never been analysed", summary)
 
     def test_issue_only_on_the_pr_is_new_and_fails(self):
         sonar = FakeSonar({

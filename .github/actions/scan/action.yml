@@ -42,7 +42,7 @@ runs:
       shell: bash
       run: >-
         "$RUNNER_TEMP/osv-scanner" scan source --recursive --allow-no-lockfiles
-        --config "$OSV_CONFIG" --format json --output-file "$RUNNER_TEMP/osv-scanner.json" ./
+        --config "$OSV_CONFIG" --format json --all-packages --output-file "$RUNNER_TEMP/osv-scanner.json" ./
         || [ $? -eq 1 ]
 
     - name: Write osv-scanner's SARIF
