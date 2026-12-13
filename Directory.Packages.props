@@ -13,8 +13,11 @@
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0" />
 
     <PackageVersion Include="Aprbrown.Analyzers" Version="2.0.0" />
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.305" />
-    <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" />
+
+    <!-- Exact ranges: the package carries these as dependencies, and pack copies each range into
+         the nuspec as written, so a consumer's vendor version is the one this release names. -->
+    <PackageVersion Include="Meziantou.Analyzer" Version="[3.0.354]" />
+    <PackageVersion Include="StyleCop.Analyzers" Version="[1.3.180]" />
 
     <PackageVersion Include="xunit.v3" Version="4.0.2" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />

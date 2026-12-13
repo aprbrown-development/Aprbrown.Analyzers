@@ -17,44 +17,16 @@
          read from the package it was handed; a default here would be
          a second copy of a version string only the caller who packs should hold, and a restore
          that forgot the property would quietly match it. Without one, that restore fails. -->
-
-    <!--
-      SA0001 reports "XML comment analysis disabled" once per project when no documentation file is
-      generated, and it escapes the shipped config's blanket: it carries no location, and a bulk
-      dotnet_analyzer_diagnostic.severity entry has no syntax tree to resolve options against, so it
-      never reaches it. This repository's own test project and the onboarding snippet answer it the
-      same way.
-
-      Suppressed here rather than in an .editorconfig on purpose. The fixture must receive its
-      ruleset from the packed package and nowhere else, so it takes no severity entries of its own;
-      NoWarn is a project-shape decision about generating XML docs, not a deviation from the
-      ruleset, and it touches exactly one diagnostic the shipped config never names.
-    -->
-    <NoWarn>$(NoWarn);SA0001</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
+    <!--
+      The only reference, as in docs/consuming.md: Meziantou.Analyzer and StyleCop.Analyzers arrive
+      as the package's own dependencies. Kettle.cs and Ordering.cs fire only if they do, and the
+      fixture generates no documentation file, so SA0001 stays silent only if the shipped config
+      reaches it.
+    -->
     <PackageReference Include="Aprbrown.Analyzers" Version="$(AprbrownAnalyzersVersion)" PrivateAssets="all" />
-
-    <!--
-      The version docs/consuming.md prescribes, referenced the way a consumer references it:
-      separately, because the package deliberately takes no dependency on it.
-      This reference is load-bearing for the smoke test rather than incidental — with it absent
-      every Meziantou line in the shipped config is inert and the tier's assertions would pass by
-      vacuum. Kettle.cs is where they are measured.
-    -->
-    <PackageReference Include="Meziantou.Analyzer" Version="3.0.305" PrivateAssets="all" />
-
-    <!--
-      The same argument, for the StyleCop ordering tier: four ordering rules configured by a
-      package that does not carry the assembly implementing them. Without this reference SA1201-
-      SA1204 are inert and Ordering.cs proves nothing. The version is the pin docs/consuming.md
-      prescribes, and the one the four shipped severities were read from.
-
-      The SDK's CA analyzers need no reference — they arrive with the SDK — which is why Furnace.cs
-      has no counterpart line here.
-    -->
-    <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>

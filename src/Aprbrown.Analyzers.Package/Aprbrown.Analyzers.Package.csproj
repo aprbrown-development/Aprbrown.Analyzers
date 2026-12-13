@@ -9,7 +9,6 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <IncludeBuildOutput>false</IncludeBuildOutput>
-    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <IncludeSymbols>false</IncludeSymbols>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 
@@ -41,7 +40,8 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <RepositoryType>git</RepositoryType>
 
-    <!-- NU5128: an analyzer package ships no lib/ref assemblies and no dependencies. -->
+    <!-- NU5128: an analyzer package ships no lib/ref assemblies, so its netstandard2.0 dependency
+         group has no matching lib folder. -->
     <NoWarn>$(NoWarn);NU5128</NoWarn>
   </PropertyGroup>
 
@@ -59,6 +59,17 @@
                       ReferenceOutputAssembly="false" />
   </ItemGroup>
 
+  <!--
+    The vendor analyzers, which Directory.Build.props references with PrivateAssets="all", become
+    dependencies of the package here. PrivateAssets="none" is what makes the dependency reach a
+    consumer's compiler: any private asset is written to the nuspec as an exclude, and the default
+    excludes analyzers.
+  -->
+  <ItemGroup>
+    <PackageReference Update="Meziantou.Analyzer" PrivateAssets="none" />
+    <PackageReference Update="StyleCop.Analyzers" PrivateAssets="none" />
+  </ItemGroup>
+
   <!-- The explicit allowlist. One entry per packed file. -->
   <ItemGroup>
     <None Include="..\Aprbrown.Analyzers\bin\$(Configuration)\netstandard2.0\Aprbrown.Analyzers.dll"
@@ -67,6 +78,8 @@
           Pack="true" PackagePath="analyzers/dotnet/cs/Aprbrown.Analyzers.CodeFixes.dll" Visible="false" />
     <None Include="build\Aprbrown.Analyzers.props"
           Pack="true" PackagePath="build/Aprbrown.Analyzers.props" />
+    <None Include="build\Aprbrown.Analyzers.targets"
+          Pack="true" PackagePath="build/Aprbrown.Analyzers.targets" />
     <None Include="build\Aprbrown.Analyzers.globalconfig"
           Pack="true" PackagePath="build/Aprbrown.Analyzers.globalconfig" />
     <None Include="..\..\$(ConsumingGuidePath)"

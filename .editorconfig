@@ -59,13 +59,6 @@ dotnet_diagnostic.APB0001.severity = none
 # implementation of the onboarding snippet, and a consumer copying it should find both halves.
 dotnet_diagnostic.MA0025.severity = none
 
-# SA0001 fires when a project does not generate an XML documentation file, and test projects have no
-# reason to. It survives the shipped config's blanket because it is reported with no location, and a
-# bulk `dotnet_analyzer_diagnostic.severity` entry does not reach a diagnostic that has no syntax
-# tree to resolve options against — an explicit ID does, which is what this is. Every consumer with
-# a test project meets the same thing on onboarding, so the onboarding snippet carries it too.
-dotnet_diagnostic.SA0001.severity = none
-
 # The analyzer-authoring safety net restored above guards analyzers that ship. A test project has
 # none: the stub analyzers it declares stand in for other vendors' rules, reuse their reserved IDs,
 # and are never loaded by a compiler, so these five have nothing to protect here.

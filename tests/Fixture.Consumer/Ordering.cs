@@ -11,9 +11,9 @@ namespace Fixture.Consumer;
 // look in. Each pair below therefore differs in exactly one trait. Reordering these members will
 // not just move a diagnostic, it will silence one.
 //
-// Like Kettle next door, every diagnostic here comes from an assembly the package takes no
-// dependency on — the .csproj references StyleCop.Analyzers the way a consumer does. Without that
-// reference every SA line in the shipped config is inert and these assertions would pass by vacuum.
+// Like Kettle next door, every diagnostic here comes from an assembly that arrives only as the
+// package's dependency on StyleCop.Analyzers. Without it every SA line in the shipped config is inert
+// and these assertions would pass by vacuum.
 public sealed class Ordering
 {
     // SA1201 — kind. A field must not follow a method, and this method leads the type.

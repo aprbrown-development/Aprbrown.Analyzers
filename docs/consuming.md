@@ -29,30 +29,66 @@ dependency of packages you publish.
 
 ## Installing
 
-### 1. Reference three packages
+### 1. Reference the package
 
-Put these in the repository's `Directory.Build.props`, not in an individual project, so they apply to
+Put this in the repository's `Directory.Build.props`, not in an individual project, so it applies to
 every project you have now and every one you add later.
 
 ```xml
 <Project>
   <ItemGroup>
-    <PackageReference Include="Aprbrown.Analyzers"  Version="1.0.0"          PrivateAssets="all" />
-    <PackageReference Include="Meziantou.Analyzer"  Version="3.0.305"        PrivateAssets="all" />
-    <PackageReference Include="StyleCop.Analyzers"  Version="1.2.0-beta.556" PrivateAssets="all" />
+    <PackageReference Include="Aprbrown.Analyzers" Version="3.0.0" PrivateAssets="all" />
   </ItemGroup>
 </Project>
 ```
 
-Three references, not one. `Aprbrown.Analyzers` deliberately takes **no dependency** on the other two:
-it configures their rules without bundling their assemblies, so your repository owns those versions and
-can pin whatever it likes. A configuration entry for an analyzer you have not installed is inert, so
-nothing breaks if you drop one — those rules simply stop being enforced. The .NET SDK's `CA` and `IDE`
-analyzers need no reference at all; they arrive with the SDK.
+One reference. `Aprbrown.Analyzers` depends on `Meziantou.Analyzer` and `StyleCop.Analyzers` at exact
+versions, so they arrive with it, and upgrading this package is the one step at which a new vendor
+version reaches your build. The .NET SDK's `CA` and `IDE` analyzers need no reference at all; they
+arrive with the SDK.
+
+**Never reference a vendor analyzer directly.** A direct `Meziantou.Analyzer` or `StyleCop.Analyzers`
+reference at any other version fails the restore: above the package's version with `NU1608`, an error
+under `TreatWarningsAsErrors`, and below it with `NU1605`. If your repository already references
+either, delete the reference when you add this one.
 
 `PrivateAssets="all"` stops the analyzers flowing on to *your* consumers. It does not cover the project
-that declares the reference, which is why the references belong in a repository-wide
-`Directory.Build.props` rather than in one project — every project needs its own.
+that declares the reference, which is why the reference belongs in a repository-wide
+`Directory.Build.props` rather than in one project — every project needs its own. Without it the
+vendor analyzers also flow to projects further down the reference chain, but the shipped
+configuration does not, and there they report at their vendors' defaults.
+
+#### Keeping it up to date with Dependabot
+
+Give `Aprbrown.Analyzers` a group of its own, exclude it from every other group, and set no cooldown
+for it. An upgrade can bring new rules and vendor detection changes, so it should arrive as a pull
+request of its own that you fix on its branch, not bundled with unrelated packages whose failures
+would hide its own. Dependabot delays every update by a few days unless told otherwise, which is why
+the snippet excludes the package from its cooldown.
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      exclude:
+        - Aprbrown.Analyzers
+    groups:
+      aprbrown-analyzers:
+        patterns:
+          - Aprbrown.Analyzers
+      dependencies:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - Aprbrown.Analyzers
+```
+
+Dependabot raises no version updates for a package you reference only transitively, so the vendor
+analyzers never get pull requests of their own.
 
 ### 2. Add these `.editorconfig` entries
 
@@ -64,11 +100,6 @@ Paste this into the `.editorconfig` at your repository root, adjusting the globs
 code actually lives:
 
 ```ini
-# Required. StyleCop's "XML comment analysis disabled" fires once per project when no
-# documentation file is generated, and the shipped configuration cannot reach it (see below).
-[*.cs]
-dotnet_diagnostic.SA0001.severity = none
-
 # Required if you have tests. Test doubles hold values rather than injected dependencies,
 # and throwing is the correct way to say "not part of this fake's contract".
 [tests/**.cs]
@@ -87,13 +118,6 @@ dotnet_diagnostic.MA0051.severity = none
 Then read the note on `MA0048` below, because for many repositories the glob above is the wrong shape.
 
 #### Why each of these is needed
-
-**`SA0001`** is the one rule the shipped configuration's everything-off line cannot switch off. It is
-reported once per project with no source location, and a blanket severity entry has no file to attach
-itself to — so it arrives at StyleCop's own `warning`, which is an error under `TreatWarningsAsErrors`,
-even though this package never enables it. Setting
-`<GenerateDocumentationFile>true</GenerateDocumentationFile>` is the alternative fix. Test projects are
-where you will meet it first.
 
 **`APB0001` in tests.** Across the six repositories this ruleset was derived from, roughly 84% of
 primary-constructor usage was the test-double idiom — `private sealed class StubShopper(ShoppingBoard
@@ -174,6 +198,13 @@ assignments are guarded to apply only when you have not set the property yoursel
 `Nullable` and `ImplicitUsings` do **not** travel. Those are decisions about your project's shape, not
 about code style.
 
+**Two analyzer packages**, `Meziantou.Analyzer` and `StyleCop.Analyzers`, as dependencies at the
+exact versions this release was built against.
+
+**A build check** that fails the build if either vendor analyzer's assembly does not reach the
+compiler. NuGet can leave one out without a warning, for example when central transitive pinning
+sets a higher version, and the build would then pass while enforcing none of that vendor's rules.
+
 **A configuration file** naming every enabled rule. It is a *baseline*: your own `.editorconfig`
 outranks it, always. That is a documented guarantee of the compiler rather than an accident of file
 layout — the package's file is injected as a global analyzer config that deliberately claims no
@@ -183,7 +214,7 @@ priority, so any entry of yours for the same rule beats it.
 `APB0003` reports them alone. It suppresses nothing else. See
 [Switching the suppressor off](#switching-the-suppressor-off).
 
-Nothing else. No runtime assembly, no `.props` you have to import by hand, no `.pdb`.
+Nothing else. No runtime assembly, no `.props` or `.targets` you have to import by hand, no `.pdb`.
 
 ## The rules
 
@@ -326,8 +357,12 @@ other rule in the table above gates.
 
 The configuration switches *everything* off, then names what is on. A rule added by a future
 `Meziantou.Analyzer` or .NET SDK release therefore arrives **disabled**, and can only be adopted by a
-deliberate change to this package. Upgrading a third-party analyzer, or your SDK, will not silently add
-rules to your build.
+deliberate change to this package. Upgrading this package, or your SDK, will not silently add rules to
+your build.
+
+The everything-off line misses one diagnostic: `SA0001`, which StyleCop reports once per project that
+generates no XML documentation file. It carries no source location, so only an entry naming its ID
+reaches it, and the configuration names it at `none`.
 
 ## Overriding a rule
 
@@ -384,8 +419,10 @@ A few things usually fall out:
 
 - **Blanket category switch-offs are redundant.** The shipped configuration already starts from
   everything-off, so lines disabling a whole analyzer family do nothing. Delete them.
-- **A different `Meziantou.Analyzer` version is fine.** Keep your pin. Rules your version does not
-  implement are inert, and rules a newer one adds arrive disabled.
+- **Delete your vendor analyzer references.** Never reference `Meziantou.Analyzer` or
+  `StyleCop.Analyzers` directly: the package carries both at exact versions, and a direct reference at
+  any other version fails the restore with `NU1608` or `NU1605`.
+- **Delete `dotnet_diagnostic.SA0001.severity = none`.** The shipped configuration sets it.
 - **Keep anything path-scoped.** Those cannot travel in a package regardless.
 
 ## If it does not seem to be working
@@ -398,8 +435,12 @@ A few things usually fall out:
   itself, which a repository-root `Directory.Build.props` gives it.
 - **Check it is live.** Add a primary constructor to a class — `internal sealed class Probe(int n);` —
   and build. You should get `APB0001`. Delete it afterwards.
-- **A build error you cannot place, reported once per project with no file or line.** That is almost
-  certainly `SA0001`; see [step 2](#2-add-these-editorconfig-entries).
+- **`Aprbrown.Analyzers requires the vendor analyzer …`.** A vendor analyzer's assembly did not reach
+  the compiler. Look for a central `PackageVersion` of that vendor with
+  `CentralPackageTransitivePinningEnabled`, or an `ExcludeAssets` on the `Aprbrown.Analyzers`
+  reference, remove it, and restore.
+- **`NU1608` or `NU1605` naming `Meziantou.Analyzer` or `StyleCop.Analyzers`.** The repository
+  references a vendor analyzer directly. Delete the reference; see [step 1](#1-reference-the-package).
 - **The IDE flags something the build does not.** Expected for `IDE0003`, and only for that rule. See
   above.
 - **The IDE offers to *introduce* something the build rejects.** Seen with ReSharper installed, and
@@ -447,7 +488,8 @@ as one.
 | Change | Bump | Can it fail a build that was green? |
 |---|---|---|
 | New rule, or a raised severity | minor | **Yes**, by design — you opt in by upgrading |
-| A rule catches cases it previously missed | patch | **Yes**, silently — same rule, more hits |
+| A vendor analyzer version changes | minor | **Yes** — the vendor's rules can catch cases they previously missed |
+| An `APB` rule catches cases it previously missed | patch | **Yes**, silently — same rule, more hits |
 | A rule is removed or renamed | **major** | No, but it silently voids configuration you wrote |
 | Code fix added, false positive fixed | patch | No |
 

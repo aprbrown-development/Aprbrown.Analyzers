@@ -1,9 +1,9 @@
 namespace Fixture.Consumer;
 
-// Proves the Meziantou tier reaches a consumer. The package takes no dependency on
-// Meziantou.Analyzer — the .csproj beside this file references it, exactly as a consumer would —
-// so every diagnostic below is the shipped config binding to an assembly that arrived separately,
-// and this file is where that binding is measured.
+// Proves the Meziantou tier reaches a consumer. Meziantou.Analyzer arrives only as the package's
+// dependency — the .csproj beside this file references Aprbrown.Analyzers alone, exactly as a
+// consumer would — so every diagnostic below is the shipped config binding to the assembly the
+// package carried, and this file is where that binding is measured.
 //
 // The three rules declared here are a deliberate sample of the 106, not all of them. What the other
 // 103 get is weaker and worth naming: the expected ruleset pins that they are present at the right

@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Imported automatically for any project that references the Aprbrown.Analyzers package
+    (NuGet build/<PackageId>.targets convention).
+
+    The package carries Meziantou.Analyzer and StyleCop.Analyzers as dependencies, and the shipped
+    config enumerates their rules. A restore can still leave one out of the compilation: NuGet's
+    resolver drops an exact-pinned dependency without a warning when central transitive pinning sets
+    a higher version, and an ExcludeAssets on the package reference drops both. Either way the build
+    stays green while every rule of that vendor is unenforced, so this fails it instead.
+  -->
+  <Target Name="AprbrownAnalyzersRequireVendorAnalyzers" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <_AprbrownVendorAnalyzer Include="Meziantou.Analyzer;StyleCop.Analyzers" />
+      <_AprbrownVendorAnalyzer Remove="@(Analyzer->'%(Filename)')" />
+    </ItemGroup>
+    <Error Condition="'@(_AprbrownVendorAnalyzer)' != ''"
+           Text="Aprbrown.Analyzers requires the vendor analyzer %(_AprbrownVendorAnalyzer.Identity), but its assembly is not among the compiler's analyzers, so its rules in the shipped config are unenforced. Remove any direct reference, central version or ExcludeAssets that keeps out the version Aprbrown.Analyzers depends on, then restore." />
+  </Target>
+</Project>
