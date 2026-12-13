@@ -48,12 +48,18 @@ deviation because path scoping *cannot* travel in a global config and is therefo
 _Avoid_: exclusion, path exception, ignore rule
 
 **The fleet**:
-The six consuming repositories this ruleset is built for — `Mixologist`, `WordleHelper`,
-`EveEsiClient`, `FPL_Helper/web`, `WeddingSite`, `EveIndustryTools`.
+The owner's .NET repositories that adopt the package. Membership is not enumerated: a repository joins
+by onboarding, and each is responsible for meeting the standard this package defines.
 _Avoid_: the repos, consumers, downstream projects
 
+**Vendor analyzer**:
+A third-party analyzer package the house ruleset draws rules from (`Meziantou.Analyzer`,
+`StyleCop.Analyzers`), carried by this package at one exact version. A consuming repository never
+references it directly; upgrading this package is how it receives a new vendor version.
+_Avoid_: third-party dependency, upstream package, bundled analyzer
+
 **Onboarding**:
-The one-off work of adopting the package in a consuming repository: adding the package references,
+The one-off work of adopting the package in a consuming repository: adding the package reference,
 adding the carve-out template, and fixing every violation in one pass.
 _Avoid_: migration, rollout, adoption ramp
 

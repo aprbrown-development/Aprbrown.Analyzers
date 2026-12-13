@@ -14,18 +14,17 @@ C# only, and it needs a toolchain hosting Roslyn 5.0 or newer (.NET SDK 10.0.100
 ## Installing
 
 **→ [`docs/consuming.md`](docs/consuming.md) is the install guide**, and is also the package's
-nuget.org page. In short: reference three packages from your `Directory.Build.props`, then add the
+nuget.org page. In short: reference the package from your `Directory.Build.props`, then add the
 `.editorconfig` entries that a package cannot carry for you.
 
 ```xml
-<PackageReference Include="Aprbrown.Analyzers"  Version="1.0.0"          PrivateAssets="all" />
-<PackageReference Include="Meziantou.Analyzer"  Version="3.0.305"        PrivateAssets="all" />
-<PackageReference Include="StyleCop.Analyzers"  Version="1.2.0-beta.556" PrivateAssets="all" />
+<PackageReference Include="Aprbrown.Analyzers" Version="3.0.0" PrivateAssets="all" />
 ```
 
-The package takes no dependency on the other two: it configures their rules without bundling their
-assemblies, so your repository pins the versions. Adopting it switches `TreatWarningsAsErrors` on by
-default, so it will fail builds that currently pass — read the install guide before starting.
+The package carries `Meziantou.Analyzer` and `StyleCop.Analyzers` at exact versions, so never reference
+either directly: upgrading this package is how a new vendor version arrives. Adopting it switches
+`TreatWarningsAsErrors` on by default, so it will fail builds that currently pass — read the install
+guide before starting.
 
 ## The custom rules
 

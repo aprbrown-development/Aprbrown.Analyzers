@@ -18,7 +18,8 @@ Each section is therefore grouped by build impact rather than by component, foll
 |---|---|---|
 | Toolchain floor raised ([ADR-0007](docs/adr/0007-pin-roslyn-to-5-0-and-treat-a-raised-floor-as-major.md)) | major | **Yes**, on every older SDK or IDE — before any rule runs |
 | New rule, or severity raised | minor | **Yes**, by design — opted into by upgrading |
-| Existing rule catches more cases (detection fix) | patch | **Yes**, silently — same rule, more hits |
+| Vendor analyzer version changed | minor | **Yes**, by design — the vendor's rules can catch more |
+| Existing `APB` rule catches more cases (detection fix) | patch | **Yes**, silently — same rule, more hits |
 | Rule removed or ID renamed | major | No, but it silently voids config a consumer owns |
 | Fixer added, false positive removed, docs | patch | No |
 
@@ -28,15 +29,39 @@ and no commit convention reliably encodes "this now catches more".
 matching its tag, so there is exactly one authored source and the release page cannot disagree with
 this file. A prerelease tag reads the section of the version it prefixes — `v1.0.0-preview.1` is a
 rehearsal for `1.0.0` and carries that version's build impact, because it has none of its own.
+The entry for a vendor analyzer version change links that vendor's release notes, since the
+detection changes it brings are the vendor's to describe.
 
-## 2.1.0
+## 3.0.0
 
-Six rules join the ruleset, each the build-time counterpart of a SonarQube rule already reporting
-in the fleet: `CA1849`, `CA1052`, `IDE0004`, `IDE0051`, `IDE0052` and a new custom rule, `APB0006`,
-which reports a nested conditional expression. The ruleset is now 215 rules, 210 of them warnings
-and five errors.
+The package now carries `Meziantou.Analyzer` and `StyleCop.Analyzers` itself, at exact versions, so
+a repository references `Aprbrown.Analyzers` alone and receives vendor changes only by upgrading it.
+Delete your direct vendor references when you take this version. Six rules also join the ruleset,
+each the build-time counterpart of a SonarQube rule already reporting in the fleet: `CA1849`,
+`CA1052`, `IDE0004`, `IDE0051`, `IDE0052` and a new custom rule, `APB0006`, which reports a nested
+conditional expression. The ruleset is now 215 rules, 210 of them warnings and five errors.
 
 ### Fails a green build — by design
+
+- **Delete your `Meziantou.Analyzer` and `StyleCop.Analyzers` references.** The package depends on
+  `Meziantou.Analyzer` `3.0.354` and `StyleCop.Analyzers` `1.3.180` at exactly those versions, and a
+  direct reference at any other version fails the restore: above them with `NU1608`, an error under
+  `TreatWarningsAsErrors`, and below them with `NU1605`. Delete the `SA0001` line the install guide
+  had you add, too: the package now sets it. See
+  [Reference the package](docs/consuming.md#1-reference-the-package).
+- **`StyleCop.Analyzers` moves from `1.2.0-beta.556` to `1.3.180`, which extends `SA1202`, `SA1203`
+  and `SA1204` to records.** A record whose members are out of access, const or static order now
+  reports where it did not. There is no code fix; reorder the members by hand. See the
+  [1.3.180 release notes](https://github.com/DotNetAnalyzers/StyleCopAnalyzers/releases/tag/1.3.180).
+- **`Meziantou.Analyzer` moves from `3.0.305` to `3.0.354`.** Rules already on can catch more; rules
+  it adds stay off. Across the fleet, `3.0.305` to `3.0.344` raised no new errors. See the
+  [release notes](https://github.com/meziantou/Meziantou.Analyzer/releases) for `3.0.306` to
+  `3.0.354`.
+- **A build now fails when a vendor analyzer is missing from the compilation**, with
+  `Aprbrown.Analyzers requires the vendor analyzer …`. NuGet can leave one out without a warning,
+  for example when central transitive pinning sets a higher version; until now such a build passed
+  while enforcing none of that vendor's rules. See
+  [If it does not seem to be working](docs/consuming.md#if-it-does-not-seem-to-be-working).
 
 - **`CA1849` reports a blocking call in an async method that has an awaitable counterpart**, such
   as `stream.Flush()` where `await stream.FlushAsync(cancellationToken)` would do. It matches
@@ -60,9 +85,16 @@ and five errors.
 
 ### Fails a green build — silently
 
-_Nothing. No existing rule reports anything it did not report on `2.0.0`._
+_Nothing. No `APB` rule reports anything it did not report on `2.0.0`. The vendor analyzers' own
+detection changes are listed above._
 
 ### Cannot fail a green build
+
+- **`SA0001` is off.** The shipped configuration now names it at `none`, so a project that generates
+  no XML documentation file no longer needs its own entry to build.
+- **The install guide recommends a Dependabot configuration** that raises `Aprbrown.Analyzers` in a
+  pull request of its own, with no cooldown. See
+  [Keeping it up to date with Dependabot](docs/consuming.md#keeping-it-up-to-date-with-dependabot).
 
 - **The install guide documents the five rules** under [the rules](docs/consuming.md#the-rules),
   and its tier table and totals count them.

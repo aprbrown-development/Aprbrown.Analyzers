@@ -3,6 +3,13 @@ updates:
   - package-ecosystem: nuget
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     allow:
       - dependency-name: Aprbrown.Analyzers
+      - dependency-name: Meziantou.Analyzer
+      - dependency-name: StyleCop.Analyzers
+    groups:
+      vendor-analyzers:
+        patterns:
+          - Meziantou.Analyzer
+          - StyleCop.Analyzers

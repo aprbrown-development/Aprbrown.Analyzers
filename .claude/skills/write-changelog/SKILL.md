@@ -22,7 +22,7 @@ Every entry is **authored for the consumer**. A commit is a lead, never an entry
 
 3. **Classify every commit** by reading its diff (`git show <sha>`), never its message alone. Each takes exactly one class:
 
-   - **by design**: can fail a green build loudly (a rule enabled, a severity raised, a default property tightened)
+   - **by design**: can fail a green build loudly (a rule enabled, a severity raised, a default property tightened, a `Meziantou.Analyzer` or `StyleCop.Analyzers` version changed in `Directory.Packages.props`; that entry links the vendor's release notes for the versions it spans)
    - **silently**: an existing rule now reports something it did not (a **detection fix**)
    - **voids config**: a rule removed or an `APB` ID renamed
    - **raises the floor**: the **toolchain floor** rises, failing every older SDK or IDE before any rule runs (a `Microsoft.CodeAnalysis.CSharp*` version raised in `Directory.Packages.props`)

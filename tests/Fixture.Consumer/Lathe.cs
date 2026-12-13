@@ -8,9 +8,9 @@ namespace Fixture.Consumer;
 // unlike the CA tier next door there is no vendor default to fall back on, and nothing here would
 // fire by accident. Every diagnostic below exists because the shipped config names its ID.
 //
-// Unlike Kettle and Ordering, this file needs no package reference at all: IDE rules are the
+// Unlike Kettle and Ordering, this file needs no vendor analyzer at all: IDE rules are the
 // compiler's own, reached at build time through the EnforceCodeStyleInBuild default the package
-// ships. That property is load-bearing for this file the way the Meziantou reference is for
+// ships. That property is load-bearing for this file the way the Meziantou dependency is for
 // Kettle — without it every line below is inert.
 //
 // Field order is static-before-instance so SA1204 stays out of the way; the four SA rules are

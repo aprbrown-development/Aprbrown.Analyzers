@@ -1,6 +1,6 @@
 # ADR-0002: Ship rules and configuration, not third-party assemblies, as a sealed allowlist
 
-- **Status:** Accepted
+- **Status:** Accepted; decision 1 superseded by [ADR-0011](0011-carry-the-vendor-analyzers-at-exact-versions.md)
 - **Date:** 2026-07-23
 - **Ticket:** [Audit the Mixologist ruleset against the universality test](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/4),
   written up in [Write the consumption spec](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/8)

@@ -22,6 +22,8 @@
 # four ordering rules and the IDE, naming and style tier, all under the blanket — so the assertions
 # are:
 #   - the given .nupkg holds exactly the packed-file list;
+#   - its .nuspec depends on exactly Meziantou.Analyzer and StyleCop.Analyzers, each at an exact
+#     version and with no asset excluded, so both reach a consumer's compiler;
 #   - both MSBuild property defaults (EnforceCodeStyleInBuild, TreatWarningsAsErrors) arrive —
 #     a silent failure otherwise;
 #   - the packed config is exactly the expected ruleset (tests/expected-ruleset.txt), checked
@@ -39,7 +41,11 @@
 #     the severity it ships at. A line or file with no marker must stay silent, so the seal's
 #     silences (CA2007, CA1707, MA0004), the IDE-only IDE0003, and a failed analyzer load or
 #     colliding global config are all asserted by the same comparison. Which file proves what,
-#     and why, is written in the fixture.
+#     and why, is written in the fixture. The fixture references the package alone, so the vendor
+#     rules firing proves the dependencies arrive, and the fixture generates no documentation file,
+#     so SA0001 staying silent proves the shipped config reaches it;
+#   - the shipped guard target fails the build, naming the vendor, when either vendor analyzer's
+#     assembly is missing from the compiler's analyzers.
 #
 # A new fixture case is a change to the fixture alone: the violating line and the marker above it.
 
@@ -132,6 +138,7 @@ EXPECTED="$(printf '%s\n' \
   'analyzers/dotnet/cs/Aprbrown.Analyzers.CodeFixes.dll' \
   'build/Aprbrown.Analyzers.globalconfig' \
   'build/Aprbrown.Analyzers.props' \
+  'build/Aprbrown.Analyzers.targets' \
   | LC_ALL=C sort)"
 if [ "$ACTUAL" != "$EXPECTED" ]; then
   echo "--- expected allowlist ---" >&2; echo "$EXPECTED" >&2
@@ -139,6 +146,25 @@ if [ "$ACTUAL" != "$EXPECTED" ]; then
   fail "packed contents do not match the §4.2 allowlist"
 fi
 info "package contents match the §4.2 allowlist"
+
+# --- Assertion: the vendor analyzers are exact, unexcluded dependencies ----------------------
+# A consumer references this package alone, so these two dependencies are the only way the vendor
+# rules in the shipped config get an assembly to bind to. An exact range keeps the vendor version
+# the one this release names; an exclude attribute, which pack writes for any private asset, would
+# keep the analyzers out of the consumer's compiler while restore still succeeds.
+VENDOR_ANALYZERS=(Meziantou.Analyzer StyleCop.Analyzers)
+DEPENDENCIES="$(grep -oE '<dependency [^>]*>' "$NUSPEC" | LC_ALL=C sort || true)"
+DEPENDENCY_IDS="$(sed -nE 's/.* id="([^"]*)".*/\1/p' <<< "$DEPENDENCIES" | tr '\n' ' ')"
+[ "$DEPENDENCY_IDS" = "${VENDOR_ANALYZERS[*]} " ] \
+  || fail "the package should depend on exactly Meziantou.Analyzer and StyleCop.Analyzers; found: ${DEPENDENCY_IDS:-none}"
+while IFS= read -r dependency; do
+  grep -qE ' version="\[[^],]+\]"' <<< "$dependency" \
+    || fail "a vendor dependency is not at an exact version: $dependency"
+  if grep -q ' exclude="' <<< "$dependency"; then
+    fail "a vendor dependency excludes assets from the consumer: $dependency"
+  fi
+done <<< "$DEPENDENCIES"
+info "the package depends on both vendor analyzers at exact versions, excluding nothing"
 
 # --- Assertion: the packed config is exactly the expected ruleset ----------------------------
 # Read out of the .nupkg, not out of src/: the source file is what was written, the packed one is
@@ -347,5 +373,41 @@ set -e
 
 check_diagnostics "$SEVERITY_LOG" "without TreatWarningsAsErrors"
 info "the fixture raised exactly its declared diagnostics, each at the severity it ships at"
+
+# The comparison above would already fail on it; this names the cause.
+if grep -q 'SA0001' "$BUILD_LOG" "$SEVERITY_LOG"; then
+  fail "SA0001 reached the fixture build; the shipped config should silence it"
+fi
+info "SA0001 stayed silent"
+
+# --- Assertion: the guard fails the build when a vendor analyzer is missing ------------------
+# A target hooked in after the SDK resolves the package's analyzers removes one vendor's assembly,
+# as NuGet's resolver does when central transitive pinning outbids the exact pin. The build must
+# then fail on the guard's error, which names the vendor; failing on anything else proves nothing.
+DROP_TARGETS="$WORK/drop-vendor-analyzer.targets"
+cat > "$DROP_TARGETS" <<'EOF'
+<Project>
+  <Target Name="SmokeDropVendorAnalyzer" AfterTargets="ResolveLockFileAnalyzers">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == '$(SmokeDroppedVendorAnalyzer)'" />
+    </ItemGroup>
+  </Target>
+</Project>
+EOF
+for vendor in "${VENDOR_ANALYZERS[@]}"; do
+  GUARD_LOG="$WORK/guard-$vendor.log"
+  set +e
+  dotnet build "$FIXTURE" --no-restore \
+    -p:AprbrownAnalyzersVersion="$VERSION" \
+    -p:CustomAfterMicrosoftCommonTargets="$DROP_TARGETS" -p:SmokeDroppedVendorAnalyzer="$vendor" \
+    -t:Rebuild --nologo -v quiet > "$GUARD_LOG" 2>&1
+  GUARD_RC=$?
+  set -e
+  if [ "$GUARD_RC" -eq 0 ] || ! grep -qF "requires the vendor analyzer $vendor," "$GUARD_LOG"; then
+    cat "$GUARD_LOG" >&2
+    fail "with $vendor removed from the compiler's analyzers, the build did not fail on the guard naming it"
+  fi
+  info "the guard failed the build with $vendor missing"
+done
 
 echo "SMOKE PASS"

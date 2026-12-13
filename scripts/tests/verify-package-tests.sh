@@ -72,15 +72,31 @@ with zipfile.ZipFile(sys.argv[1], "w") as z:
 ' "$out" "$@"
 }
 
+# make_nuspec <out.nuspec> <dependency-element>... writes a nuspec declaring those dependencies.
+make_nuspec() {
+  local out="$1"; shift
+  {
+    printf '%s\n' \
+      '<?xml version="1.0" encoding="utf-8"?>' \
+      '<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">' \
+      '  <metadata>' \
+      '    <id>Aprbrown.Analyzers</id>' \
+      '    <version>0.0.1-test</version>' \
+      '    <dependencies>' \
+      '      <group targetFramework=".NETStandard2.0">'
+    printf '        %s\n' "$@"
+    printf '%s\n' \
+      '      </group>' \
+      '    </dependencies>' \
+      '  </metadata>' \
+      '</package>'
+  } > "$out"
+}
+
+MEZIANTOU_DEPENDENCY='<dependency id="Meziantou.Analyzer" version="[3.0.354]" include="All" />'
+STYLECOP_DEPENDENCY='<dependency id="StyleCop.Analyzers" version="[1.3.180]" include="All" />'
 NUSPEC="$WORK/Aprbrown.Analyzers.nuspec"
-printf '%s\n' \
-  '<?xml version="1.0" encoding="utf-8"?>' \
-  '<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">' \
-  '  <metadata>' \
-  '    <id>Aprbrown.Analyzers</id>' \
-  '    <version>0.0.1-test</version>' \
-  '  </metadata>' \
-  '</package>' > "$NUSPEC"
+make_nuspec "$NUSPEC" "$MEZIANTOU_DEPENDENCY" "$STYLECOP_DEPENDENCY"
 STUB="$WORK/stub"
 echo 'stub' > "$STUB"
 
@@ -89,13 +105,14 @@ GOOD_README="$REPO_ROOT/docs/consuming.md"
 
 # Every entry the packed-file list names, so a case can add one too many or swap one entry's
 # content and be refused for exactly that.
-ALLOWLISTED=(
-  'Aprbrown.Analyzers.nuspec='"$NUSPEC"
+ALLOWLISTED_EXCEPT_NUSPEC=(
   'analyzers/dotnet/cs/Aprbrown.Analyzers.dll='"$STUB"
   'analyzers/dotnet/cs/Aprbrown.Analyzers.CodeFixes.dll='"$STUB"
   'build/Aprbrown.Analyzers.globalconfig='"$STUB"
   'build/Aprbrown.Analyzers.props='"$STUB"
+  'build/Aprbrown.Analyzers.targets='"$STUB"
 )
+ALLOWLISTED=('Aprbrown.Analyzers.nuspec='"$NUSPEC" "${ALLOWLISTED_EXCEPT_NUSPEC[@]}")
 
 # --- the allowlist ------------------------------------------------------------------------------
 # A pack glob that quietly widens. Nothing downstream of the allowlist would notice an extra file,
@@ -105,6 +122,32 @@ make_nupkg "$EXTRA_ENTRY" "${ALLOWLISTED[@]}" "README.md=$GOOD_README" "build/st
 assert_refused 'packed contents do not match the §4.2 allowlist' \
   'a package carrying a file the allowlist does not name is refused' \
   "$EXTRA_ENTRY"
+
+# --- the vendor dependencies ------------------------------------------------------------------------
+# Each package is the allowlist with a nuspec whose dependencies are wrong in one way only.
+# assert_vendor_dependencies_refused <message> <name> <dependency-element>...
+assert_vendor_dependencies_refused() {
+  local want_message="$1" name="$2"; shift 2
+  local case_dir
+  case_dir="$(mktemp -d "$WORK/dependencies.XXXXXX")"
+  make_nuspec "$case_dir/Aprbrown.Analyzers.nuspec" "$@"
+  make_nupkg "$case_dir/case.nupkg" \
+    "Aprbrown.Analyzers.nuspec=$case_dir/Aprbrown.Analyzers.nuspec" \
+    "${ALLOWLISTED_EXCEPT_NUSPEC[@]}" "README.md=$GOOD_README"
+  assert_refused "$want_message" "$name" "$case_dir/case.nupkg"
+}
+
+assert_vendor_dependencies_refused 'should depend on exactly Meziantou.Analyzer and StyleCop.Analyzers; found: StyleCop.Analyzers' \
+  'a package missing a vendor dependency is refused, naming what it has' \
+  "$STYLECOP_DEPENDENCY"
+
+assert_vendor_dependencies_refused 'a vendor dependency is not at an exact version' \
+  'a package carrying a vendor at a minimum version is refused' \
+  "$MEZIANTOU_DEPENDENCY" '<dependency id="StyleCop.Analyzers" version="1.3.180" include="All" />'
+
+assert_vendor_dependencies_refused 'a vendor dependency excludes assets from the consumer' \
+  'a package excluding a vendor'"'"'s analyzers is refused' \
+  '<dependency id="Meziantou.Analyzer" version="[3.0.354]" exclude="Build,Analyzers" />' "$STYLECOP_DEPENDENCY"
 
 # --- the expected ruleset --------------------------------------------------------------------------
 # One rule switched on in the shipped config and not in the expected ruleset: a change to the house
@@ -127,6 +170,7 @@ DRIFTED_ENTRIES=(
   'analyzers/dotnet/cs/Aprbrown.Analyzers.CodeFixes.dll='"$STUB"
   'build/Aprbrown.Analyzers.globalconfig='"$DRIFTED_CONFIG"
   'build/Aprbrown.Analyzers.props='"$STUB"
+  'build/Aprbrown.Analyzers.targets='"$STUB"
   'README.md='"$GOOD_README"
 )
 DRIFTED="$WORK/drifted.nupkg"

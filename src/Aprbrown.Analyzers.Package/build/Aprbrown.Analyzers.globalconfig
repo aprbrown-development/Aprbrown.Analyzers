@@ -524,17 +524,24 @@ dotnet_diagnostic.CA1874.severity = warning
 dotnet_diagnostic.CA1875.severity = warning
 
 # ---------------------------------------------------------------------------------------------
-# The StyleCop ordering tier — StyleCop.Analyzers 1.2.0-beta.556.
+# The StyleCop ordering tier — StyleCop.Analyzers 1.3.180.
 #
 # Four rules, and only four. StyleCop is the one mainstream analyzer that ships member-ordering
-# rules, which is the whole reason it is referenced; this is not a StyleCop adoption. Every other
+# rules, which is the whole reason it is carried; this is not a StyleCop adoption. Every other
 # SA rule stays off under the blanket, so no category-StyleCop.CSharp.*.severity = none line is
 # needed: under a blanket it is redundant, and a category line in this file would break the seal
 # even when it points downwards.
 #
 # Severities read off the vendor's descriptors during derivation, like every other tier: all four
 # default to Warning.
+#
+# SA0001 is named only to switch it off. StyleCop reports it once per project that generates no XML
+# documentation file, with no location, and the blanket cannot reach a diagnostic that has no
+# syntax tree to resolve options against. Naming its ID does reach it.
 # ---------------------------------------------------------------------------------------------
+
+# SA0001 — XML comment analysis disabled
+dotnet_diagnostic.SA0001.severity = none
 
 # SA1201 — Elements should appear in the correct order
 dotnet_diagnostic.SA1201.severity = warning

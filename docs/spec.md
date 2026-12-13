@@ -35,7 +35,8 @@ README. Do not duplicate them here.
 `DiagnosticSuppressor`, `APBS0001`, that leaves interface implementations to `APB0003` (section 3.3,
 ADR-0005).
 
-The package takes **no dependency** on `Meziantou.Analyzer` or `StyleCop.Analyzers` (ADR-0002).
+The package depends on `Meziantou.Analyzer` and `StyleCop.Analyzers` at exact versions (ADR-0011,
+superseding ADR-0002 decision 1, under which it took no dependency on either).
 
 ---
 
@@ -185,7 +186,6 @@ Not in the shipped config, documented in [`consuming.md`](consuming.md) as a tem
 | `APB0001 = none` under `[tests/**.cs]` | Path-scoped; test primary constructors hold values, not dependencies |
 | `MA0048 = none`, repository-wide or path-scoped | A deviation, not always a carve-out: Razor and EF naming are path-shaped, a file-per-type convention is not — see section 10 correction 14 |
 | `MA0051 = none` for EF `Migrations/` | Path-scoped; generated code |
-| `SA0001 = none` for any project without an XML documentation file | Reported with no location, so the blanket cannot reach it — see section 10 correction 11 |
 
 Path scoping cannot travel: a global AnalyzerConfig accepts only exact absolute file paths as section
 headers, and rejects globs outright with `InvalidGlobalSectionName`, dropping the section. An absolute
@@ -915,10 +915,9 @@ Only `EveIndustryTools` has config of its own, but the pattern is general:
 - **Reconcile by subtraction.** Delete every local entry the shipped config now sets identically.
   What remains is the repository's genuine deviation set, and it should be short enough to justify
   line by line.
-- **A different pinned `Meziantou.Analyzer` version is fine** and needs no resolution — the package
-  carries no dependency on it (ADR-0002). The repository keeps its pin. Rules in the shipped config
-  that its version does not implement are inert; rules its version adds arrive disabled under the
-  blanket.
+- **Its own `Meziantou.Analyzer` pin is deleted.** The package carries the vendor analyzers at exact
+  versions (ADR-0011), and a direct reference at any other version fails the restore with `NU1608`
+  or `NU1605`.
 - **Keep local anything path-scoped**, which cannot travel regardless.
 - **Adoption cost on naming is zero fleet-wide; on accessibility it is not** — private-field
   `_camelCase` and private-static `PascalCase` measured 0 across all six repositories. `IDE0040`
@@ -1056,6 +1055,8 @@ Recorded so a reader of the map's history is not misled.
     the shipped config is a ruleset decision in its own right — a rule the package names on every
     consumer's behalf — and under ADR-0004 it belongs in its own ticket, weighed against the cost it
     currently pushes onto every consumer: one line of onboarding boilerplate, forever.
+    ADR-0011 takes that line: once the package carries StyleCop, it owns `SA0001` too, and the
+    shipped config names it at `none`.
 12. **`IDE0003` cannot fire in a build, so one house convention is IDE-only.** Section 2.3 step 4
     enumerates `IDE0003` and `IDE0009` alongside the four `dotnet_style_qualification_for_*`
     options, and every other rule in that step gates a build. This pair does not. `IDE0003`
