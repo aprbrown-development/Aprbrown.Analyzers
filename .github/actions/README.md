@@ -2,13 +2,13 @@
 
 This repository is public, so it can't call the private `aprbrown-development/Standards`
 workflows and actions. It carries its own copy of each one it needs instead. Every copy mirrors
-**Standards v3.1.0**. When Standards releases again, diff each copy against the new tag, bring it
+**Standards v3.1.1**. When Standards releases again, diff each copy against the new tag, bring it
 across, and update the release named here.
 
 | Copy | Mirrors | Differs by |
 |---|---|---|
 | `baseline-check/` | `.github/actions/baseline-check/` | `baseline/` sits beside the script, holding a copy of Standards' `baseline/`, and `DEFAULT_BASELINE` points there. |
-| `pipeline-check/` | `.github/actions/pipeline-check/` | `tests/starter-ci.yml` sits beside the tests, holding a copy of Standards' `starter/ci.yml`, and the starter test reads it there. |
+| `pipeline-check/` | `.github/actions/pipeline-check/` | `tests/starter-ci.yml` sits beside the tests, holding a copy of Standards' `starter/ci.yml`, which the starter test reads in place of Standards' own. |
 | `scan/` | `.github/workflows/scan.yml` | A composite action rather than a reusable workflow, so `release.yml` can run the Scan without `workflow_call`. Its steps are the `scan` job's, after the checkout. |
 | `scan-policy/` | `.github/actions/scan-policy/` | Nothing. |
 | `setup-editorconfig-checker/` | `.github/actions/setup-editorconfig-checker/` | Nothing. |

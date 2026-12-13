@@ -36,11 +36,11 @@ jobs:
 
   scan:
     if: github.event.action != 'closed'
-    uses: aprbrown-development/Standards/.github/workflows/scan.yml@v3.1.0
+    uses: aprbrown-development/Standards/.github/workflows/scan.yml@v3.1.1
 
   baseline:
     if: github.event.action != 'closed'
-    uses: aprbrown-development/Standards/.github/workflows/baseline-check.yml@v3.1.0
+    uses: aprbrown-development/Standards/.github/workflows/baseline-check.yml@v3.1.1
 
   lint:
     needs: [build, scan]
@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: aprbrown-development/Standards/.github/actions/setup-editorconfig-checker@v3.1.0
+      - uses: aprbrown-development/Standards/.github/actions/setup-editorconfig-checker@v3.1.1
 
       - name: Lint
         run: scripts/lint
@@ -63,14 +63,14 @@ jobs:
   test-coverage:
     needs: [build, scan]
     if: github.event.action != 'closed'
-    uses: aprbrown-development/Standards/.github/workflows/test-coverage.yml@v3.1.0
+    uses: aprbrown-development/Standards/.github/workflows/test-coverage.yml@v3.1.1
 
   sonarqube:
     needs: [build, scan, test-coverage]
     if: >-
       github.event.action != 'closed'
       && github.event.pull_request.user.login != 'dependabot[bot]'
-    uses: aprbrown-development/Standards/.github/workflows/sonar.yml@v3.1.0
+    uses: aprbrown-development/Standards/.github/workflows/sonar.yml@v3.1.1
     with:
       project-key: <project-key>
       sarif-artifact: ${{ needs.scan.outputs.sarif-artifact }}
@@ -82,7 +82,7 @@ jobs:
   compare:
     if: github.event_name == 'pull_request' && github.event.action != 'closed'
     needs: sonarqube
-    uses: aprbrown-development/Standards/.github/workflows/sonar-pr-compare.yml@v3.1.0
+    uses: aprbrown-development/Standards/.github/workflows/sonar-pr-compare.yml@v3.1.1
     with:
       project-key: <project-key>
       pr-number: ${{ github.event.pull_request.number }}
@@ -92,7 +92,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request' && github.event.action == 'closed'
       && github.event.pull_request.user.login != 'dependabot[bot]'
-    uses: aprbrown-development/Standards/.github/workflows/sonar-pr-cleanup.yml@v3.1.0
+    uses: aprbrown-development/Standards/.github/workflows/sonar-pr-cleanup.yml@v3.1.1
     with:
       project-key: <project-key>
       pr-number: ${{ github.event.pull_request.number }}

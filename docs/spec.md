@@ -764,7 +764,7 @@ the ruleset functions.
 
 ADR-0003 and ADR-0004 settle these; the deliverables are listed here so nothing is missed.
 
-- `.github/workflows/ci.yml` — the Pipeline workflow of Standards v3.1.0: PRs, `main` pushes,
+- `.github/workflows/ci.yml` — the Pipeline workflow of Standards v3.1.1: PRs, `main` pushes,
   dispatch and the weekly Scheduled run. Build (restore in locked mode, build, test, pack a smoke
   version, and run `verify-package.sh` against it) and the Scan run in parallel on GitHub-hosted
   runners, beside the baseline and pipeline checks; Lint follows them. On the repository's own

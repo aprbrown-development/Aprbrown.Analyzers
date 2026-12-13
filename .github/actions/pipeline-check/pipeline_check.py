@@ -15,6 +15,7 @@ import argparse
 import re
 import sys
 import tomllib
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from functools import cached_property
 from fnmatch import fnmatchcase
@@ -64,6 +65,20 @@ PIPELINE_SCOPE = "the Pipeline workflow"
 WORKFLOW_SCOPE = "any workflow"
 PINNED_SCOPE = "any workflow or action"
 PIPELINE_WORKFLOW_RULE = "pipeline workflow"
+BUILD_AND_SCAN_RULE = "build and scan"
+WAITS_ON_BUILD_AND_SCAN_RULE = "waits on build and scan"
+TEST_COVERAGE_RULE = "test-coverage"
+SONAR_RULE = "sonar"
+LINT_RULE = "lint"
+COMPARE_RULE = "compare"
+CONCURRENCY_RULE = "concurrency"
+SCHEDULED_RUN_RULE = "scheduled run"
+MARKDOWN_PATHS_IGNORE_RULE = "markdown paths-ignore"
+CLEANUP_RULE = "cleanup"
+HAND_WRITTEN_SONAR_RULE = "hand-written sonar"
+THIRD_PARTY_PIN_RULE = "third-party pin"
+DOCKER_PIN_RULE = "docker pin"
+STANDARDS_TAG_RULE = "standards tag"
 
 
 @dataclass(frozen=True)
@@ -295,7 +310,7 @@ class Rule:
 
     id: str
     scope: str
-    check: object
+    check: Callable[[Repo | Workflow, Recognition], Iterable[Finding]]
     repo_wide: bool = False
 
     def findings(self, repo, pipeline, recognition):
@@ -467,12 +482,12 @@ def _pipeline_workflow_findings(repo, _recognition):
 def _build_and_scan_findings(pipeline, recognition):
     scan = _scan_job(pipeline, recognition)
     if BUILD not in pipeline.jobs:
-        yield Finding(pipeline.path, "build and scan", f"No job is named `{BUILD}`.")
+        yield Finding(pipeline.path, BUILD_AND_SCAN_RULE, f"No job is named `{BUILD}`.")
         return
     if scan in pipeline.waits_on(BUILD):
-        yield Finding(pipeline.path, "build and scan", f"`{BUILD}` needs the Scan job, `{scan}`.")
+        yield Finding(pipeline.path, BUILD_AND_SCAN_RULE, f"`{BUILD}` needs the Scan job, `{scan}`.")
     if BUILD in pipeline.waits_on(scan):
-        yield Finding(pipeline.path, "build and scan", f"The Scan job, `{scan}`, needs `{BUILD}`.")
+        yield Finding(pipeline.path, BUILD_AND_SCAN_RULE, f"The Scan job, `{scan}`, needs `{BUILD}`.")
 
 
 def _waits_on_build_and_scan_findings(pipeline, recognition):
@@ -488,63 +503,63 @@ def _waits_on_build_and_scan_findings(pipeline, recognition):
             continue
         missing = [stage for stage in first_stage if stage not in pipeline.waits_on(job_id)]
         if missing:
-            yield Finding(pipeline.path, "waits on build and scan", f"`{job_id}` doesn't wait on {_either(missing)}.")
+            yield Finding(pipeline.path, WAITS_ON_BUILD_AND_SCAN_RULE, f"`{job_id}` doesn't wait on {_either(missing)}.")
 
 
 def _test_coverage_findings(pipeline, recognition):
     if not recognition.jobs(pipeline, TEST_COVERAGE):
-        yield Finding(pipeline.path, "test-coverage", recognition.no_job(TEST_COVERAGE))
+        yield Finding(pipeline.path, TEST_COVERAGE_RULE, recognition.no_job(TEST_COVERAGE))
 
 
 def _sonar_findings(pipeline, recognition):
     sonar_jobs = recognition.jobs(pipeline, SONAR)
     if not sonar_jobs:
-        yield Finding(pipeline.path, "sonar", recognition.no_job(SONAR))
+        yield Finding(pipeline.path, SONAR_RULE, recognition.no_job(SONAR))
     required = [BUILD, _scan_job(pipeline, recognition), *recognition.jobs(pipeline, TEST_COVERAGE)]
     for job_id in sonar_jobs:
         missing = [need for need in required if need not in pipeline.needs(job_id)]
         if missing:
-            yield Finding(pipeline.path, "sonar", f"`{job_id}` doesn't need {_either(missing)} directly.")
+            yield Finding(pipeline.path, SONAR_RULE, f"`{job_id}` doesn't need {_either(missing)} directly.")
 
 
 def _lint_findings(pipeline, recognition):
     if LINT not in pipeline.jobs:
-        yield Finding(pipeline.path, "lint", f"No job is named `{LINT}`.")
+        yield Finding(pipeline.path, LINT_RULE, f"No job is named `{LINT}`.")
         return
     missing = [need for need in (BUILD, _scan_job(pipeline, recognition)) if need not in pipeline.needs(LINT)]
     if missing:
-        yield Finding(pipeline.path, "lint", f"`{LINT}` doesn't need {_either(missing)} directly.")
+        yield Finding(pipeline.path, LINT_RULE, f"`{LINT}` doesn't need {_either(missing)} directly.")
     runs = [str(step.get("run", "")) for step in pipeline.steps(LINT)]
     if not any(RUNS_SCRIPTS_LINT.search(run) for run in runs):
-        yield Finding(pipeline.path, "lint", f"No step of `{LINT}` runs `scripts/lint`.")
+        yield Finding(pipeline.path, LINT_RULE, f"No step of `{LINT}` runs `scripts/lint`.")
     if not runs or runs[-1].strip() != GIT_DIFF:
-        yield Finding(pipeline.path, "lint", f"The last step of `{LINT}` doesn't run `{GIT_DIFF}`.")
+        yield Finding(pipeline.path, LINT_RULE, f"The last step of `{LINT}` doesn't run `{GIT_DIFF}`.")
 
 
 def _compare_findings(pipeline, recognition):
     compare_jobs = recognition.jobs(pipeline, COMPARE)
     if not compare_jobs:
-        yield Finding(pipeline.path, "compare", recognition.no_job(COMPARE))
+        yield Finding(pipeline.path, COMPARE_RULE, recognition.no_job(COMPARE))
     sonar_jobs = recognition.jobs(pipeline, SONAR)
     for job_id in compare_jobs:
         if sonar_jobs and not set(sonar_jobs) & set(pipeline.needs(job_id)):
-            yield Finding(pipeline.path, "compare", f"`{job_id}` doesn't need the Sonar job, `{sonar_jobs[0]}`.")
+            yield Finding(pipeline.path, COMPARE_RULE, f"`{job_id}` doesn't need the Sonar job, `{sonar_jobs[0]}`.")
 
 
 def _concurrency_findings(pipeline, _recognition):
     concurrency = pipeline.data.get("concurrency")
     block = {key: _normalised(concurrency.get(key)) for key in PIPELINE_CONCURRENCY} if isinstance(concurrency, dict) else None
     if block != PIPELINE_CONCURRENCY:
-        yield Finding(pipeline.path, "concurrency", "The workflow's `concurrency:` isn't the Pipeline workflow's block.")
+        yield Finding(pipeline.path, CONCURRENCY_RULE, "The workflow's `concurrency:` isn't the Pipeline workflow's block.")
 
 
 def _scheduled_run_findings(pipeline, _recognition):
     if not _runs_on_push_to_main(pipeline):
-        yield Finding(pipeline.path, "scheduled run", f"The workflow doesn't run on push to `{MAIN}`.")
+        yield Finding(pipeline.path, SCHEDULED_RUN_RULE, f"The workflow doesn't run on push to `{MAIN}`.")
     schedule = pipeline.triggers.get("schedule")
     entries = schedule if isinstance(schedule, list) else []
     if SCHEDULED_RUN_CRON not in (_normalised(entry.get("cron")) for entry in entries if isinstance(entry, dict)):
-        yield Finding(pipeline.path, "scheduled run", f"The workflow has no `schedule` with `cron: '{SCHEDULED_RUN_CRON}'`.")
+        yield Finding(pipeline.path, SCHEDULED_RUN_RULE, f"The workflow has no `schedule` with `cron: '{SCHEDULED_RUN_CRON}'`.")
 
 
 def _markdown_paths_ignore_findings(pipeline, _recognition):
@@ -554,12 +569,12 @@ def _markdown_paths_ignore_findings(pipeline, _recognition):
         filters = pipeline.triggers[event]
         paths_ignore = filters.get("paths-ignore") if isinstance(filters, dict) else None
         if MARKDOWN_PATHS not in _patterns(paths_ignore):
-            yield Finding(pipeline.path, "markdown paths-ignore", f"The `{event}` trigger has no `paths-ignore: ['{MARKDOWN_PATHS}']`.")
+            yield Finding(pipeline.path, MARKDOWN_PATHS_IGNORE_RULE, f"The `{event}` trigger has no `paths-ignore: ['{MARKDOWN_PATHS}']`.")
 
 
 def _cleanup_findings(repo, recognition):
     if not recognition.workflows_with(repo, CLEANUP):
-        yield Finding(WORKFLOWS_DIRECTORY, "cleanup", recognition.no_workflow(CLEANUP))
+        yield Finding(WORKFLOWS_DIRECTORY, CLEANUP_RULE, recognition.no_workflow(CLEANUP))
 
 
 def _hand_written_sonar_findings(repo, _recognition):
@@ -569,7 +584,7 @@ def _hand_written_sonar_findings(repo, _recognition):
                 match = SONAR_ACTION.fullmatch(str(step.get("uses", "")))
                 if match:
                     message = f"`{job_id}` uses `{match.group('name')}`; use `sonar.yml`."
-                    yield Finding(workflow.path, "hand-written sonar", message)
+                    yield Finding(workflow.path, HAND_WRITTEN_SONAR_RULE, message)
 
 
 def _third_party_pin_findings(repo, _recognition):
@@ -577,15 +592,15 @@ def _third_party_pin_findings(repo, _recognition):
         if not _is_third_party(reference.target):
             continue
         if not COMMIT_SHA.fullmatch(reference.ref):
-            yield Finding(reference.file, "third-party pin", f"{reference.label}, not pinned by full commit SHA.")
+            yield Finding(reference.file, THIRD_PARTY_PIN_RULE, f"{reference.label}, not pinned by full commit SHA.")
         elif not VERSION_COMMENT.fullmatch(reference.trailing):
-            yield Finding(reference.file, "third-party pin", f"{reference.label} without a `# vX.Y.Z` comment.")
+            yield Finding(reference.file, THIRD_PARTY_PIN_RULE, f"{reference.label} without a `# vX.Y.Z` comment.")
 
 
 def _docker_pin_findings(repo, _recognition):
     for reference in _references_in(repo):
         if reference.target.startswith(DOCKER_PREFIX) and not DOCKER_DIGEST.search(reference.target):
-            yield Finding(reference.file, "docker pin", f"{reference.label}, not pinned by `@sha256:` digest.")
+            yield Finding(reference.file, DOCKER_PIN_RULE, f"{reference.label}, not pinned by `@sha256:` digest.")
 
 
 def _standards_tag_findings(repo, _recognition):
@@ -596,10 +611,10 @@ def _standards_tag_findings(repo, _recognition):
         if EXACT_TAG.fullmatch(reference.ref):
             tags.add(reference.ref)
         else:
-            yield Finding(reference.file, "standards tag", f"{reference.label}, not an exact `@vX.Y.Z` or `@vX.Y.Z-rc.N` tag.")
+            yield Finding(reference.file, STANDARDS_TAG_RULE, f"{reference.label}, not an exact `@vX.Y.Z` or `@vX.Y.Z-rc.N` tag.")
     if len(tags) > 1:
         named = ", ".join(f"`{tag}`" for tag in sorted(tags, key=_version))
-        yield Finding(WORKFLOWS_DIRECTORY, "standards tag", f"Standards references name more than one tag: {named}.")
+        yield Finding(WORKFLOWS_DIRECTORY, STANDARDS_TAG_RULE, f"Standards references name more than one tag: {named}.")
 
 
 def _version(tag):
@@ -708,20 +723,20 @@ def _count(items, noun):
 
 RULES = (
     Rule(PIPELINE_WORKFLOW_RULE, WORKFLOWS_DIRECTORY, _pipeline_workflow_findings),
-    Rule("build and scan", PIPELINE_SCOPE, _build_and_scan_findings),
-    Rule("waits on build and scan", PIPELINE_SCOPE, _waits_on_build_and_scan_findings),
-    Rule("test-coverage", PIPELINE_SCOPE, _test_coverage_findings),
-    Rule("sonar", PIPELINE_SCOPE, _sonar_findings),
-    Rule("lint", PIPELINE_SCOPE, _lint_findings),
-    Rule("compare", PIPELINE_SCOPE, _compare_findings),
-    Rule("concurrency", PIPELINE_SCOPE, _concurrency_findings),
-    Rule("scheduled run", PIPELINE_SCOPE, _scheduled_run_findings),
-    Rule("markdown paths-ignore", PIPELINE_SCOPE, _markdown_paths_ignore_findings),
-    Rule("cleanup", WORKFLOWS_DIRECTORY, _cleanup_findings),
-    Rule("hand-written sonar", WORKFLOW_SCOPE, _hand_written_sonar_findings),
-    Rule("third-party pin", PINNED_SCOPE, _third_party_pin_findings),
-    Rule("docker pin", PINNED_SCOPE, _docker_pin_findings),
-    Rule("standards tag", PINNED_SCOPE, _standards_tag_findings, repo_wide=True),
+    Rule(BUILD_AND_SCAN_RULE, PIPELINE_SCOPE, _build_and_scan_findings),
+    Rule(WAITS_ON_BUILD_AND_SCAN_RULE, PIPELINE_SCOPE, _waits_on_build_and_scan_findings),
+    Rule(TEST_COVERAGE_RULE, PIPELINE_SCOPE, _test_coverage_findings),
+    Rule(SONAR_RULE, PIPELINE_SCOPE, _sonar_findings),
+    Rule(LINT_RULE, PIPELINE_SCOPE, _lint_findings),
+    Rule(COMPARE_RULE, PIPELINE_SCOPE, _compare_findings),
+    Rule(CONCURRENCY_RULE, PIPELINE_SCOPE, _concurrency_findings),
+    Rule(SCHEDULED_RUN_RULE, PIPELINE_SCOPE, _scheduled_run_findings),
+    Rule(MARKDOWN_PATHS_IGNORE_RULE, PIPELINE_SCOPE, _markdown_paths_ignore_findings),
+    Rule(CLEANUP_RULE, WORKFLOWS_DIRECTORY, _cleanup_findings),
+    Rule(HAND_WRITTEN_SONAR_RULE, WORKFLOW_SCOPE, _hand_written_sonar_findings),
+    Rule(THIRD_PARTY_PIN_RULE, PINNED_SCOPE, _third_party_pin_findings),
+    Rule(DOCKER_PIN_RULE, PINNED_SCOPE, _docker_pin_findings),
+    Rule(STANDARDS_TAG_RULE, PINNED_SCOPE, _standards_tag_findings, repo_wide=True),
     *(Rule(script, script, _script_findings(script)) for script in SCRIPTS),
 )
 RULES_BY_ID = {rule.id: rule for rule in RULES}

@@ -5,9 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline_check import Repo, Workflow, evaluate, main
+from pipeline_check import STANDARDS_ROOT, Repo, Workflow, evaluate, main
 
-STARTER_CI = Path(__file__).with_name("starter-ci.yml")
 CI = ".github/workflows/ci.yml"
 PIPELINE = """\
 name: ci
@@ -52,6 +51,13 @@ jobs:
     uses: aprbrown-development/Standards/.github/workflows/sonar-pr-cleanup.yml@v1.4.0
 """
 EXECUTABLE_SCRIPTS = {"scripts/lint": True, "scripts/format": True}
+MIRRORED_STARTER_CI = Path(__file__).parent / "starter-ci.yml"
+STANDARDS_STARTER_CI = STANDARDS_ROOT / "starter/ci.yml"
+
+
+def starter_ci():
+    """The starter Pipeline workflow: a mirroring repo's copy beside these tests, else Standards' own."""
+    return MIRRORED_STARTER_CI if MIRRORED_STARTER_CI.is_file() else STANDARDS_STARTER_CI
 
 
 def run(workflows, scripts=None, deviations=None):
@@ -70,7 +76,7 @@ class StarterTests(unittest.TestCase):
     def test_starter_ci_with_executable_scripts_has_no_findings(self):
         repo = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (repo / ".github/workflows").mkdir(parents=True)
-        (repo / ".github/workflows/ci.yml").write_text(STARTER_CI.read_text())
+        (repo / ".github/workflows/ci.yml").write_text(starter_ci().read_text())
         write_script(repo, "scripts/lint")
         write_script(repo, "scripts/format")
         output = io.StringIO()
