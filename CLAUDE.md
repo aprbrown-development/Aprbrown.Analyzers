@@ -5,8 +5,12 @@ Guidance for Claude Code when working in this repository.
 Aprbrown.Analyzers is a Roslyn analyzer + code fix package for .NET. See `README.md`
 for the planned layout and build commands.
 
-Run `scripts/check` before a PR: it restores, builds with warnings as errors, and runs the
-tests, as CI does.
+Run `scripts/check` before a PR: it runs `scripts/lint` (editorconfig-checker and
+`dotnet format --verify-no-changes`), restores, builds with warnings as errors, and runs the
+tests, as CI does. `scripts/format` fixes what `dotnet format` reports.
+
+Every project restores with a `packages.lock.json`, and CI restores in locked mode: commit the
+lockfile a package change rewrites.
 
 Run tests alone with `dotnet test --solution Aprbrown.Analyzers.slnx -c Release` (the .NET 10
 SDK rejects a positional solution).
