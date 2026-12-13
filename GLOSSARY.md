@@ -47,6 +47,12 @@ A deviation scoped to a path glob, such as relaxing a rule under `tests/`. Disti
 deviation because path scoping *cannot* travel in a global config and is therefore always local.
 _Avoid_: exclusion, path exception, ignore rule
 
+**Baseline Deviation**:
+An intentional drift of this repository's own pipeline or Baseline files from `Standards`, declared
+with a reason in `.github/baseline-deviations.toml`. `Standards` calls it a Deviation; it has nothing
+to do with the house ruleset.
+_Avoid_: deviation (unqualified), exception
+
 **The fleet**:
 The owner's .NET repositories that adopt the package. Membership is not enumerated: a repository joins
 by onboarding, and each is responsible for meeting the standard this package defines.

@@ -29,15 +29,16 @@ concurrency:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
+  RestoreLockedMode: true
 
 jobs:
   build:
     name: Build, test and verify the package
     if: github.event.action != 'closed'
     # GitHub-hosted: the org's homelab runners are closed to public repositories, the repository's
-    # own homelab runner takes only the SonarQube analysis and the coverage run that feeds it
-    # (docs/adr/0006), and the fleet's ruleset should not depend on the homelab being up. The
-    # repository is public, so the Actions allowance is no constraint.
+    # own homelab runner takes only the SonarQube analysis and the coverage run that feeds it, and
+    # the fleet's ruleset should not depend on the homelab being up. The repository is public, so
+    # the Actions allowance is no constraint.
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -222,7 +223,7 @@ jobs:
     needs: [build, scan]
     if: >-
       github.event.action != 'closed'
-      && (github.event_name != 'pull_request'
+      && ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
         || (github.event.pull_request.head.repo.full_name == github.repository
           && github.event.pull_request.user.login != 'dependabot[bot]'))
     runs-on: [self-hosted, linux, homelab-public]
@@ -260,7 +261,7 @@ jobs:
     needs: [build, scan, test-coverage]
     if: >-
       github.event.action != 'closed'
-      && (github.event_name != 'pull_request'
+      && ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
         || (github.event.pull_request.head.repo.full_name == github.repository
           && github.event.pull_request.user.login != 'dependabot[bot]'))
     runs-on: [self-hosted, linux, homelab-public]

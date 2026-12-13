@@ -8,9 +8,9 @@
 
 ## Context
 
-Standards v3.0.0 gives every repository in the fleet one Pipeline workflow. A Build job and a Scan
-job run in parallel, and Lint, a test-coverage job, the Sonar job, its PR compare and the PR
-project's cleanup all wait on both. Its workflows and actions are private, so this public
+Standards v3.0.0 gives every repository of the organisation one Pipeline workflow. A Build job and
+a Scan job run in parallel, and Lint, a test-coverage job, the Sonar job, its PR compare and the
+PR project's cleanup all wait on both. Its workflows and actions are private, so this public
 repository can't call them. Standards' own choices also don't all fit here:
 
 - Its .NET coverage is coverlet's opencover on VSTest, and every leg runs on the org's homelab
@@ -35,19 +35,26 @@ repository can't call them. Standards' own choices also don't all fit here:
 4. **Run the PR compare as its own job after the Sonar job**, in Standards' shape, rather than as
    the Sonar job's last step. Both queue on the one runner.
 5. **Don't copy the pipeline check.** It can't recognise a copy of `scan.yml`, so the shape is kept
-   by hand. The intended drift is still declared in `.github/baseline-deviations.toml`: the
-   Pipeline workflow runs on Markdown-only changes.
+   by hand. The intended drift is still declared as a Baseline Deviation in
+   `.github/baseline-deviations.toml`: the Pipeline workflow runs on Markdown-only changes.
+   `test-coverage` also skips fork and Dependabot pull requests, which can't use the
+   `homelab-public` runner. Standards guards only its Sonar job, against Dependabot alone.
 6. **Let Dependabot propose any NuGet update except Roslyn's.** An `allow` list also limits
    security updates, so the list of three packages would leave a fixable CVE that the Scan fails on
    without a proposed fix. `Microsoft.CodeAnalysis.CSharp` and `.Workspaces` stay ignored, because
    raising them raises the host floor (ADR-0007).
+7. **Keep the MSBuild files' 2-space indent and relax editorconfig-checker's indent size.** A
+   `[*.{csproj,props,targets}]` section states the 2-space indent after the Baseline's 4-space one.
+   Reindenting would break the aligned continuation lines of the MSBuild files and the Markdown
+   lists. So `.editorconfig-checker.json` turns off `IndentSize`, as Standards' own does, and the
+   other checks still run on every tracked file.
 
 ## Considered options
 
 - **Moving to coverlet on VSTest**, to match Standards' .NET leg. It changes the test platform for
   no gain, and the job would still have to run on the homelab runner for its paths to match.
-- **Keeping a concurrency group per push to `main`** with a declared Deviation. It keeps a verdict
-  for every commit, at the cost of running every queued push in full.
+- **Keeping a concurrency group per push to `main`** with a declared Baseline Deviation. It keeps a
+  verdict for every commit, at the cost of running every queued push in full.
 - **Patching a copy of the pipeline check** to recognise local copies. The patched copy would no
   longer mirror any release.
 
