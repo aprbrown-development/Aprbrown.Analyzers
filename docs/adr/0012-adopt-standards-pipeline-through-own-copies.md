@@ -8,7 +8,7 @@
 
 ## Context
 
-Standards v3.0.0 gives every repository of the organisation one Pipeline workflow. A Build job and
+Standards v3 gives every repository of the organisation one Pipeline workflow. A Build job and
 a Scan job run in parallel, and Lint, a test-coverage job, the Sonar job, its PR compare and the
 PR project's cleanup all wait on both. Its workflows and actions are private, so this public
 repository can't call them. Standards' own choices also don't all fit here:
@@ -18,7 +18,9 @@ repository can't call them. Standards' own choices also don't all fit here:
   Microsoft.Testing.Platform.
 - Its concurrency block puts every push to `main` in one group. A third quick push replaces the
   pending run, so the commit between two merges can go without a verdict.
-- Its pipeline check finds the Pipeline workflow by the call to Standards' `scan.yml`.
+- Its pipeline check finds the Pipeline workflow by the call to Standards' `scan.yml`, unless a
+  `pipeline workflow` Deviation makes the repository a mirroring repo (v3.1.0). Then it finds the
+  workflow as the one with a `scan` job, and each stage by its job id.
 - Its Pipeline workflow skips Markdown-only changes, but Markdown is a build input here.
 
 ## Decision
@@ -34,11 +36,13 @@ repository can't call them. Standards' own choices also don't all fit here:
    starts. A pending one is replaced by a newer push, whose run covers the newer commit.
 4. **Run the PR compare as its own job after the Sonar job**, in Standards' shape, rather than as
    the Sonar job's last step. Both queue on the one runner.
-5. **Don't copy the pipeline check.** It can't recognise a copy of `scan.yml`, so the shape is kept
-   by hand. The intended drift is still declared as a Baseline Deviation in
-   `.github/baseline-deviations.toml`: the Pipeline workflow runs on Markdown-only changes.
-   `test-coverage` also skips fork and Dependabot pull requests, which can't use the
-   `homelab-public` runner. Standards guards only its Sonar job, against Dependabot alone.
+5. **Copy the pipeline check and run it as a mirroring repo.** A `pipeline workflow` Deviation in
+   `.github/baseline-deviations.toml` makes it find the Pipeline workflow's stages by job id, and
+   the `baseline` job runs it after the baseline check. `release.yml`'s Scan job is
+   `release-scan`, so `ci.yml` is the only workflow with a `scan` job. The other intended drift is
+   declared there too: the Pipeline workflow runs on Markdown-only changes. `test-coverage` also
+   skips fork and Dependabot pull requests, which can't use the `homelab-public` runner. Standards
+   guards only its Sonar job, against Dependabot alone.
 6. **Let Dependabot propose any NuGet update except Roslyn's.** An `allow` list also limits
    security updates, so the list of three packages would leave a fixable CVE that the Scan fails on
    without a proposed fix. `Microsoft.CodeAnalysis.CSharp` and `.Workspaces` stay ignored, because
@@ -55,8 +59,9 @@ repository can't call them. Standards' own choices also don't all fit here:
   no gain, and the job would still have to run on the homelab runner for its paths to match.
 - **Keeping a concurrency group per push to `main`** with a declared Baseline Deviation. It keeps a
   verdict for every commit, at the cost of running every queued push in full.
-- **Patching a copy of the pipeline check** to recognise local copies. The patched copy would no
-  longer mirror any release.
+- **Not copying the pipeline check**, keeping the Pipeline workflow's shape by hand. Before v3.1.0
+  the check couldn't recognise a copy of `scan.yml`; now it can, so leaving it out would mean
+  nothing in CI checks the shape.
 
 ## Consequences
 
@@ -65,5 +70,5 @@ repository can't call them. Standards' own choices also don't all fit here:
   (ADR-0010).
 - Two quick merges to `main` can leave the first one's run cancelled while pending. A release cut
   from that commit relies on the next run's verdict.
-- Until Standards' pipeline check recognises a copy, nothing in CI checks the Pipeline workflow's
-  shape.
+- No rule compares the copies with Standards' workflows and actions, so drift in what a copy does
+  is caught only when it is diffed against a new release.

@@ -1,0 +1,31 @@
+name: Pipeline check
+description: >-
+  Lists where the repo's pipeline departs from the Pipeline workflow's shape in
+  the job summary, and fails on a finding without a Deviation or on an invalid
+  Deviation.
+
+inputs:
+  deviations:
+    description: The repo's Deviation file; one that doesn't exist means no Deviations.
+    default: .github/baseline-deviations.toml
+
+runs:
+  using: composite
+  steps:
+    - name: Install PyYAML
+      shell: bash
+      run: |
+        python3 -m venv "$RUNNER_TEMP/pipeline-check"
+        "$RUNNER_TEMP/pipeline-check/bin/pip" install --quiet --disable-pip-version-check \
+          --require-hashes --only-binary :all: --no-deps \
+          -r "$GITHUB_ACTION_PATH/requirements.txt"
+
+    - name: Check the pipeline
+      # An explicit bash runs with pipefail, so tee keeps the script's exit code.
+      shell: bash
+      env:
+        DEVIATIONS: ${{ inputs.deviations }}
+      run: >-
+        "$RUNNER_TEMP/pipeline-check/bin/python" "$GITHUB_ACTION_PATH/pipeline_check.py"
+        --deviations "$DEVIATIONS"
+        | tee -a "$GITHUB_STEP_SUMMARY"

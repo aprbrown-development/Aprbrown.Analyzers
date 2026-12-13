@@ -156,6 +156,16 @@ jobs:
           -s .github/actions/baseline-check/tests
           -t .github/actions/baseline-check
 
+      - name: Pipeline check tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pipeline-check"
+          "$RUNNER_TEMP/pipeline-check/bin/pip" install --quiet --disable-pip-version-check \
+            --require-hashes --only-binary :all: --no-deps \
+            -r .github/actions/pipeline-check/requirements.txt
+          "$RUNNER_TEMP/pipeline-check/bin/python" -m unittest discover \
+            -s .github/actions/pipeline-check/tests \
+            -t .github/actions/pipeline-check
+
       # The release-time gates are the one pair of checks that cannot run at PR time — neither has
       # anything to check until a version number exists — but the *scripts* implementing them can,
       # and by the same reasoning: a parser that first proves itself at release time has already
@@ -192,6 +202,9 @@ jobs:
           persist-credentials: false
 
       - uses: ./.github/actions/baseline-check
+
+      - if: ${{ !cancelled() }}
+        uses: ./.github/actions/pipeline-check
 
   lint:
     name: Lint

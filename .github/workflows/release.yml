@@ -116,7 +116,7 @@ jobs:
           path: artifacts/
           if-no-files-found: error
 
-  scan:
+  release-scan:
     name: Scan
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -130,7 +130,7 @@ jobs:
 
   publish:
     name: Publish to nuget.org
-    needs: [build, scan]
+    needs: [build, release-scan]
     runs-on: ubuntu-latest
     timeout-minutes: 20
 

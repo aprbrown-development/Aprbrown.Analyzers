@@ -764,13 +764,13 @@ the ruleset functions.
 
 ADR-0003 and ADR-0004 settle these; the deliverables are listed here so nothing is missed.
 
-- `.github/workflows/ci.yml` — the Pipeline workflow of Standards v3.0.0: PRs, `main` pushes,
+- `.github/workflows/ci.yml` — the Pipeline workflow of Standards v3.1.0: PRs, `main` pushes,
   dispatch and the weekly Scheduled run. Build (restore in locked mode, build, test, pack a smoke
   version, and run `verify-package.sh` against it) and the Scan run in parallel on GitHub-hosted
-  runners, beside the baseline check; Lint follows them. On the repository's own homelab runner
-  (ADR-0006), a coverage run feeds the SonarQube analysis, a signal on main, and a pull request whose
-  analysis has issues main's doesn't fails the compare (ADR-0010). `.github/actions/README.md` lists
-  the copies of Standards it runs.
+  runners, beside the baseline and pipeline checks; Lint follows them. On the repository's own
+  homelab runner (ADR-0006), a coverage run feeds the SonarQube analysis, a signal on main, and a
+  pull request whose analysis has issues main's doesn't fails the compare (ADR-0010).
+  `.github/actions/README.md` lists the copies of Standards it runs.
 - `.github/workflows/release.yml` — `v*` tags only; the sole workflow holding `id-token: write`.
   Packs with `-p:Version=${GITHUB_REF_NAME#v}` — the tag is the only source of a version number. No
   `NUGET_API_KEY` exists; `NuGet/login` exchanges an OIDC token for a one-hour single-use key.

@@ -1,4 +1,12 @@
 [[deviations]]
+file = ".github/workflows"
+rule = "pipeline workflow"
+reason = """\
+Public repo: it can't call Standards' private Shared workflows, so ci.yml writes their jobs out and \
+runs local copies of Standards' actions, which mirror v3.1.0 (.github/actions/README.md).\
+"""
+
+[[deviations]]
 file = ".github/workflows/ci.yml"
 rule = "markdown paths-ignore"
 reason = """\
