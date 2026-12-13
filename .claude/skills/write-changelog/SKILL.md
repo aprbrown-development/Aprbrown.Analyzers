@@ -25,7 +25,7 @@ Every entry is **authored for the consumer**. A commit is a lead, never an entry
    - **by design**: can fail a green build loudly (a rule enabled, a severity raised, a default property tightened, a `Meziantou.Analyzer` or `StyleCop.Analyzers` version changed in `Directory.Packages.props`; that entry links the vendor's release notes for the versions it spans)
    - **silently**: an existing rule now reports something it did not (a **detection fix**)
    - **voids config**: a rule removed or an `APB` ID renamed
-   - **raises the floor**: the **toolchain floor** rises, failing every older SDK or IDE before any rule runs (a `Microsoft.CodeAnalysis.CSharp*` version raised in `Directory.Packages.props`)
+   - **raises the floor**: the **toolchain floor** rises, failing every older SDK or IDE before any rule runs (a `Microsoft.CodeAnalysis.CSharp*` version raised in `Directory.Packages.props`), or a change to the package's dependencies fails the restore of references `docs/consuming.md` told consumers to add
    - **cannot fail**: a fixer added, a false positive removed, a consumer-visible doc change, a severity lowered
    - **no entry**: touches nothing in the shipped surface (tests, scripts, workflows, ADRs, repo-only docs)
 

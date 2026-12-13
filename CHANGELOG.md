@@ -17,6 +17,7 @@ Each section is therefore grouped by build impact rather than by component, foll
 | Change | Bump | Can it fail a green build? |
 |---|---|---|
 | Toolchain floor raised ([ADR-0007](docs/adr/0007-pin-roslyn-to-5-0-and-treat-a-raised-floor-as-major.md)) | major | **Yes**, on every older SDK or IDE — before any rule runs |
+| Package dependencies changed so the install guide's references fail restore | major | **Yes**, in every repository that followed the guide — before any rule runs |
 | New rule, or severity raised | minor | **Yes**, by design — opted into by upgrading |
 | Vendor analyzer version changed | minor | **Yes**, by design — the vendor's rules can catch more |
 | Existing `APB` rule catches more cases (detection fix) | patch | **Yes**, silently — same rule, more hits |
@@ -36,10 +37,13 @@ detection changes it brings are the vendor's to describe.
 
 The package now carries `Meziantou.Analyzer` and `StyleCop.Analyzers` itself, at exact versions, so
 a repository references `Aprbrown.Analyzers` alone and receives vendor changes only by upgrading it.
-Delete your direct vendor references when you take this version. Six rules also join the ruleset,
-each the build-time counterpart of a SonarQube rule already reporting in the fleet: `CA1849`,
-`CA1052`, `IDE0004`, `IDE0051`, `IDE0052` and a new custom rule, `APB0006`, which reports a nested
-conditional expression. The ruleset is now 215 rules, 210 of them warnings and five errors.
+It is a major version because every repository that followed the install guide references both
+vendors directly, and those references now fail the restore: delete them when you take this
+version. The vendors move to `Meziantou.Analyzer` `3.0.354` and `StyleCop.Analyzers` `1.3.180`, and
+a build now fails if either is missing from the compilation. Six rules also join the ruleset, each
+the build-time counterpart of a SonarQube rule already reporting in the fleet: `CA1849`, `CA1052`,
+`IDE0004`, `IDE0051`, `IDE0052` and a new custom rule, `APB0006`, which reports a nested conditional
+expression. The ruleset is now 215 rules, 210 of them warnings and five errors.
 
 ### Fails a green build — by design
 
@@ -62,11 +66,10 @@ conditional expression. The ruleset is now 215 rules, 210 of them warnings and f
   for example when central transitive pinning sets a higher version; until now such a build passed
   while enforcing none of that vendor's rules. See
   [If it does not seem to be working](docs/consuming.md#if-it-does-not-seem-to-be-working).
-
 - **`CA1849` reports a blocking call in an async method that has an awaitable counterpart**, such
   as `stream.Flush()` where `await stream.FlushAsync(cancellationToken)` would do. It matches
-  SonarQube's `S6966`, which had 54 open across the fleet, so expect it to be the largest of the
-  five. See [the rules](docs/consuming.md#the-rules).
+  SonarQube's `S6966`, which had 54 open across the fleet, so expect it to report the most of the
+  six new rules. See [the rules](docs/consuming.md#the-rules).
 - **`CA1052` asks a type holding only static members to be `static`**, at every accessibility,
   since `dotnet_code_quality.CA1052.api_surface = all` reaches the internal holders the default
   would skip. It matches `S1118` (5 open), but where `S1118` accepts a private constructor,
@@ -95,9 +98,11 @@ detection changes are listed above._
 - **The install guide recommends a Dependabot configuration** that raises `Aprbrown.Analyzers` in a
   pull request of its own, with no cooldown. See
   [Keeping it up to date with Dependabot](docs/consuming.md#keeping-it-up-to-date-with-dependabot).
-
-- **The install guide documents the five rules** under [the rules](docs/consuming.md#the-rules),
-  and its tier table and totals count them.
+- **The install guide documents `CA1849`, `CA1052`, `IDE0004`, `IDE0051` and `IDE0052`** under
+  [the rules](docs/consuming.md#the-rules), and its tier table and totals count them.
+- **The install guide's versioning table lists every row this file's table does**, adding a vendor
+  analyzer version change (minor), a raised toolchain floor (major) and a dependency change that
+  fails the guide's references (major). See [Versioning](docs/consuming.md#versioning).
 - **The custom rules' heading no longer counts them.** "The three custom rules" in the install guide
   listed five; it is now [the custom rules](docs/consuming.md#the-custom-rules), and every rule's
   help link points there. A help link from an earlier version now opens the guide at its top.

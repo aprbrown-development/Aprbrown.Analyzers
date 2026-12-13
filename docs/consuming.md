@@ -487,6 +487,8 @@ as one.
 
 | Change | Bump | Can it fail a build that was green? |
 |---|---|---|
+| The minimum .NET SDK or Visual Studio rises | **major** | **Yes**, on every older SDK or IDE — before any rule runs |
+| The package's dependencies change so the references this guide gave fail restore | **major** | **Yes** — before any rule runs, until you change the references |
 | New rule, or a raised severity | minor | **Yes**, by design — you opt in by upgrading |
 | A vendor analyzer version changes | minor | **Yes** — the vendor's rules can catch cases they previously missed |
 | An `APB` rule catches cases it previously missed | patch | **Yes**, silently — same rule, more hits |
