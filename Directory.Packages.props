@@ -12,7 +12,7 @@
 
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0" />
 
-    <PackageVersion Include="Aprbrown.Analyzers" Version="2.0.0" />
+    <PackageVersion Include="Aprbrown.Analyzers" Version="3.0.0" />
 
     <!-- Exact ranges: the package carries these as dependencies, and pack copies each range into
          the nuspec as written, so a consumer's vendor version is the one this release names. -->
