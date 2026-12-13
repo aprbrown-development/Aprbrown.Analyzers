@@ -23,7 +23,6 @@
 
     <!-- Lifts the copy the testing harness reaches through NuGet.Packaging to a patched release. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
-    <PackageReference Include="Newtonsoft.Json" NoWarn="NU1605" />
   </ItemGroup>
 
   <ItemGroup>
