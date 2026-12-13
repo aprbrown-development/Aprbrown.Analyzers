@@ -1,0 +1,23 @@
+name: Set up editorconfig-checker
+description: >-
+  Installs editorconfig-checker's Linux x86-64 release binary, checked against
+  the SHA-256 pinned beside its version, and puts it on PATH for the rest of the
+  caller's job, so its Lint can run scripts/lint.
+
+runs:
+  using: composite
+  steps:
+    - name: Install editorconfig-checker
+      shell: bash
+      env:
+        EDITORCONFIG_CHECKER_VERSION: v4.0.2
+        EDITORCONFIG_CHECKER_SHA256: 44efaef3ed14c6ab52eb87481d78e5e5c204796dccf26e2f4598a61ba17f8003
+      run: |
+        archive="$RUNNER_TEMP/editorconfig-checker.tar.gz"
+        directory="$RUNNER_TEMP/editorconfig-checker"
+        curl -fsSL -o "$archive" \
+          "https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$EDITORCONFIG_CHECKER_VERSION/editorconfig-checker-linux-amd64.tar.gz"
+        echo "$EDITORCONFIG_CHECKER_SHA256  $archive" | sha256sum --check --strict
+        mkdir -p "$directory"
+        tar -xzf "$archive" -C "$directory" editorconfig-checker
+        echo "$directory" >> "$GITHUB_PATH"

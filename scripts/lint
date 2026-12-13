@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Lint: proves the committed source satisfies .editorconfig and dotnet format, without rewriting a
+# file or running a test. scripts/format applies the fixes dotnet format can make.
+#
+#   scripts/lint
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+git ls-files -z | xargs -0 editorconfig-checker
+dotnet format Aprbrown.Analyzers.slnx --verify-no-changes

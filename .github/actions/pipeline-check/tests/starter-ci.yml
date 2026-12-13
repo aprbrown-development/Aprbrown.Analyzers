@@ -1,0 +1,99 @@
+# Build and Scan, the baseline check, Lint, the tests with coverage, and the
+# Sonar job with its PR compare and cleanup. Replace the placeholder Build and
+# the Sonar job's build-command with the repo's own, give test-coverage and
+# sonarqube the repo's language inputs, and add the stack's tools to
+# scripts/lint; every later job waits on both build and scan.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md']
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths-ignore: ['**/*.md']
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event.action != 'closed'
+    runs-on: [self-hosted, linux, homelab, aprbrown-development]
+    timeout-minutes: 10
+    steps:
+      - name: Placeholder Build
+        run: |
+          echo "::error::Replace the placeholder build job in .github/workflows/ci.yml with the repo's own Build."
+          exit 1
+
+  scan:
+    if: github.event.action != 'closed'
+    uses: aprbrown-development/Standards/.github/workflows/scan.yml@v3.1.1
+
+  baseline:
+    if: github.event.action != 'closed'
+    uses: aprbrown-development/Standards/.github/workflows/baseline-check.yml@v3.1.1
+
+  lint:
+    needs: [build, scan]
+    if: github.event.action != 'closed'
+    runs-on: [self-hosted, linux, homelab, aprbrown-development]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: aprbrown-development/Standards/.github/actions/setup-editorconfig-checker@v3.1.1
+
+      - name: Lint
+        run: scripts/lint
+
+      - name: Lint rewrote no file
+        run: git diff --exit-code
+
+  test-coverage:
+    needs: [build, scan]
+    if: github.event.action != 'closed'
+    uses: aprbrown-development/Standards/.github/workflows/test-coverage.yml@v3.1.1
+
+  sonarqube:
+    needs: [build, scan, test-coverage]
+    if: >-
+      github.event.action != 'closed'
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+    uses: aprbrown-development/Standards/.github/workflows/sonar.yml@v3.1.1
+    with:
+      project-key: <project-key>
+      sarif-artifact: ${{ needs.scan.outputs.sarif-artifact }}
+      build-command: |
+        echo "::error::Replace the placeholder build-command of the sonarqube job with the repo's own build."
+        exit 1
+    secrets: inherit
+
+  compare:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    needs: sonarqube
+    uses: aprbrown-development/Standards/.github/workflows/sonar-pr-compare.yml@v3.1.1
+    with:
+      project-key: <project-key>
+      pr-number: ${{ github.event.pull_request.number }}
+    secrets: inherit
+
+  delete-pr-project:
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed'
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+    uses: aprbrown-development/Standards/.github/workflows/sonar-pr-cleanup.yml@v3.1.1
+    with:
+      project-key: <project-key>
+      pr-number: ${{ github.event.pull_request.number }}
+    secrets: inherit

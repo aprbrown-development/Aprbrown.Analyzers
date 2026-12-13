@@ -764,15 +764,18 @@ the ruleset functions.
 
 ADR-0003 and ADR-0004 settle these; the deliverables are listed here so nothing is missed.
 
-- `.github/workflows/ci.yml` — PR and `main` pushes. Build, test, pack a smoke version, and run
-  `verify-package.sh` against it.
-- `.github/workflows/sonar.yml` — `main` pushes, dispatch and same-repository pull requests, on the
-  repository's own homelab runner (ADR-0006). Publishes main's SonarQube analysis with coverage, a
-  signal; fails a pull request whose analysis has issues main's doesn't (ADR-0010).
+- `.github/workflows/ci.yml` — the Pipeline workflow of Standards v3.1.1: PRs, `main` pushes,
+  dispatch and the weekly Scheduled run. Build (restore in locked mode, build, test, pack a smoke
+  version, and run `verify-package.sh` against it) and the Scan run in parallel on GitHub-hosted
+  runners, beside the baseline and pipeline checks; Lint follows them. On the repository's own
+  homelab runner (ADR-0006), a coverage run feeds the SonarQube analysis, a signal on main, and a
+  pull request whose analysis has issues main's doesn't fails the compare (ADR-0010).
+  `.github/actions/README.md` lists the copies of Standards it runs.
 - `.github/workflows/release.yml` — `v*` tags only; the sole workflow holding `id-token: write`.
   Packs with `-p:Version=${GITHUB_REF_NAME#v}` — the tag is the only source of a version number. No
-  `NUGET_API_KEY` exists; `NuGet/login@v1` exchanges an OIDC token for a one-hour single-use key.
-  Must not delegate its build via `workflow_call`; use a local composite action if sharing is needed.
+  `NUGET_API_KEY` exists; `NuGet/login` exchanges an OIDC token for a one-hour single-use key.
+  Must not delegate its build via `workflow_call`; the Scan runs beside the build through the local
+  composite action `.github/actions/scan`.
 - **Approval gate.** `release.yml`'s publish job declares `environment: release`, with the repository
   owner as a required reviewer and **`Prevent self-review` left off** — verified as GitHub's default,
   so a sole maintainer can approve their own deployment. This closes ADR-0003's open point: the push
@@ -844,8 +847,8 @@ Two places where that needs more than the snippet:
   rules, do not report every diagnostic twice; and it is `ExcludeAssets="build;buildTransitive"`, so
   the package's props do not add a second copy of the shipped config, which would unset every shared
   key (`MultipleGlobalAnalyzerKeys`). Only the analyzer project takes this reference. Dependabot
-  (`.github/dependabot.yml`, allowed `Aprbrown.Analyzers` and nothing else) opens a pull request
-  raising the pin after each release.
+  (`.github/dependabot.yml`, which exempts `Aprbrown.Analyzers` from its cooldown) opens a pull
+  request raising the pin after each release.
 - **The blanket suppresses the RS-series** that keeps analyzer authors honest — including RS2008,
   which is what makes release tracking self-enforcing. This repository's **local `.editorconfig`**
   re-enables `MicrosoftCodeAnalysisCorrectness`, `MicrosoftCodeAnalysisDesign`,

@@ -2,7 +2,8 @@ name: SonarQube PR compare
 description: >-
   Lists the open SonarQube issues a pull request's project has that the main
   project doesn't in the job summary, and fails when there are any or when the
-  pull request project's latest analysis isn't of the given revision.
+  pull request project's latest analysis isn't of the given revision, or when
+  the main project has never been analysed.
 
 inputs:
   server:

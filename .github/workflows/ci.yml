@@ -6,9 +6,13 @@ name: CI
 # AnalyzerReleases.Unshipped.md holding no rule rows, and the CHANGELOG section its release body is
 # cut from.
 on:
-  pull_request:
   push:
     branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
 
 # This workflow never holds `id-token: write`. That permission belongs to exactly one file —
 # release.yml, the only thing in the repository that can mint a nuget.org key and push something
@@ -18,47 +22,40 @@ on:
 permissions:
   contents: read
 
-# A superseded pull request run proves nothing about the commit that replaced it, so pull requests
-# share a group per ref and the older run is cancelled.
-#
-# Pushes to main each take a group of their own — github.run_id is unique per run — rather than
-# sharing one with cancellation switched off. Sharing would not have been enough: a concurrency
-# group holds at most one running and one pending run, and a third arrival cancels the *pending*
-# one, so two quick merges could leave the commit between them with no verdict at all. Every commit
-# on main is one a release could be cut from, and none may inherit silence from being overtaken.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('{0}-{1}', github.workflow, github.ref) || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-
-  # ContinuousIntegrationBuild=true in CI regardless: it normalises embedded paths and costs
-  # nothing. It is set as an environment variable rather than a `-p:` flag on each step so that the
-  # build and the pack that produce the artifact whose paths are at stake cannot disagree about it,
-  # nor a step added later forget it. MSBuild surfaces environment variables as properties, and
-  # nothing in this repository assigns this one, so the value survives to every project.
-  ContinuousIntegrationBuild: true
+  RestoreLockedMode: true
 
 jobs:
-  verify:
+  build:
     name: Build, test and verify the package
+    if: github.event.action != 'closed'
     # GitHub-hosted: the org's homelab runners are closed to public repositories, the repository's
-    # own homelab runner takes only the SonarQube analysis (docs/adr/0006), and the fleet's ruleset
-    # should not depend on the homelab being up. The repository is public, so the Actions allowance
-    # is no constraint.
+    # own homelab runner takes only the SonarQube analysis and the coverage run that feeds it, and
+    # the fleet's ruleset should not depend on the homelab being up. The repository is public, so
+    # the Actions allowance is no constraint.
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
     # A throwaway version for the package the smoke test gates, named once so the pack step and
     # the path handed to the script cannot disagree. Never pushed anywhere.
+    #
+    # ContinuousIntegrationBuild=true normalises embedded paths. It is set as an environment variable
+    # rather than a `-p:` flag on each step so that the build and the pack that produce the artifact
+    # whose paths are at stake cannot disagree about it, nor a step added later forget it. It is set
+    # on this job alone: the coverage run and the SonarQube analysis need the real source paths.
     env:
       SMOKE_VERSION: 0.0.1-smoke
+      ContinuousIntegrationBuild: true
 
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Nothing in this workflow pushes, and the smoke test restores third-party packages from
           # nuget.org inside this job. Leaving the default would park a credential in .git/config
@@ -66,7 +63,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           # The SDK is load-bearing beyond compiling: it is the source of the CA analyzers the
           # shipped config enumerates, and the house ruleset was derived against 10.0.110.
@@ -86,7 +83,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore Aprbrown.Analyzers.slnx
+        run: dotnet restore Aprbrown.Analyzers.slnx --locked-mode
 
       # This is the dogfooding gate. The repository consumes the same physical config file the
       # packaging project packs, and the package props supply TreatWarningsAsErrors=true, so a
@@ -147,6 +144,28 @@ jobs:
           -s .github/actions/sonar-scanner/tests
           -t .github/actions/sonar-scanner
 
+      - name: Scan policy tests
+        run: >-
+          python3 -m unittest discover
+          -s .github/actions/scan-policy/tests
+          -t .github/actions/scan-policy
+
+      - name: Baseline check tests
+        run: >-
+          python3 -m unittest discover
+          -s .github/actions/baseline-check/tests
+          -t .github/actions/baseline-check
+
+      - name: Pipeline check tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pipeline-check"
+          "$RUNNER_TEMP/pipeline-check/bin/pip" install --quiet --disable-pip-version-check \
+            --require-hashes --only-binary :all: --no-deps \
+            -r .github/actions/pipeline-check/requirements.txt
+          "$RUNNER_TEMP/pipeline-check/bin/python" -m unittest discover \
+            -s .github/actions/pipeline-check/tests \
+            -t .github/actions/pipeline-check
+
       # The release-time gates are the one pair of checks that cannot run at PR time — neither has
       # anything to check until a version number exists — but the *scripts* implementing them can,
       # and by the same reasoning: a parser that first proves itself at release time has already
@@ -154,3 +173,208 @@ jobs:
       # tag time is a gate that has been demonstrated to fire.
       - name: Release gate tests
         run: ./scripts/tests/release-gate-tests.sh
+
+  scan:
+    name: Scan
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sarif-artifact: ${{ steps.scan.outputs.sarif-artifact }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: scan
+        uses: ./.github/actions/scan
+
+  baseline:
+    name: Baseline check
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/baseline-check
+
+      - if: ${{ !cancelled() }}
+        uses: ./.github/actions/pipeline-check
+
+  lint:
+    name: Lint
+    needs: [build, scan]
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: ./.github/actions/setup-editorconfig-checker
+
+      - name: Lint
+        run: scripts/lint
+
+      - name: Lint rewrote no file
+        run: git diff --exit-code
+
+  test-coverage:
+    name: Test with coverage
+    needs: [build, scan]
+    if: >-
+      github.event.action != 'closed'
+      && ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+        || (github.event.pull_request.head.repo.full_name == github.repository
+          && github.event.pull_request.user.login != 'dependabot[bot]'))
+    runs-on: [self-hosted, linux, homelab-public]
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build Aprbrown.Analyzers.slnx -c Release
+
+      - name: Test with coverage
+        run: >-
+          dotnet test --solution Aprbrown.Analyzers.slnx -c Release --no-build
+          --results-directory "$GITHUB_WORKSPACE/coverage/dotnet"
+          --coverage --coverage-output-format xml --coverage-output coverage.xml
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-dotnet
+          path: coverage/dotnet/coverage.xml
+          if-no-files-found: error
+
+  sonarqube:
+    name: Analyse
+    needs: [build, scan, test-coverage]
+    if: >-
+      github.event.action != 'closed'
+      && ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+        || (github.event.pull_request.head.repo.full_name == github.repository
+          && github.event.pull_request.user.login != 'dependabot[bot]'))
+    runs-on: [self-hosted, linux, homelab-public]
+    timeout-minutes: 30
+    concurrency:
+      group: sonar-${{ github.event.pull_request.number || 'main' }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-dotnet
+          path: coverage/dotnet
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.scan.outputs.sarif-artifact }}
+
+      - name: SonarScanner begin
+        id: begin
+        uses: ./.github/actions/sonar-begin
+        with:
+          project-key: Aprbrown.Analyzers
+          host-url: ${{ vars.SONAR_HOST_URL }}
+          token: ${{ secrets.SONAR_TOKEN }}
+          pr-token: ${{ secrets.SONAR_PR_TOKEN }}
+          arguments: |
+            /d:sonar.cs.vscoveragexml.reportsPaths=coverage/dotnet/coverage.xml
+            /d:sonar.exclusions=tests/Fixture.Consumer/**,.claude/**,docs/**,.out-of-scope/**,coverage/**,osv-scanner.sarif
+            /d:sonar.coverage.exclusions=tests/**,.github/**
+            ${{ github.event_name != 'pull_request' && '/d:sonar.sarifReportPaths=osv-scanner.sarif' || '' }}
+
+      - name: Build
+        run: dotnet build Aprbrown.Analyzers.slnx -c Release
+
+      - name: SonarScanner end
+        if: ${{ !cancelled() && steps.begin.outcome == 'success' }}
+        uses: ./.github/actions/sonar-end
+        with:
+          token: ${{ secrets.SONAR_TOKEN }}
+          pr-token: ${{ secrets.SONAR_PR_TOKEN }}
+
+  compare:
+    name: Compare with main
+    needs: sonarqube
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    runs-on: [self-hosted, linux, homelab-public]
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/sonar-pr-compare
+        with:
+          server: ${{ vars.SONAR_HOST_URL }}
+          public-url: https://sonarqube.landalf.internal
+          main-project: Aprbrown.Analyzers
+          pr-project: Aprbrown.Analyzers-pr-${{ github.event.pull_request.number }}
+          revision: ${{ github.event.pull_request.head.sha }}
+          token: ${{ secrets.SONAR_PR_TOKEN }}
+
+  delete-pr-project:
+    name: Delete the pull request's project
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: [self-hosted, linux, homelab-public]
+    timeout-minutes: 5
+    concurrency:
+      group: sonar-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Delete the pull request's SonarQube project
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_PR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+          PR_PROJECT: Aprbrown.Analyzers-pr-${{ github.event.pull_request.number }}
+        run: |
+          response="$RUNNER_TEMP/delete-response.txt"
+          status=$(curl -s -o "$response" -w '%{http_code}' -u "$SONAR_TOKEN:" -X POST \
+            "$SONAR_HOST_URL/api/projects/delete" --data-urlencode "project=$PR_PROJECT")
+          case $status in
+            204) echo "Deleted $PR_PROJECT" ;;
+            404) echo "$PR_PROJECT doesn't exist; nothing to delete" ;;
+            *) echo "Deleting $PR_PROJECT failed with HTTP $status" >&2; cat "$response" >&2; exit 1 ;;
+          esac

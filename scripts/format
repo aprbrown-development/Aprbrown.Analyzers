@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Format: applies the fixes of each scripts/lint tool that has a fixing mode. editorconfig-checker
+# has none, so a finding of its own is fixed by hand.
+#
+#   scripts/format
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+dotnet format Aprbrown.Analyzers.slnx

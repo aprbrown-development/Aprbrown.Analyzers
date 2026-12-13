@@ -1,0 +1,16 @@
+[[deviations]]
+file = ".github/workflows"
+rule = "pipeline workflow"
+reason = """\
+Public repo: it can't call Standards' private Shared workflows, so ci.yml writes their jobs out and \
+runs local copies of Standards' actions, which mirror v3.1.1 (.github/actions/README.md).\
+"""
+
+[[deviations]]
+file = ".github/workflows/ci.yml"
+rule = "markdown paths-ignore"
+reason = """\
+Markdown is a build input here: AnalyzerReleases.Shipped.md and AnalyzerReleases.Unshipped.md are \
+AdditionalFiles of the analyzer, docs/consuming.md is packed as the package README and read by the \
+tests, and the release-gate tests read CHANGELOG.md.\
+"""

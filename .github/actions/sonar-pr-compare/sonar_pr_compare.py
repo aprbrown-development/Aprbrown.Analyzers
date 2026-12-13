@@ -3,10 +3,11 @@
 
     sonar_pr_compare.py --server URL --main KEY --pr KEY --revision SHA [--public-url URL]
 
-Reads the token from SONAR_TOKEN. Prints a Markdown summary for
-$GITHUB_STEP_SUMMARY and exits 1 when the PR project has any new issue or its
-latest analysis isn't of the --revision commit, 2 when SonarQube can't be read
-or answers in an unexpected shape.
+Reads the token from SONAR_TOKEN and prints a Markdown summary for
+$GITHUB_STEP_SUMMARY. Exits 1 when the PR project has any new issue, when its
+latest analysis isn't of the --revision commit, or when the main project has
+never been analysed. Exits 2 when SonarQube can't be read or answers in an
+unexpected shape.
 """
 
 import argparse
@@ -35,7 +36,9 @@ def compare(main_key, pr_key, revision, public_url, fetch):
 
     The comparison only runs when the PR project's latest analysis is of
     ``revision``; a missing or stale analysis fails without listing issues,
-    since its issues are not those of the commit under review.
+    since its issues are not those of the commit under review. A main project
+    with no analysis then fails the same way, since every PR issue would count
+    as new; its summary says how to seed main from the PR's branch.
 
     An issue is new when its (rule, file path, line-content hash) is absent from
     main's open or triaged-away (accepted, false positive) issues, so code that
@@ -52,11 +55,15 @@ def compare(main_key, pr_key, revision, public_url, fetch):
 
     Returns:
         A ``(summary, exit_code)`` pair: the Markdown summary, and 1 when there is
-        a new issue or the PR project's analysis is missing or stale, otherwise 0.
+        a new issue, the PR project's analysis is missing or stale, or the main
+        project has never been analysed, otherwise 0.
     """
-    analysed_revision = _latest_revision(pr_key, fetch)
+    pr_analysis = _latest_analysis(pr_key, fetch)
+    analysed_revision = pr_analysis["revision"] if pr_analysis else None
     if analysed_revision != revision:
         return _stale_summary(pr_key, revision, analysed_revision), 1
+    if _latest_analysis(main_key, fetch) is None:
+        return _unanalysed_main_summary(main_key), 1
     main_issues = _issues(main_key, f"{OPEN_STATUSES},{TRIAGED_STATUSES}", fetch)
     main_fingerprints = {_fingerprint(issue) for issue in main_issues}
     pr_issues = _issues(pr_key, OPEN_STATUSES, fetch)
@@ -66,13 +73,13 @@ def compare(main_key, pr_key, revision, public_url, fetch):
     return summary, 1 if new_issues else 0
 
 
-def _latest_revision(project_key, fetch):
+def _latest_analysis(project_key, fetch):
     try:
         response = fetch("/api/project_analyses/search", {"project": project_key, "ps": "1"})
     except NotFound:
         return None
     analyses = response["analyses"]
-    return analyses[0]["revision"] if analyses else None
+    return analyses[0] if analyses else None
 
 
 def _issues(project_key, statuses, fetch):
@@ -116,6 +123,22 @@ def _stale_summary(pr_key, expected, found):
         "",
         f"- Expected revision: `{expected}`",
         f"- Found revision: `{found or 'none'}`",
+        "",
+    ])
+
+
+def _unanalysed_main_summary(main_key):
+    return "\n".join([
+        SUMMARY_HEADING,
+        "",
+        f"**`{main_key}` has never been analysed**, so there is nothing to compare against.",
+        "",
+        f"Seed `{main_key}` by dispatching the Pipeline workflow on this PR's branch,",
+        "then re-run this compare:",
+        "",
+        "```",
+        "gh workflow run ci.yml --ref <branch>",
+        "```",
         "",
     ])
 

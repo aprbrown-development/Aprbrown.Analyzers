@@ -5,6 +5,8 @@
 - **Ticket:** [Analyse Aprbrown.Analyzers pull requests in SonarQube with a scoped token](https://github.com/aprbrown/containers/issues/49)
 - **Amends:** [ADR-0006](0006-sonarqube-analysis-from-a-contained-repo-scoped-homelab-runner.md)
   (which events run the analysis, and whether it gates)
+- **Amended by:** [ADR-0012](0012-adopt-standards-pipeline-through-own-copies.md) decision 4 (the
+  compare is a job of its own)
 
 ## Context
 

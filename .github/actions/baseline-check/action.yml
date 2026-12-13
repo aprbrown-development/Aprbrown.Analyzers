@@ -1,0 +1,22 @@
+name: Baseline check
+description: >-
+  Lists where the repo's baseline files drift from Standards' baseline in the job
+  summary, and fails on a drift without a Deviation or on an invalid Deviation.
+
+inputs:
+  deviations:
+    description: The repo's Deviation file; one that doesn't exist means no Deviations.
+    default: .github/baseline-deviations.toml
+
+runs:
+  using: composite
+  steps:
+    - name: Compare the baseline files
+      # An explicit bash runs with pipefail, so tee keeps the script's exit code.
+      shell: bash
+      env:
+        DEVIATIONS: ${{ inputs.deviations }}
+      run: >-
+        python3 "$GITHUB_ACTION_PATH/baseline_check.py"
+        --deviations "$DEVIATIONS"
+        | tee -a "$GITHUB_STEP_SUMMARY"

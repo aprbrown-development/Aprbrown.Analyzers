@@ -45,6 +45,10 @@
   </ItemGroup>
 
   <PropertyGroup>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <!-- Relative to the repository root, with forward slashes: it is also the path in a GitHub URL. -->
     <ConsumingGuidePath>docs/consuming.md</ConsumingGuidePath>
   </PropertyGroup>
