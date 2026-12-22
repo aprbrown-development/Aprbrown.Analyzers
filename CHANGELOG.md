@@ -33,15 +33,23 @@ rehearsal for `1.0.0` and carries that version's build impact, because it has no
 The entry for a vendor analyzer version change links that vendor's release notes, since the
 detection changes it brings are the vendor's to describe.
 
-## 3.1.0
+## 4.0.0
 
-Two rules join the ruleset: StyleCop's `SA1107`, which reports two statements on one line, and
-`IDE0011`, which requires braces around control-flow bodies. Either can fail a build that was green
-on `3.0.0`, and `dotnet format` fixes what both report. It is a minor version because it adds rules.
-The ruleset is now 217 rules, 212 of them warnings and five errors.
+The analyzers are now built against Roslyn 5.9 instead of 5.0, so the minimum toolchain rises to
+**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**; that is why it is a major version. Two rules
+also join the ruleset: StyleCop's `SA1107`, which reports two statements on one line, and `IDE0011`,
+which requires braces around control-flow bodies. Either can fail a build that was green on `3.0.0`,
+and `dotnet format` fixes what both report. The ruleset is now 217 rules, 212 of them warnings and
+five errors.
 
 ### Fails a green build — by design
 
+- **The minimum toolchain is now .NET SDK 10.0.400 or Visual Studio 2026 18.9**, anything hosting
+  Roslyn 5.9 or newer, the .NET 11 SDK included. The .NET SDK 10.0.1xx, 10.0.2xx and 10.0.3xx bands
+  no longer work, even at their latest patch. On an older SDK or IDE the host cannot load the
+  analyzers and reports `CS9057`, which `TreatWarningsAsErrors` turns into a failed build. Update the
+  toolchain (on CI too, and in any `global.json` `sdk` pin) before taking this version; your projects
+  can keep their target frameworks. See [the requirements](docs/consuming.md#requirements).
 - **`SA1107` reports a second statement on the same line in the same block**, such as
   `writer.Write(id); writer.Write(name);` or `() => { A(); B(); }`. The one repository measured so
   far had 158 reports in 16 files, and the code fix cleared them all. `dotnet format` only acts on a
@@ -64,6 +72,10 @@ _Nothing. No existing rule catches more than it did in `3.0.0`._
 
 ### Cannot fail a green build
 
+- **The package is now tested on the .NET 11 SDK** as well as on .NET SDK 10.0.4xx. The `CA` rules
+  the .NET 11 SDK adds stay off, like any rule the ruleset does not name.
+- **The install guide names the new minimum toolchain** in its
+  [requirements](docs/consuming.md#requirements).
 - **The install guide documents `SA1107`**, the forms it does not report and how to fix a whole
   repository, and its tier table and totals count it.
 - **The install guide documents `IDE0011`** under [the rules](docs/consuming.md#the-rules), and its

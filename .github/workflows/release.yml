@@ -65,10 +65,8 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          # Floating patch, for the reasons ci.yml sets out at length: nothing asserted here is
-          # patch-sensitive, and the remedy if that ever changes is a global.json `sdk` pinning dev
-          # machines and CI alike, not a version typed into a workflow only CI honours.
-          dotnet-version: '10.0.x'
+          # The same pinned feature band and floating patch as ci.yml.
+          global-json-file: global.json
 
       - name: Restore
         run: dotnet restore Aprbrown.Analyzers.slnx --locked-mode
