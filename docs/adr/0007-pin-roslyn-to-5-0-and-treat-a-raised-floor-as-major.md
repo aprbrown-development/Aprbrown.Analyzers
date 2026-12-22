@@ -1,6 +1,7 @@
 # ADR-0007: Pin Roslyn to 5.0.0, and raising the toolchain floor is a major bump
 
-- **Status:** Accepted
+- **Status:** Accepted; the `5.0.0` pin and the two reasons for moving it superseded by
+  [ADR-0013](0013-raise-the-roslyn-pin-to-5-9-and-test-both-sdk-bands.md)
 - **Date:** 2026-10-18
 - **Ticket:** [Decide whether to raise the Roslyn version the analyzers build against](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/76)
 - **Extends:** [ADR-0004](0004-diagnostic-ids-are-public-api.md) (its versioning table)

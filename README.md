@@ -8,8 +8,8 @@ It ships six custom [Roslyn](https://learn.microsoft.com/dotnet/csharp/roslyn-sd
 analyzers are switched on. There is a single universal ruleset: no profiles, no presets, nothing to
 configure. Anything you disagree with, you override in your own `.editorconfig`, which always wins.
 
-C# only, and it needs a toolchain hosting Roslyn 5.0 or newer (.NET SDK 10.0.100+, Visual Studio 2026
-18.0+).
+C# only, and it needs a toolchain hosting Roslyn 5.9 or newer (.NET SDK 10.0.400+, Visual Studio 2026
+18.9+).
 
 ## Installing
 
@@ -83,13 +83,13 @@ Onboarding the rest of the fleet is tracked in the
 | `tests/Aprbrown.Analyzers.Tests/` | Unit tests using `Microsoft.CodeAnalysis.Testing` verifiers |
 | `tests/Fixture.Consumer/` | Consumer fixture for the pack-consume smoke test. Deliberately outside the solution |
 
-The analyzers target `netstandard2.0` and pin Roslyn to `5.0.0`, so they load in every host (MSBuild,
-Visual Studio, Rider, `dotnet build`) running Roslyn 5.0 or newer: .NET SDK 10.0.100+ or Visual Studio
-2026 18.0+. An analyzer built against an older Roslyn loads in a newer host, never the reverse, and a
-host older than the pin fails the build with `CS9057`. The pin moves only to retire out-of-support
-toolchains or to gain a needed API, and moving it is a major release
-([ADR-0007](docs/adr/0007-pin-roslyn-to-5-0-and-treat-a-raised-floor-as-major.md)). Test and packaging
-projects target current .NET.
+The analyzers target `netstandard2.0` and pin Roslyn to `5.9.0`, so they load in every host (MSBuild,
+Visual Studio, Rider, `dotnet build`) running Roslyn 5.9 or newer: .NET SDK 10.0.400+ or Visual Studio
+2026 18.9+. An analyzer built against an older Roslyn loads in a newer host, never the reverse, and a
+host older than the pin fails the build with `CS9057`. Raising the pin is a major
+release ([ADR-0013](docs/adr/0013-raise-the-roslyn-pin-to-5-9-and-test-both-sdk-bands.md)). `global.json`
+builds everything on the oldest supported SDK band, 10.0.4xx, and CI repeats the pack-consume smoke
+test on the newest .NET SDK. Test and packaging projects target .NET 10.
 
 ### Building and testing
 
@@ -109,6 +109,9 @@ dotnet pack src/Aprbrown.Analyzers.Package/Aprbrown.Analyzers.Package.csproj -c 
   -o artifacts -p:Version=0.0.1-smoke
 ./scripts/verify-package.sh artifacts/Aprbrown.Analyzers.0.0.1-smoke.nupkg
 ```
+
+Run the same script from `tests/newest-sdk` to consume the package with the .NET 11 SDK, which the
+`global.json` there selects.
 
 `./scripts/tests/verify-package-tests.sh` checks, in seconds and without the SDK, that the gate
 refuses deliberately broken packages, `./scripts/tests/ruleset-diff-tests.sh` that its comparison

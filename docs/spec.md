@@ -139,12 +139,12 @@ re-enabling by category is forbidden.
 **Do not set `AnalysisMode` or `AnalysisLevel` anywhere.** They cannot reach past the blanket at any
 value (ADR-0002 decision 4). Setting them would document an intent the build does not honour.
 
-**Step 3 — StyleCop: four ordering rules, and `SA1107` since 3.1.0.**
+**Step 3 — StyleCop: four ordering rules, and `SA1107` since 4.0.0.**
 
 `SA1201`, `SA1202`, `SA1203`, `SA1204` — member ordering by kind, then access, then const, then
 static. The one mainstream analyzer shipping ordering rules; this is not a StyleCop adoption.
 
-`SA1107` (one statement per line) was added in 3.1.0 as a house convention rather than from this
+`SA1107` (one statement per line) was added in 4.0.0 as a house convention rather than from this
 derivation, bringing the tier to five. It passes the universality test: its rationale is the same in
 every kind of project.
 
@@ -169,7 +169,7 @@ nor warns that it is inactive.
 - `dotnet_style_qualification_for_field` / `_property` / `_method` / `_event` = `false`.
 - `IDE0011` with `csharp_prefer_braces = true`, so a control-flow body without braces is reported even
   on one line, which `when_multiline` allows. `dotnet format style` fixes it, which is why it is on
-  and StyleCop's `SA1503`, the same check, is not. Added in 3.1.0, taking this tier to 16 rules and
+  and StyleCop's `SA1503`, the same check, is not. Added in 4.0.0, taking this tier to 16 rules and
   the shipped config to 217.
 - Seven `csharp_style_expression_bodied_*` entries, their IDs at **`warning`**. They first shipped
   at `suggestion` as non-gating nudges; #67 raised them, because a suggestion never reaches a build
@@ -423,7 +423,7 @@ rename API (`Renamer.RenameSymbolAsync`) so every reference is updated, and retu
 Two consequences for the project layout:
 
 - `Aprbrown.Analyzers.CodeFixes` references `Microsoft.CodeAnalysis.CSharp.Workspaces`, pinned to
-  `4.14.0` alongside the rest of Roslyn.
+  `5.9.0` alongside the rest of Roslyn.
 - **Do not register a batch `FixAllProvider`.** Rename-based fixes do not compose — two renames
   applied to one document from a stale solution snapshot can conflict or clobber each other. Single-fix
   only in v1.
@@ -683,11 +683,11 @@ the choice depends on what the surrounding code reads best as.
 | `scripts/verify-package.sh` | — | Pack-consume gate (ADR-0003 decision 5) |
 
 `netstandard2.0` for the analyzer and fixer is a Roslyn host constraint, not a preference: an analyzer
-built against an older Roslyn loads in a newer host, never the reverse. Roslyn is pinned to `4.14.0`,
-below the 5.0.0 the .NET 10 SDK hosts, so the assemblies load in `dotnet build`, container builds and
-the IDE alike.
+built against an older Roslyn loads in a newer host, never the reverse. Roslyn is pinned to `5.9.0`,
+the version the .NET 10 SDK hosts from its 10.0.4xx band, so the assemblies load in `dotnet build`,
+container builds and the IDE alike.
 
-The test project needs an explicit `Microsoft.CodeAnalysis.CSharp.Workspaces` `4.14.0` reference. The
+The test project needs an explicit `Microsoft.CodeAnalysis.CSharp.Workspaces` `5.9.0` reference. The
 testing harness only floors `Workspaces` at `1.0.1`, and NuGet resolves a floor to the floor — without
 the pin, analyzer tests run against Roslyn 1.0.
 
