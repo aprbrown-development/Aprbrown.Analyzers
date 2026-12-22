@@ -26,8 +26,7 @@ public sealed class TrailingCommentCodeFixProvider : CodeFixProvider
     private const string Title = "Move this comment onto its own line above the code";
 
     /// <inheritdoc />
-    public override ImmutableArray<string> FixableDiagnosticIds { get; }
-        = ImmutableArray.Create(Descriptors.TrailingComment.Id);
+    public override ImmutableArray<string> FixableDiagnosticIds { get; } = [Descriptors.TrailingComment.Id];
 
     /// <summary>
     /// The batch fixer, which merges every fix in a document into one edit. Each fix changes only
@@ -98,7 +97,7 @@ public sealed class TrailingCommentCodeFixProvider : CodeFixProvider
         }
 
         return root.ReplaceTokens(
-            new[] { trailed, firstToken },
+            [trailed, firstToken],
             (original, _) =>
             {
                 var token = original;

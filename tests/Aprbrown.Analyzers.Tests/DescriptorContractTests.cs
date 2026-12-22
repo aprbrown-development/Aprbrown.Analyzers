@@ -13,7 +13,7 @@ namespace Aprbrown.Analyzers.Tests;
 /// </summary>
 public sealed partial class DescriptorContractTests
 {
-    public static TheoryData<string> DescriptorIds => new(AnalyzerDescriptors().Select(d => d.Id));
+    public static TheoryData<string> DescriptorIds => [.. AnalyzerDescriptors().Select(d => d.Id)];
 
     // A help link is what an IDE opens when a consumer clicks the rule on a squiggle. GitHub serves
     // the page and ignores an unknown fragment, so a reworded heading leaves no 404 to notice: the

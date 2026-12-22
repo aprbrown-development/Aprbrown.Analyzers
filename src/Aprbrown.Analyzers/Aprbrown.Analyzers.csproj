@@ -47,11 +47,6 @@
     <InternalsVisibleTo Include="Aprbrown.Analyzers.Tests" />
   </ItemGroup>
 
-  <ItemGroup>
-    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
-    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
-  </ItemGroup>
-
   <!--
     ConsumingGuide.Url, the base of every help link: the consuming guide at the commit being built,
     so a shipped link keeps showing the guide that described its version after the guide moves or

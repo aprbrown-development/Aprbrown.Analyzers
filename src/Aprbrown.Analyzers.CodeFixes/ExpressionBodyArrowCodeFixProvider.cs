@@ -26,8 +26,7 @@ public sealed class ExpressionBodyArrowCodeFixProvider : CodeFixProvider
     private const string Title = "Move '=>' to the end of the previous line";
 
     /// <inheritdoc />
-    public override ImmutableArray<string> FixableDiagnosticIds { get; }
-        = ImmutableArray.Create(Descriptors.ExpressionBodyArrow.Id);
+    public override ImmutableArray<string> FixableDiagnosticIds { get; } = [Descriptors.ExpressionBodyArrow.Id];
 
     /// <summary>
     /// The batch fixer, which is safe here because every fix is a trivia edit confined to one

@@ -24,8 +24,7 @@ namespace Aprbrown.Analyzers;
 public sealed class PrimaryConstructorAnalyzer : DiagnosticAnalyzer
 {
     /// <inheritdoc />
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; }
-        = ImmutableArray.Create(Descriptors.PrimaryConstructor);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptors.PrimaryConstructor];
 
     /// <inheritdoc />
     public override void Initialize(AnalysisContext context)

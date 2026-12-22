@@ -28,8 +28,7 @@ namespace Aprbrown.Analyzers;
 public sealed class NestedConditionalAnalyzer : DiagnosticAnalyzer
 {
     /// <inheritdoc />
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; }
-        = ImmutableArray.Create(Descriptors.NestedConditional);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptors.NestedConditional];
 
     /// <inheritdoc />
     public override void Initialize(AnalysisContext context)
