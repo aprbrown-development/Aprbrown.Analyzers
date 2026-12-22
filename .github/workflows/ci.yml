@@ -65,22 +65,17 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # global.json pins the SDK feature band for dev machines and CI alike. Without it, dotnet
+          # runs the newest SDK the runner image carries, whatever this step installs, and nothing
+          # would prove that the package loads on the oldest band it supports.
+          #
           # The SDK is load-bearing beyond compiling: it is the source of the CA analyzers the
-          # shipped config enumerates, and the house ruleset was derived against 10.0.110.
-          #
-          # A floating patch is still the right trade, because nothing this workflow asserts is
-          # patch-sensitive. The expected ruleset is compared with the shipped config file, not with
-          # anything the SDK reports, so it cannot drift with the runner. The behavioural assertions
-          # are that CA2200 and CA2252 fire and that CA2007 and CA1707 do not — properties of rules
-          # that have been stable for releases, and a newer patch adding a default-on rule would
-          # simply leave it off under the blanket, which is the seal working rather than failing.
-          #
-          # What would break is narrow and loud: a patch that retires an enumerated ID, or changes
-          # one of those four rules' default severity or enabled state. The smoke test fails on the
-          # spot if so — it does not degrade quietly — and the remedy is an `sdk` section in
-          # global.json, which pins dev machines and CI to the same SDK, not a version typed into
-          # this file where only CI would honour it.
-          dotnet-version: '10.0.x'
+          # shipped config enumerates. The patch still floats, because nothing this workflow
+          # asserts is patch-sensitive. The expected ruleset is compared with the shipped config
+          # file, not with anything the SDK reports, and a newer patch adding a default-on rule
+          # would leave it off under the blanket. A patch that retires an enumerated ID, or changes
+          # the default of a rule the fixture exercises, fails the smoke test on the spot.
+          global-json-file: global.json
 
       - name: Restore
         run: dotnet restore Aprbrown.Analyzers.slnx --locked-mode
@@ -110,6 +105,17 @@ jobs:
       # failing assertion inside the script exits non-zero and fails this step.
       - name: Pack-consume smoke test
         run: ./scripts/verify-package.sh "$RUNNER_TEMP/smoke/Aprbrown.Analyzers.$SMOKE_VERSION.nupkg"
+
+      - name: Set up the newest .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: tests/newest-sdk/global.json
+
+      # The same package, consumed by the next .NET SDK. dotnet takes its SDK from the global.json
+      # nearest the working directory, so running the gate from there is what switches it.
+      - name: Pack-consume smoke test on the newest .NET SDK
+        working-directory: tests/newest-sdk
+        run: ../../scripts/verify-package.sh "$RUNNER_TEMP/smoke/Aprbrown.Analyzers.$SMOKE_VERSION.nupkg"
 
       # The gate's refusals: handed a deliberately broken package, it must fail, and for the right
       # reason. Possible only because the smoke test inspects the package it is handed.
@@ -221,7 +227,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
 
       - uses: ./.github/actions/setup-editorconfig-checker
 
@@ -252,7 +258,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
 
       - name: Build
         run: dotnet build Aprbrown.Analyzers.slnx -c Release
@@ -294,7 +300,7 @@ jobs:
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
