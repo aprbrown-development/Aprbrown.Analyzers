@@ -7,4 +7,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Aprbrown.Analyzers.Tests/Aprbrown.Analyzers.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/RuleReference/RuleReference.csproj" />
+  </Folder>
 </Solution>

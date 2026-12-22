@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Brings docs/analyzer-rules in step with the analyzers this repository builds with and the shipped
+# config: adds an entry for each new rule, notes what changed on the others, and refreshes the
+# enabled flags. The examples are written by hand; it exits non-zero while any are missing.
+#
+#   scripts/rule-reference            update the documents
+#   scripts/rule-reference --check    change nothing, and fail if an update would
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+dotnet build tools/RuleReference/RuleReference.csproj -c Release --verbosity quiet -nologo
+dotnet tools/RuleReference/bin/Release/net10.0/Aprbrown.Analyzers.RuleReference.dll "$@"

@@ -53,6 +53,7 @@ Full detail, including the other 211 rules and everything deliberately left off,
 | Document | Who it is for |
 |---|---|
 | [`docs/consuming.md`](docs/consuming.md) | **Consumers.** Install, configure, override, troubleshoot. Packed as the package README, so it is also the nuget.org page. |
+| [`docs/analyzer-rules/`](docs/analyzer-rules/README.md) | **Whoever chooses the ruleset.** Every rule that could be enforced, on or off, with an example broken and fixed. |
 | [`CHANGELOG.md`](CHANGELOG.md) | **Upgraders.** What each version does to a consumer's build, grouped by build impact. Each GitHub Release body is cut from it. |
 | [`docs/spec.md`](docs/spec.md) | **Contributors.** The implementation spec: what v1 ships, how the configuration is derived, the six analyzers specified by behaviour, packaging. |
 | [`GLOSSARY.md`](GLOSSARY.md) | Vocabulary used across the other documents. |
@@ -80,6 +81,7 @@ Onboarding the rest of the fleet is tracked in the
 | `src/Aprbrown.Analyzers/` | The analyzers themselves (`DiagnosticAnalyzer` implementations), `netstandard2.0` |
 | `src/Aprbrown.Analyzers.CodeFixes/` | Matching `CodeFixProvider`s, `netstandard2.0`. Needs `Microsoft.CodeAnalysis.CSharp.Workspaces` — a fix that renames a symbol returns a changed solution, not a changed document |
 | `src/Aprbrown.Analyzers.Package/` | Packaging project. Ships the two assemblies, the MSBuild props and the shipped configuration; builds no code of its own |
+| `tools/RuleReference/` | Keeps `docs/analyzer-rules/` in step with the analyzers and the shipped configuration. Run it with `scripts/rule-reference` |
 | `tests/Aprbrown.Analyzers.Tests/` | Unit tests using `Microsoft.CodeAnalysis.Testing` verifiers |
 | `tests/Fixture.Consumer/` | Consumer fixture for the pack-consume smoke test. Deliberately outside the solution |
 
@@ -151,7 +153,8 @@ API responses, without network access.
 5. Add it to the shipped configuration by ID. A rule absent from that allowlist is off, however the
    analyzer is written. Add the same line to [`tests/expected-ruleset.txt`](tests/expected-ruleset.txt),
    the expected ruleset the shipped config is compared against line for line; any change to the
-   house ruleset is made in both files.
+   house ruleset is made in both files, followed by `./scripts/rule-reference`, which flags the rule
+   in [`docs/analyzer-rules/`](docs/analyzer-rules/README.md).
 6. Document it in [`docs/consuming.md`](docs/consuming.md) — that document is where a consumer learns
    what a rule does, and every diagnostic's IDE help link points at it. The descriptor contract test
    (`tests/Aprbrown.Analyzers.Tests/DescriptorContractTests.cs`) picks the new rule up unedited and

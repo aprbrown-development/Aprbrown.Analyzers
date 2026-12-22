@@ -39,6 +39,7 @@
     <ProjectReference Include="..\..\src\Aprbrown.Analyzers\Aprbrown.Analyzers.csproj"
                       OutputItemType="Analyzer" />
     <ProjectReference Include="..\..\src\Aprbrown.Analyzers.CodeFixes\Aprbrown.Analyzers.CodeFixes.csproj" />
+    <ProjectReference Include="..\..\tools\RuleReference\RuleReference.csproj" />
   </ItemGroup>
 
   <ItemGroup>

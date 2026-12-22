@@ -91,6 +91,9 @@ jobs:
       - name: Test
         run: dotnet test --solution Aprbrown.Analyzers.slnx -c Release --no-build
 
+      - name: Rule reference is up to date
+        run: ./scripts/rule-reference --check
+
       # The smoke test never packs; its caller does. release.yml packs the tag version here
       # instead, so this file holds the smoke version and nothing else does. Into the runner's temp
       # directory, not artifacts/, because nothing here is uploaded.

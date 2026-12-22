@@ -15,6 +15,12 @@ lockfile a package change rewrites.
 Run tests alone with `dotnet test --solution Aprbrown.Analyzers.slnx -c Release` (the .NET 10
 SDK rejects a positional solution).
 
+Run `scripts/rule-reference` after changing the shipped config or updating an analyzer package or the
+.NET SDK. It updates `docs/analyzer-rules`, and names each new rule whose examples you then write by
+hand. For a vendor package, also read its release notes and add a `### Since <version>` section, with
+new examples, to each rule that now reports different code. `docs/analyzer-rules/README.md` has the
+format.
+
 Tests assert with Shouldly, except where the Roslyn analyzer and code fix verifiers do it.
 
 ## Agent skills

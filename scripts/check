@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The CI build and test gates in one command, from the root of whichever checkout it lives in:
 # scripts/lint, restore, a Release build (house-rule violations are errors through the imported
-# package props), then the test solution against that build.
+# package props), then the test solution against that build,
+# then whether docs/analyzer-rules is up to date.
 #
 #   scripts/check
 #
@@ -33,5 +34,6 @@ run "lint" scripts/lint
 run "dotnet restore" dotnet restore Aprbrown.Analyzers.slnx
 run "dotnet build" dotnet build Aprbrown.Analyzers.slnx -c Release --no-restore
 run "dotnet test" dotnet test --solution Aprbrown.Analyzers.slnx -c Release --no-build
+run "rule reference" scripts/rule-reference --check
 
 echo "check: all passed"
