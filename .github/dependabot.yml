@@ -24,6 +24,7 @@ updates:
     allow:
       - dependency-type: all
     ignore:
+      - dependency-name: Microsoft.CodeAnalysis.Analyzers
       - dependency-name: Microsoft.CodeAnalysis.CSharp
       - dependency-name: Microsoft.CodeAnalysis.CSharp.Workspaces
     groups:
