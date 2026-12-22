@@ -11,7 +11,22 @@ internal sealed partial record RuleSection(Rule Rule, string? EnabledAt, string?
     /// <summary>Stands in for the examples of a rule nobody has written up yet.</summary>
     public const string Placeholder = "_Examples to be written._";
 
+    /// <summary>Marks a rule that an enabled one rules out.</summary>
+    public const string BlockedFlag = "⛔";
+
     private const string RemovedHeading = "### Removed in ";
+
+    /// <summary>
+    /// The rules this one is mutually exclusive with. <see cref="Parse"/> leaves it empty, since
+    /// <see cref="RuleConflicts.Link"/> works it out afresh each time.
+    /// </summary>
+    public IReadOnlyList<ConflictLink> Conflicts { get; init; } = [];
+
+    /// <summary>The enabled rules that stop this one from being enabled.</summary>
+    public IEnumerable<ConflictLink> BlockedBy => Conflicts.Where(conflict => conflict.IsEnabled);
+
+    /// <summary>The anchor of this entry in its document.</summary>
+    public string Anchor => $"#{Markdown.Slug($"{Rule.Id}: {Rule.Title}")}";
 
     /// <summary>Whether the examples are still to be written.</summary>
     public bool IsUnwritten => Body.Contains(Placeholder, StringComparison.Ordinal);
@@ -65,12 +80,21 @@ internal sealed partial record RuleSection(Rule Rule, string? EnabledAt, string?
         {
             text.Append($"✅ **Enabled** at `{EnabledAt}`\n\n");
         }
+        else if (BlockedBy.Any())
+        {
+            text.Append($"{BlockedFlag} **Cannot be enabled** alongside {string.Join(" and ", BlockedBy.Select(rule => rule.ShortLink))}\n\n");
+        }
 
         text.Append($"- **Fixed by `dotnet format`:** {YesNo(Rule.Fixable)}\n");
         text.Append($"- **Vendor default:** `{Rule.VendorDefault}`\n");
         if (!Rule.ReportedByBuild)
         {
             text.Append("- **Reported by a build:** no, only by an IDE\n");
+        }
+
+        foreach (var conflict in Conflicts)
+        {
+            text.Append($"- **Mutually exclusive with:** {conflict.FullLink}, because {conflict.Reason}\n");
         }
 
         if (AddedIn is not null)
@@ -94,9 +118,11 @@ internal sealed partial record RuleSection(Rule Rule, string? EnabledAt, string?
         """
         \A\#\#\ (?<id>\w+):\ (?<title>[^\n]+)\n\n
         (✅\ \*\*Enabled\*\*\ at\ `(?<enabled>[a-z]+)`\n\n)?
+        (⛔\ \*\*Cannot\ be\ enabled\*\*[^\n]*\n\n)?
         -\ \*\*Fixed\ by\ `dotnet\ format`:\*\*\ (?<fixable>yes|no)\n
         -\ \*\*Vendor\ default:\*\*\ `(?<default>[a-z]+)`\n
         (?<editor>-\ \*\*Reported\ by\ a\ build:\*\*\ no[^\n]*\n)?
+        (-\ \*\*Mutually\ exclusive\ with:\*\*[^\n]*\n)*
         (-\ \*\*Added\ in:\*\*\ (?<added>[^\n]+)\n)?
         (-\ \[Vendor\ documentation\]\((?<link>[^\n]*)\)\n)?
         \n(?<body>.*)\z

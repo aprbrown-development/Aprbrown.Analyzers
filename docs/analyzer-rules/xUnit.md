@@ -1120,6 +1120,7 @@ public class PriceTests
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `error`
+- **Mutually exclusive with:** [CA1515: Consider making public types internal](CA.md#ca1515-consider-making-public-types-internal), because in a test project that builds an executable, one wants a collection definition class internal and the other wants it public
 - [Vendor documentation](https://xunit.net/xunit.analyzers/rules/xUnit1027)
 
 The framework ignores a collection definition that is not public, so the fixtures it declares are never supplied.

@@ -5349,6 +5349,7 @@ public class OrderStore
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0157: Do not use 'Async' suffix when a method returns IAsyncEnumerable\<T\>](#ma0157-do-not-use-async-suffix-when-a-method-returns-iasyncenumerablet), because one requires the `Async` suffix the other forbids
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0156.md)
 
 Extends the `Async` suffix convention of MA0137 to methods returning `IAsyncEnumerable<T>`. Contradicts MA0157, so enable at most one of them.
@@ -5375,6 +5376,7 @@ public class OrderReader
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0156: Use 'Async' suffix when a method returns IAsyncEnumerable\<T\>](#ma0156-use-async-suffix-when-a-method-returns-iasyncenumerablet), because one requires the `Async` suffix the other forbids
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0157.md)
 
 Keeps the `Async` suffix for methods whose result is awaited, not for those enumerated with `await foreach`. Contradicts MA0156, so enable at most one of them.
@@ -5877,6 +5879,7 @@ public class PriceCache
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0175: Record should not use explicit 'class' keyword](#ma0175-record-should-not-use-explicit-class-keyword), because one requires the `class` keyword the other forbids
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0174.md)
 
 Asks for `record class` rather than plain `record`, so it is clear beside `record struct` that the type is a reference type. MA0175 enforces the opposite, so enable only one of them.
@@ -5897,6 +5900,7 @@ public record class Customer(string Name, string Email);
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0174: Record should use explicit 'class' keyword](#ma0174-record-should-use-explicit-class-keyword), because one requires the `class` keyword the other forbids
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0175.md)
 
 Asks for plain `record` rather than `record class`, because the keyword `class` is the default and adds nothing. MA0174 enforces the opposite, so enable only one of them.
@@ -5945,6 +5949,7 @@ public static class Tenants
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0211: Use multi-line syntax for XML summary comments](#ma0211-use-multi-line-syntax-for-xml-summary-comments), because one wants a short `<summary>` on a single line and the other wants it on several
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0177.md)
 
 Reports an XML documentation element spread over several lines when its content fits on one, respecting `max_line_length` if that is set. MA0211 enforces the opposite for `<summary>`, so enable only one of them. A build reports it only when `GenerateDocumentationFile` is on.
@@ -6952,6 +6957,7 @@ public static class Shipping
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0177: Use single-line XML comment syntax when possible](#ma0177-use-single-line-xml-comment-syntax-when-possible), because one wants a short `<summary>` on a single line and the other wants it on several
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0211.md)
 
 Reports a `<summary>` written on one line, asking for the opening and closing tags on their own lines. MA0177 enforces the opposite, so enable only one of them. A build reports it only when `GenerateDocumentationFile` is on.
@@ -7008,6 +7014,7 @@ public record Order(string Status, bool IsPaid)
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0215: Return the task instead of awaiting it](#ma0215-return-the-task-instead-of-awaiting-it), because one wants a returned task awaited and the other wants it returned as it is
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0214.md)
 
 Reports a method that returns a task without awaiting it. Awaiting keeps the method in stack traces at the cost of a state machine; MA0215 enforces the opposite, so enable only one of them.
@@ -7036,6 +7043,7 @@ public class OrderStore
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [MA0214: Use 'await' instead of returning the task](#ma0214-use-await-instead-of-returning-the-task), because one wants a returned task awaited and the other wants it returned as it is
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0215.md)
 
 Reports a method that only awaits one task and returns its result, where returning the task avoids a state machine. The method then disappears from stack traces; MA0214 enforces the opposite, so enable only one of them.

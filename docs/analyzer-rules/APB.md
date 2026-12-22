@@ -27,6 +27,7 @@ The rules this package defines itself. [`docs/consuming.md`](../consuming.md#the
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`
+- **Mutually exclusive with:** [IDE0290: Use primary constructor](IDE.md#ide0290-use-primary-constructor), because one forbids the primary constructors the other asks for
 - [Vendor documentation](../consuming.md#the-custom-rules)
 
 A primary constructor on a class or struct spreads the type's dependencies through its body as mutable captured parameters. An explicit constructor assigning readonly fields keeps them in one place. Records are exempt.

@@ -8,16 +8,17 @@ internal static class Overview
     {
         string[] header =
         [
-            "| Document | Rules | Enabled | Not enabled | Not enabled, fixed by `dotnet format` |",
-            "|---|---|---|---|---|",
+            "| Document | Rules | Enabled | Cannot be enabled | Not enabled | Not enabled, fixed by `dotnet format` |",
+            "|---|---|---|---|---|---|",
         ];
         return Markdown.ReplaceBetweenMarkers(markdown, "overview", string.Join('\n', header.Concat(documents.Select(d => Row(d.FileName, d.Document)))));
     }
 
     private static string Row(string fileName, RuleDocument document)
     {
-        var candidates = document.Sections.Where(s => s.EnabledAt is null && !s.IsRemoved).ToList();
+        var blocked = document.Sections.Count(s => s.EnabledAt is null && !s.IsRemoved && s.BlockedBy.Any());
+        var candidates = document.Sections.Where(s => s.EnabledAt is null && !s.IsRemoved && !s.BlockedBy.Any()).ToList();
         var enabled = document.Sections.Count(s => s.EnabledAt is not null);
-        return $"| [`{fileName}`]({fileName}) | {document.Sections.Count} | {enabled} | {candidates.Count} | {candidates.Count(s => s.Rule.Fixable)} |";
+        return $"| [`{fileName}`]({fileName}) | {document.Sections.Count} | {enabled} | {blocked} | {candidates.Count} | {candidates.Count(s => s.Rule.Fixable)} |";
     }
 }

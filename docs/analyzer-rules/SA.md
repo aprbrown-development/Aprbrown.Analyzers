@@ -45,7 +45,7 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 | [SA1027](#sa1027-use-tabs-correctly) | Use tabs correctly |  | yes | `warning` |
 | [SA1028](#sa1028-code-should-not-contain-trailing-whitespace) | Code should not contain trailing whitespace |  | yes | `warning` |
 | [SA1100](#sa1100-do-not-prefix-calls-with-base-unless-local-implementation-exists) | Do not prefix calls with base unless local implementation exists |  | yes | `warning` |
-| [SA1101](#sa1101-prefix-local-calls-with-this) | Prefix local calls with this |  | yes | `warning` |
+| [SA1101](#sa1101-prefix-local-calls-with-this) | Prefix local calls with this | ⛔ by [IDE0003](IDE.md#ide0003-remove-this-qualification) | yes | `warning` |
 | [SA1102](#sa1102-query-clause-should-follow-previous-clause) | Query clause should follow previous clause |  | yes | `warning` |
 | [SA1103](#sa1103-query-clauses-should-be-on-separate-lines-or-all-on-one-line) | Query clauses should be on separate lines or all on one line |  | yes | `warning` |
 | [SA1104](#sa1104-query-clause-should-begin-on-new-line-when-previous-clause-spans-multiple-lines) | Query clause should begin on new line when previous clause spans multiple lines |  | yes | `warning` |
@@ -109,10 +109,10 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 | [SA1303](#sa1303-const-field-names-should-begin-with-upper-case-letter) | Const field names should begin with upper-case letter |  | yes | `warning` |
 | [SA1304](#sa1304-non-private-readonly-fields-should-begin-with-upper-case-letter) | Non-private readonly fields should begin with upper-case letter |  | yes | `warning` |
 | [SA1305](#sa1305-names-should-not-use-hungarian-notation) | Names should not use Hungarian notation |  |  | `none` |
-| [SA1306](#sa1306-field-names-should-begin-with-lower-case-letter) | Field names should begin with lower-case letter |  | yes | `warning` |
+| [SA1306](#sa1306-field-names-should-begin-with-lower-case-letter) | Field names should begin with lower-case letter | ⛔ by [IDE1006](IDE.md#ide1006-naming-styles) | yes | `warning` |
 | [SA1307](#sa1307-accessible-fields-should-begin-with-upper-case-letter) | Accessible fields should begin with upper-case letter |  | yes | `warning` |
 | [SA1308](#sa1308-variable-names-should-not-be-prefixed) | Variable names should not be prefixed |  | yes | `warning` |
-| [SA1309](#sa1309-field-names-should-not-begin-with-underscore) | Field names should not begin with underscore |  | yes | `warning` |
+| [SA1309](#sa1309-field-names-should-not-begin-with-underscore) | Field names should not begin with underscore | ⛔ by [IDE1006](IDE.md#ide1006-naming-styles) | yes | `warning` |
 | [SA1310](#sa1310-field-names-should-not-contain-underscore) | Field names should not contain underscore |  | yes | `warning` |
 | [SA1311](#sa1311-static-readonly-fields-should-begin-with-upper-case-letter) | Static readonly fields should begin with upper-case letter |  | yes | `warning` |
 | [SA1312](#sa1312-variable-names-should-begin-with-lower-case-letter) | Variable names should begin with lower-case letter |  | yes | `warning` |
@@ -213,7 +213,7 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 | [SA1654](#sa1654-properly-encode-generic-brackets) | Properly encode generic brackets |  | yes | `warning` |
 | [SX1101](#sx1101-do-not-prefix-local-calls-with-this) | Do not prefix local calls with 'this.' |  | yes | `none` |
 | [SX1309](#sx1309-field-names-should-begin-with-underscore) | Field names should begin with underscore |  | yes | `none` |
-| [SX1309S](#sx1309s-static-field-names-should-begin-with-underscore) | Static field names should begin with underscore |  | yes | `none` |
+| [SX1309S](#sx1309s-static-field-names-should-begin-with-underscore) | Static field names should begin with underscore | ⛔ by [IDE1006](IDE.md#ide1006-naming-styles) | yes | `none` |
 | [SX1412](#sx1412-store-files-as-utf-8-without-byte-order-mark) | Store files as UTF-8 without byte order mark |  | yes | `none` |
 <!-- index:end -->
 
@@ -1024,8 +1024,12 @@ public sealed class OrderRepository : Repository
 
 ## SA1101: Prefix local calls with this
 
+⛔ **Cannot be enabled** alongside [IDE0003](IDE.md#ide0003-remove-this-qualification)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
+- **Mutually exclusive with:** [IDE0003: Remove 'this' qualification](IDE.md#ide0003-remove-this-qualification), because one removes the `this.` the other requires, under the `dotnet_style_qualification_for_*` options this package sets
+- **Mutually exclusive with:** [SX1101: Do not prefix local calls with 'this.'](#sx1101-do-not-prefix-local-calls-with-this), because one requires the `this.` the other forbids
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1101.html)
 
 Every use of an instance member must be written with `this.`. Contradicts the .NET default of omitting it (IDE0003), so enforce one or the other.
@@ -2818,8 +2822,11 @@ Console.WriteLine(attempts);
 
 ## SA1306: Field names should begin with lower-case letter
 
+⛔ **Cannot be enabled** alongside [IDE1006](IDE.md#ide1006-naming-styles)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
+- **Mutually exclusive with:** [IDE1006: Naming Styles](IDE.md#ide1006-naming-styles), because the naming rules this package sets want a private static field in `PascalCase`, not `camelCase`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1306.html)
 
 Private and protected fields start with a lower-case letter. Constants and `static readonly` fields are exempt.
@@ -2904,8 +2911,13 @@ public class RetryPolicy
 
 ## SA1309: Field names should not begin with underscore
 
+⛔ **Cannot be enabled** alongside [IDE1006](IDE.md#ide1006-naming-styles)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
+- **Mutually exclusive with:** [IDE1006: Naming Styles](IDE.md#ide1006-naming-styles), because the naming rules this package sets want a private instance field to start with an underscore
+- **Mutually exclusive with:** [SX1309: Field names should begin with underscore](#sx1309-field-names-should-begin-with-underscore), because one forbids the leading underscore the other requires
+- **Mutually exclusive with:** [SX1309S: Static field names should begin with underscore](#sx1309s-static-field-names-should-begin-with-underscore), because one forbids the leading underscore the other requires on static fields
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1309.html)
 
 Field names must not start with an underscore. This contradicts the widespread `_camelCase` convention for private fields, so leave it off where that is used.
@@ -3506,6 +3518,7 @@ public class LegacyClient
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [SX1412: Store files as UTF-8 without byte order mark](#sx1412-store-files-as-utf-8-without-byte-order-mark), because one requires the byte order mark the other forbids
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1412.html)
 
 Reports source files not saved as UTF-8 with a byte order mark. It is the opposite of SX1412, so enable at most one of them.
@@ -5925,6 +5938,7 @@ public class OrderBook
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [SA1101: Prefix local calls with this](#sa1101-prefix-local-calls-with-this), because one requires the `this.` the other forbids
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1101.html)
 
 Reports `this.` where it is not needed to tell a member from a parameter or local. It is the opposite of SA1101, so enable at most one of them.
@@ -5955,6 +5969,7 @@ public class Basket
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [SA1309: Field names should not begin with underscore](#sa1309-field-names-should-not-begin-with-underscore), because one forbids the leading underscore the other requires
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1309.html)
 
 Requires private instance fields to start with an underscore. It is the opposite of SA1309, so enable at most one of them; static fields are covered by SX1309S.
@@ -5983,8 +5998,12 @@ public class Basket
 
 ## SX1309S: Static field names should begin with underscore
 
+⛔ **Cannot be enabled** alongside [IDE1006](IDE.md#ide1006-naming-styles)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [IDE1006: Naming Styles](IDE.md#ide1006-naming-styles), because the naming rules this package sets want a private static field in `PascalCase`, without an underscore
+- **Mutually exclusive with:** [SA1309: Field names should not begin with underscore](#sa1309-field-names-should-not-begin-with-underscore), because one forbids the leading underscore the other requires on static fields
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1309S.html)
 
 Requires private static fields to start with an underscore; `readonly` and `const` fields are exempt. It contradicts SA1309, so enable at most one of them.
@@ -6015,6 +6034,7 @@ public class Basket
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [SA1412: Store files as UTF-8 with byte order mark](#sa1412-store-files-as-utf-8-with-byte-order-mark), because one requires the byte order mark the other forbids
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1412.html)
 
 Reports source files saved as UTF-8 with a byte order mark. It is the opposite of SA1412, so enable at most one of them.

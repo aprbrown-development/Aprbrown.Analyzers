@@ -64,8 +64,19 @@ internal sealed record RuleDocument(string Introduction, IReadOnlyList<RuleSecti
         var rule = section.Rule;
         var title = Markdown.Escape(rule.Title);
         var removed = section.IsRemoved ? " (removed)" : string.Empty;
-        var enabled = section.EnabledAt is null ? string.Empty : $"✅ `{section.EnabledAt}`";
-        return $"| [{rule.Id}](#{Markdown.Slug($"{rule.Id}: {rule.Title}")}) | {title}{removed} | {enabled} | {(rule.Fixable ? "yes" : string.Empty)} | `{rule.VendorDefault}` |";
+        return $"| [{rule.Id}]({section.Anchor}) | {title}{removed} | {Flag(section)} | {(rule.Fixable ? "yes" : string.Empty)} | `{rule.VendorDefault}` |";
+    }
+
+    private static string Flag(RuleSection section)
+    {
+        if (section.EnabledAt is not null)
+        {
+            return $"✅ `{section.EnabledAt}`";
+        }
+
+        return section.BlockedBy.Any()
+            ? $"{RuleSection.BlockedFlag} by {string.Join(", ", section.BlockedBy.Select(rule => rule.ShortLink))}"
+            : string.Empty;
     }
 
     private string Index()

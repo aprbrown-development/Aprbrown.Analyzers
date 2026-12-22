@@ -2775,9 +2775,10 @@ Console.WriteLine(number);
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
+- **Mutually exclusive with:** [xUnit1027: Collection definition classes must be public](xUnit.md#xunit1027-collection-definition-classes-must-be-public), because in a test project that builds an executable, one wants a collection definition class internal and the other wants it public
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515)
 
-Nothing normally references an application's assembly, so its types can be internal, which lets other rules find unused ones. It reports only projects that build an executable, and conflicts with frameworks that need public types, such as xUnit test classes.
+Nothing normally references an application's assembly, so its types can be internal, which lets other rules find unused ones. It reports only projects that build an executable, and skips xUnit test classes, though it still reports the fixtures and collection definitions beside them.
 
 **Breaks the rule**
 

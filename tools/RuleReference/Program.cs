@@ -35,7 +35,14 @@ foreach (var ruleSet in RuleSet.All)
     document = document.WithEnabled(severities);
     documents.Add((ruleSet.FileName, document));
     problems.AddRange(document.Sections.Where(s => s.IsUnwritten).Select(s => $"{path}: {s.Rule.Id} has no examples"));
-    await WriteAsync(path, document.Render());
+}
+
+problems.AddRange(RuleConflicts.Problems(RuleConflicts.All, documents));
+documents = [.. RuleConflicts.Link(RuleConflicts.All, documents)];
+
+foreach (var (fileName, document) in documents)
+{
+    await WriteAsync(Path.Combine(DocumentsPath, fileName), document.Render());
 }
 
 var overviewPath = Path.Combine(DocumentsPath, "README.md");

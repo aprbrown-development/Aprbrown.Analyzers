@@ -111,7 +111,7 @@ Most follow an `.editorconfig` option as well as a severity. An entry names the 
 | [IDE0260](#ide0260-use-pattern-matching) | Use pattern matching |  | yes | `silent` |
 | [IDE0270](#ide0270-use-coalesce-expression) | Use coalesce expression |  | yes | `silent` |
 | [IDE0280](#ide0280-use-nameof) | Use 'nameof' |  | yes | `silent` |
-| [IDE0290](#ide0290-use-primary-constructor) | Use primary constructor |  | yes | `silent` |
+| [IDE0290](#ide0290-use-primary-constructor) | Use primary constructor | ⛔ by [APB0001](APB.md#apb0001-do-not-use-primary-constructors-on-classes-or-structs) | yes | `silent` |
 | [IDE0300](#ide0300-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
 | [IDE0301](#ide0301-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
 | [IDE0302](#ide0302-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
@@ -201,6 +201,7 @@ public class Order
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - **Reported by a build:** no, only by an IDE
+- **Mutually exclusive with:** [SA1101: Prefix local calls with this](SA.md#sa1101-prefix-local-calls-with-this), because one removes the `this.` the other requires, under the `dotnet_style_qualification_for_*` options this package sets
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0003-ide0009)
 
 `this.` adds nothing when the member is unambiguous. `IDE0009` is the opposite rule, and the `dotnet_style_qualification_for_*` options decide which applies.
@@ -3250,8 +3251,11 @@ public static class Text
 
 ## IDE0290: Use primary constructor
 
+⛔ **Cannot be enabled** alongside [APB0001](APB.md#apb0001-do-not-use-primary-constructors-on-classes-or-structs)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
+- **Mutually exclusive with:** [APB0001: Do not use primary constructors on classes or structs](APB.md#apb0001-do-not-use-primary-constructors-on-classes-or-structs), because one forbids the primary constructors the other asks for
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0290)
 
 Reports a constructor that only copies its parameters into fields or properties. It contradicts APB0001, which forbids primary constructors on classes and structs, so enforce only one of them.
@@ -3831,6 +3835,9 @@ public class Basket
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
+- **Mutually exclusive with:** [SA1306: Field names should begin with lower-case letter](SA.md#sa1306-field-names-should-begin-with-lower-case-letter), because the naming rules this package sets want a private static field in `PascalCase`, not `camelCase`
+- **Mutually exclusive with:** [SA1309: Field names should not begin with underscore](SA.md#sa1309-field-names-should-not-begin-with-underscore), because the naming rules this package sets want a private instance field to start with an underscore
+- **Mutually exclusive with:** [SX1309S: Static field names should begin with underscore](SA.md#sx1309s-static-field-names-should-begin-with-underscore), because the naming rules this package sets want a private static field in `PascalCase`, without an underscore
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide1006)
 
 Reports names that break the naming rules defined by `dotnet_naming_*` options. The built-in rules only ask for PascalCase types and members and an `I` prefix on interfaces; anything else, such as `_camelCase` fields, has to be configured.
