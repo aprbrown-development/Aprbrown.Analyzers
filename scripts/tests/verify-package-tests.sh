@@ -94,7 +94,7 @@ make_nuspec() {
 }
 
 MEZIANTOU_DEPENDENCY='<dependency id="Meziantou.Analyzer" version="3.0.359" include="All" />'
-STYLECOP_DEPENDENCY='<dependency id="StyleCop.Analyzers" version="[1.3.180]" include="All" />'
+STYLECOP_DEPENDENCY='<dependency id="StyleCop.Analyzers" version="1.3.180" include="All" />'
 NUSPEC="$WORK/Aprbrown.Analyzers.nuspec"
 make_nuspec "$NUSPEC" "$MEZIANTOU_DEPENDENCY" "$STYLECOP_DEPENDENCY"
 STUB="$WORK/stub"
@@ -141,13 +141,9 @@ assert_vendor_dependencies_refused 'should depend on exactly Meziantou.Analyzer 
   'a package missing a vendor dependency is refused, naming what it has' \
   "$STYLECOP_DEPENDENCY"
 
-assert_vendor_dependencies_refused 'StyleCop.Analyzers is not at an exact version' \
-  'a package carrying StyleCop at a minimum version is refused' \
-  "$MEZIANTOU_DEPENDENCY" '<dependency id="StyleCop.Analyzers" version="1.3.180" include="All" />'
-
-assert_vendor_dependencies_refused 'Meziantou.Analyzer is not at a minimum version' \
-  'a package carrying Meziantou at an exact version is refused' \
-  '<dependency id="Meziantou.Analyzer" version="[3.0.359]" include="All" />' "$STYLECOP_DEPENDENCY"
+assert_vendor_dependencies_refused 'a vendor dependency is not at a minimum version' \
+  'a package carrying a vendor at an exact version is refused' \
+  "$MEZIANTOU_DEPENDENCY" '<dependency id="StyleCop.Analyzers" version="[1.3.180]" include="All" />'
 
 assert_vendor_dependencies_refused 'a vendor dependency excludes assets from the consumer' \
   'a package excluding a vendor'"'"'s analyzers is refused' \

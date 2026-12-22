@@ -44,7 +44,8 @@ The analyzers are now built against Roslyn 5.9 instead of 5.0, so the minimum to
 `SA1107`, which reports two statements on one line, and `IDE0011`, which requires braces around
 control-flow bodies. Either can fail a build that was green on `3.0.0`, and `dotnet format` fixes
 what both report. The ruleset is now 217 rules, 212 of them warnings and five errors.
-`Meziantou.Analyzer` moves to `3.0.359`, and is now a minimum version rather than an exact one.
+`Meziantou.Analyzer` moves to `3.0.359`, and both vendor analyzers are now carried at minimum versions
+rather than exact ones.
 
 ### Fails a green build — by design
 
@@ -81,9 +82,9 @@ _Nothing. No existing rule catches more than it did in `3.0.0`._
 
 ### Cannot fail a green build
 
-- **`Meziantou.Analyzer` is now a minimum version, not an exact one.** A repository may reference a
-  newer version directly without failing the restore. With no reference of your own, you still get the
-  version this package names. `StyleCop.Analyzers` stays exact. See
+- **`Meziantou.Analyzer` and `StyleCop.Analyzers` are now carried at minimum versions, not exact
+  ones.** A repository may reference a newer version of either directly without failing the restore.
+  With no reference of your own, you still get the versions this package names. See
   [Reference the package](docs/consuming.md#1-reference-the-package).
 - **The package is now tested on the .NET 11 SDK** as well as on .NET SDK 10.0.4xx. The `CA` rules
   the .NET 11 SDK adds stay off, like any rule the ruleset does not name.

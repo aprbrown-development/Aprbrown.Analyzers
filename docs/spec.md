@@ -35,8 +35,8 @@ README. Do not duplicate them here.
 `DiagnosticSuppressor`, `APBS0001`, that leaves interface implementations to `APB0003` (section 3.3,
 ADR-0005).
 
-The package depends on `StyleCop.Analyzers` at an exact version and `Meziantou.Analyzer` at a minimum
-one (ADR-0011 as amended by ADR-0014, superseding ADR-0002 decision 1, under which it took no
+The package depends on `Meziantou.Analyzer` and `StyleCop.Analyzers` at minimum versions
+(ADR-0011 as amended by ADR-0014, superseding ADR-0002 decision 1, under which it took no
 dependency on either).
 
 ---
