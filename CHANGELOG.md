@@ -44,8 +44,8 @@ five errors.
 - **`SA1107` reports a second statement on the same line in the same block**, such as
   `writer.Write(id); writer.Write(name);` or `() => { A(); B(); }`. The one repository measured so
   far had 158 reports in 16 files, and the code fix cleared them all. `dotnet format` only acts on a
-  severity it finds in an `.editorconfig`, so add `dotnet_diagnostic.SA1107.severity = warning` to
-  yours, run `dotnet format analyzers --diagnostics SA1107 --severity warn` and then a plain
+  severity it finds in an `.editorconfig`, so add `dotnet_diagnostic.SA1107.severity = warning`
+  under `[*.cs]` in yours, run `dotnet format analyzers --diagnostics SA1107 --severity warn` and then a plain
   `dotnet format`, and delete the line. See
   [Build, and fix what it reports](docs/consuming.md#3-build-and-fix-what-it-reports), and
   [the rules](docs/consuming.md#the-rules) for the forms it does not report.
