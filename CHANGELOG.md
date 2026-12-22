@@ -101,6 +101,13 @@ versions rather than exact ones.
 _Nothing. No `APB` rule reports anything it did not report on `3.0.0`. The vendor analyzer's own
 changes are listed above._
 
+### Voids config you own
+
+- **`IDE0009` (add `this.`) is no longer on, so a `dotnet_style_qualification_for_*` option you set to
+  `true` stops reporting**, without a message. The package sets all four to `false`, under which the
+  rule can never report. If you set one to `true`, add `dotnet_diagnostic.IDE0009.severity = warning`
+  beside it to keep it reporting; otherwise nothing changes for you.
+
 ### Cannot fail a green build
 
 - **`Meziantou.Analyzer` and `StyleCop.Analyzers` are now carried at minimum versions, not exact
@@ -108,9 +115,6 @@ changes are listed above._
   With no reference of your own, you still get the versions this package names. The build error for a
   missing vendor analyzer now points at `ExcludeAssets`, the likeliest cause left. See
   [Reference the package](docs/consuming.md#1-reference-the-package).
-- **`IDE0009` (add `this.`) is no longer on.** It reports only where a
-  `dotnet_style_qualification_for_*` option is `true`, and the package sets all four to `false`. If you
-  set one to `true` yourself, add `dotnet_diagnostic.IDE0009.severity = warning` to keep it reporting.
 - **The install guide names the new minimum toolchain** in its
   [requirements](docs/consuming.md#requirements), and says the .NET 11 SDK works too: the package is
   now tested on it as well as on .NET SDK 10.0.4xx. The `CA` rules the .NET 11 SDK adds stay off, like
