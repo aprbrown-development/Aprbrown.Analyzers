@@ -1,4 +1,3 @@
-using Xunit;
 using VerifyCS = Aprbrown.Analyzers.Tests.CSharpCodeFixVerifier<
     Aprbrown.Analyzers.TrailingCommentAnalyzer,
     Aprbrown.Analyzers.CodeFixes.TrailingCommentCodeFixProvider>;

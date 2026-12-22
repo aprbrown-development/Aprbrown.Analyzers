@@ -1,4 +1,3 @@
-using Xunit;
 using VerifyCS = Aprbrown.Analyzers.Tests.CSharpAnalyzerVerifier<Aprbrown.Analyzers.ExpressionBodyArrowAnalyzer>;
 
 namespace Aprbrown.Analyzers.Tests;
