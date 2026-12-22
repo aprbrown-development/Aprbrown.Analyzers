@@ -266,13 +266,14 @@ jobs:
       - name: Test with coverage
         run: >-
           dotnet test --solution Aprbrown.Analyzers.slnx -c Release --no-build
-          --results-directory "$GITHUB_WORKSPACE/coverage/dotnet"
-          --coverage --coverage-output-format xml --coverage-output coverage.xml
+          --results-directory coverage/dotnet --coverage --coverage-output-format cobertura
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-dotnet
-          path: coverage/dotnet/coverage.xml
+          path: |
+            coverage/dotnet/**/*.cobertura.xml
+            !coverage/dotnet/merged/**
           if-no-files-found: error
 
   sonarqube:
@@ -321,7 +322,7 @@ jobs:
           token: ${{ secrets.SONAR_TOKEN }}
           pr-token: ${{ secrets.SONAR_PR_TOKEN }}
           arguments: |
-            /d:sonar.cs.vscoveragexml.reportsPaths=coverage/dotnet/coverage.xml
+            /d:sonar.cs.cobertura.reportsPaths=coverage/dotnet/**/*.cobertura.xml
             /d:sonar.exclusions=tests/Fixture.Consumer/**,.claude/**,docs/**,.out-of-scope/**,coverage/**,osv-scanner.sarif
             /d:sonar.coverage.exclusions=tests/**,.github/**
             ${{ github.event_name != 'pull_request' && '/d:sonar.sarifReportPaths=osv-scanner.sarif' || '' }}

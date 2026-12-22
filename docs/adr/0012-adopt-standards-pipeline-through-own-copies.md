@@ -6,6 +6,19 @@
 - **Amends:** [ADR-0010](0010-analyse-same-repository-pull-requests-with-a-scoped-sonarqube-token.md)
   decision 4 (where the compare runs)
 
+## Amendments
+
+1. **Coverage is Cobertura, and the coverage tool no longer differs from Standards** (2026-12-22,
+   decision 2, [#135](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/135)).
+   Standards v4.0.0 moved its .NET tests to Microsoft.Testing.Platform with Microsoft code coverage,
+   which ends the difference the context describes. The `test-coverage` job now writes Cobertura
+   with the options Standards uses, in place of Visual Studio XML, from which SonarQube imported
+   line coverage but no branch coverage. The rest of decision 2 stands: the job still runs on the
+   `homelab-public` runner. The text below is left as first written.
+2. **Standards guards two jobs against Dependabot, not one** (2026-12-22, decision 5). Its starter
+   workflow skips Dependabot's pull requests in the PR project's cleanup as well as in the Sonar job.
+   The decision to skip fork and Dependabot pull requests here stands.
+
 ## Context
 
 Standards v3 gives every repository of the organisation one Pipeline workflow. A Build job and
