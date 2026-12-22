@@ -5,6 +5,7 @@ namespace Fixture.Consumer;
 // reported.
 public class Spindle
 {
+    // expect: CA1822 warning
     public int Speed
         // expect: APB0004 warning
         => 1200;

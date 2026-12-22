@@ -98,6 +98,10 @@ public sealed class RuleDocumentTests
     public void A_help_link_never_names_the_commit_built(string helpLink, string expected) =>
         RuleCatalogue.StableLink(helpLink).ShouldBe(expected);
 
+    [Fact]
+    public void A_build_message_without_a_rule_number_is_not_read_as_a_rule() =>
+        ShippedConfig.Severities("dotnet_diagnostic.EnableGenerateDocumentationFile.severity = none\n").ShouldBeEmpty();
+
     private static RuleDocument Written(Rule rule)
     {
         var document = RuleDocument.Parse(Empty).WithRules([rule], "Vendor 1.0");

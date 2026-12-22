@@ -158,7 +158,8 @@ Every one of these **must be enumerated by ID**. Verified in #4: under the blank
 whose `dotnet_diagnostic` severity is not set explicitly is *silently unenforced* — it neither fires
 nor warns that it is inactive.
 
-- `IDE1006`, `IDE0003`, `IDE0009`.
+- `IDE1006`, `IDE0003`. `IDE0009` shipped beside them until it was removed (Unreleased): under the
+  options below it can never report.
 - `CA1725` with `dotnet_code_quality.CA1725.api_surface = all`, so an override keeps its base
   declaration's parameter names at every accessibility. Not an SDK default, so it belongs to this
   tier rather than the `CA` tier of step 2. Added in 1.1.0 alongside the `APBS0001` suppressor
@@ -181,6 +182,21 @@ nor warns that it is inactive.
 > specific one. That is **false** — rules are ordered by specificity, and #2 verified it twice. The
 > behaviour is correct today for a different reason than the comment gives. Do not carry the comment
 > across, and do not preserve declaration order as if it mattered.
+
+**Rules chosen by the owner (Unreleased).** 177 rules picked one by one from
+[`docs/analyzer-rules/`](analyzer-rules/README.md), all at `warning`: 30 StyleCop (`SA1000`–`SA1028`,
+`SA1100`), 59 `CA` and 88 `IDE`. With `IDE0009` gone, they take the shipped config to 393 rules.
+
+- Rules that report nothing, or the opposite, under Roslyn's default options ship with the option that
+  makes them work: `csharp_style_var_*` for `IDE0007`, `csharp_style_expression_bodied_operators` for
+  `IDE0023` and `IDE0024`, `csharp_style_namespace_declarations` for `IDE0161`, and one
+  `*_experimental` option for each of `IDE2000`–`IDE2005`.
+- `IDE0045`, `IDE0046` and `IDE2006` were asked for and left out, because each contradicts an `APB`
+  rule. The first two report an `if` whose branch already holds a conditional expression, and
+  the only conditional that satisfies them is the nested one `APB0006` forbids. `IDE2006` rejects the
+  `=>` at the end of a line that `APB0004` requires.
+- `EnableGenerateDocumentationFile` ships at `none`. The SDK reports it, with no location, in every
+  project that enables `IDE0005` without generating a documentation file, which would fail the build.
 
 **Step 5 — the three `APB` rules**, at the default severities in section 3.
 
@@ -1080,7 +1096,7 @@ Recorded so a reader of the map's history is not misled.
     false`, in the same compilation where `IDE1006` and `IDE0040` both fired: `IDE0003` silent.
     `IDE0009`, the add-qualification half driven by the same options, *does* fire in a build — but
     only when the options say `true`, which the house ruleset never does, so it is enumerated and
-    unreachable in practice too.
+    unreachable in practice too. It was removed for that reason (Unreleased).
     Both stay in the shipped config. In an editor the pair works, which is where a developer meets
     a `this.` they did not mean to write, and the alternative is dropping a house convention over a
     tooling gap. What changes is the claim: "no `this.` qualification" is enforced by the IDE, not

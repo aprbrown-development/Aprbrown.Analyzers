@@ -144,7 +144,7 @@ public sealed class InterfaceParameterNameCodeFixProvider : CodeFixProvider
         }
 
         return await Renamer
-            .RenameSymbolAsync(solution, symbol, default(SymbolRenameOptions), newName, cancellationToken)
+            .RenameSymbolAsync(solution, symbol, default, newName, cancellationToken)
             .ConfigureAwait(false);
     }
 }

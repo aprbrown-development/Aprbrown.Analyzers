@@ -20,10 +20,10 @@ public sealed class InterfaceParameterNameDiagnosticTests
     {
         var (parameter, interfaceParameter, root) = Mismatch();
 
-        var contract = InterfaceParameterNameDiagnostic.Read(Created(parameter, interfaceParameter), root).ShouldNotBeNull();
+        var (syntax, expectedName) = InterfaceParameterNameDiagnostic.Read(Created(parameter, interfaceParameter), root).ShouldNotBeNull();
 
-        contract.Parameter.ShouldBeSameAs(parameter.DeclaringSyntaxReferences.Single().GetSyntax(CancellationToken.None));
-        contract.ExpectedName.ShouldBe("alpha");
+        syntax.ShouldBeSameAs(parameter.DeclaringSyntaxReferences.Single().GetSyntax(CancellationToken.None));
+        expectedName.ShouldBe("alpha");
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
         var (parameter, interfaceParameter, root) = Mismatch();
         var created = Created(parameter, interfaceParameter);
 
-        var stripped = Recreated(created, properties: ImmutableDictionary<string, string?>.Empty);
+        var stripped = Recreated(created, properties: []);
 
         InterfaceParameterNameDiagnostic.Read(stripped, root).ShouldBeNull();
     }

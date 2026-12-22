@@ -8,7 +8,7 @@ public sealed class Hopper
 {
     private readonly ConcurrentDictionary<int, int[]> _bins = new();
 
-    // expect: CA1847 warning
+    // expect: CA1847 warning, CA1307 warning
     public static bool IsLabelled(string name) => name.Contains("#");
 
     // expect: MA0242 warning

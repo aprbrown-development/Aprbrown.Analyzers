@@ -11,18 +11,18 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 [About these documents](README.md)
 
 <!-- index:start -->
-62 of 318 rules are enabled.
+121 of 318 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
 | [CA1000](#ca1000-do-not-declare-static-members-on-generic-types) | Do not declare static members on generic types |  |  | `silent` |
-| [CA1001](#ca1001-types-that-own-disposable-fields-should-be-disposable) | Types that own disposable fields should be disposable |  | yes | `silent` |
+| [CA1001](#ca1001-types-that-own-disposable-fields-should-be-disposable) | Types that own disposable fields should be disposable | ✅ `warning` | yes | `silent` |
 | [CA1002](#ca1002-do-not-expose-generic-lists) | Do not expose generic lists |  |  | `none` |
 | [CA1003](#ca1003-use-generic-event-handler-instances) | Use generic event handler instances |  |  | `none` |
 | [CA1005](#ca1005-avoid-excessive-parameters-on-generic-types) | Avoid excessive parameters on generic types |  |  | `none` |
 | [CA1008](#ca1008-enums-should-have-zero-value) | Enums should have zero value |  |  | `none` |
 | [CA1010](#ca1010-generic-interface-should-also-be-implemented) | Generic interface should also be implemented |  |  | `silent` |
-| [CA1012](#ca1012-abstract-types-should-not-have-public-constructors) | Abstract types should not have public constructors |  | yes | `none` |
+| [CA1012](#ca1012-abstract-types-should-not-have-public-constructors) | Abstract types should not have public constructors | ✅ `warning` | yes | `none` |
 | [CA1014](#ca1014-mark-assemblies-with-clscompliant) | Mark assemblies with CLSCompliant |  |  | `none` |
 | [CA1016](#ca1016-mark-assemblies-with-assembly-version) | Mark assemblies with assembly version |  |  | `suggestion` |
 | [CA1017](#ca1017-mark-assemblies-with-comvisible) | Mark assemblies with ComVisible |  |  | `none` |
@@ -30,14 +30,14 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA1019](#ca1019-define-accessors-for-attribute-arguments) | Define accessors for attribute arguments |  | yes | `none` |
 | [CA1021](#ca1021-avoid-out-parameters) | Avoid out parameters |  |  | `none` |
 | [CA1024](#ca1024-use-properties-where-appropriate) | Use properties where appropriate |  |  | `none` |
-| [CA1027](#ca1027-mark-enums-with-flagsattribute) | Mark enums with FlagsAttribute |  | yes | `none` |
+| [CA1027](#ca1027-mark-enums-with-flagsattribute) | Mark enums with FlagsAttribute | ✅ `warning` | yes | `none` |
 | [CA1028](#ca1028-enum-storage-should-be-int32) | Enum Storage should be Int32 |  | yes | `none` |
 | [CA1030](#ca1030-use-events-where-appropriate) | Use events where appropriate |  |  | `none` |
 | [CA1031](#ca1031-do-not-catch-general-exception-types) | Do not catch general exception types |  |  | `none` |
 | [CA1032](#ca1032-implement-standard-exception-constructors) | Implement standard exception constructors |  | yes | `none` |
-| [CA1033](#ca1033-interface-methods-should-be-callable-by-child-types) | Interface methods should be callable by child types |  | yes | `none` |
+| [CA1033](#ca1033-interface-methods-should-be-callable-by-child-types) | Interface methods should be callable by child types | ✅ `warning` | yes | `none` |
 | [CA1034](#ca1034-nested-types-should-not-be-visible) | Nested types should not be visible |  |  | `none` |
-| [CA1036](#ca1036-override-methods-on-comparable-types) | Override methods on comparable types |  | yes | `silent` |
+| [CA1036](#ca1036-override-methods-on-comparable-types) | Override methods on comparable types | ✅ `warning` | yes | `silent` |
 | [CA1040](#ca1040-avoid-empty-interfaces) | Avoid empty interfaces |  |  | `none` |
 | [CA1041](#ca1041-provide-obsoleteattribute-message) | Provide ObsoleteAttribute message |  |  | `suggestion` |
 | [CA1043](#ca1043-use-integral-or-string-argument-for-indexers) | Use Integral Or String Argument For Indexers |  |  | `none` |
@@ -48,35 +48,35 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA1050](#ca1050-declare-types-in-namespaces) | Declare types in namespaces |  |  | `suggestion` |
 | [CA1051](#ca1051-do-not-declare-visible-instance-fields) | Do not declare visible instance fields |  |  | `silent` |
 | [CA1052](#ca1052-static-holder-types-should-be-static-or-notinheritable) | Static holder types should be Static or NotInheritable | ✅ `warning` | yes | `none` |
-| [CA1054](#ca1054-uri-like-parameters-should-not-be-strings) | URI-like parameters should not be strings |  | yes | `none` |
-| [CA1055](#ca1055-uri-like-return-values-should-not-be-strings) | URI-like return values should not be strings |  |  | `none` |
-| [CA1056](#ca1056-uri-like-properties-should-not-be-strings) | URI-like properties should not be strings |  |  | `none` |
-| [CA1058](#ca1058-types-should-not-extend-certain-base-types) | Types should not extend certain base types |  |  | `none` |
+| [CA1054](#ca1054-uri-like-parameters-should-not-be-strings) | URI-like parameters should not be strings | ✅ `warning` | yes | `none` |
+| [CA1055](#ca1055-uri-like-return-values-should-not-be-strings) | URI-like return values should not be strings | ✅ `warning` |  | `none` |
+| [CA1056](#ca1056-uri-like-properties-should-not-be-strings) | URI-like properties should not be strings | ✅ `warning` |  | `none` |
+| [CA1058](#ca1058-types-should-not-extend-certain-base-types) | Types should not extend certain base types | ✅ `warning` |  | `none` |
 | [CA1060](#ca1060-move-pinvokes-to-native-methods-class) | Move pinvokes to native methods class |  |  | `none` |
-| [CA1061](#ca1061-do-not-hide-base-class-methods) | Do not hide base class methods |  |  | `suggestion` |
+| [CA1061](#ca1061-do-not-hide-base-class-methods) | Do not hide base class methods | ✅ `warning` |  | `suggestion` |
 | [CA1062](#ca1062-validate-arguments-of-public-methods) | Validate arguments of public methods |  |  | `none` |
-| [CA1063](#ca1063-implement-idisposable-correctly) | Implement IDisposable Correctly |  |  | `none` |
-| [CA1064](#ca1064-exceptions-should-be-public) | Exceptions should be public |  | yes | `none` |
-| [CA1065](#ca1065-do-not-raise-exceptions-in-unexpected-locations) | Do not raise exceptions in unexpected locations |  |  | `none` |
-| [CA1066](#ca1066-implement-iequatable-when-overriding-objectequals) | Implement IEquatable when overriding Object.Equals |  | yes | `none` |
-| [CA1067](#ca1067-override-objectequalsobject-when-implementing-iequatablet) | Override Object.Equals(object) when implementing IEquatable\<T\> |  | yes | `suggestion` |
-| [CA1068](#ca1068-cancellationtoken-parameters-must-come-last) | CancellationToken parameters must come last |  |  | `suggestion` |
-| [CA1069](#ca1069-enums-values-should-not-be-duplicated) | Enums values should not be duplicated |  |  | `suggestion` |
-| [CA1070](#ca1070-do-not-declare-event-fields-as-virtual) | Do not declare event fields as virtual |  |  | `suggestion` |
+| [CA1063](#ca1063-implement-idisposable-correctly) | Implement IDisposable Correctly | ✅ `warning` |  | `none` |
+| [CA1064](#ca1064-exceptions-should-be-public) | Exceptions should be public | ✅ `warning` | yes | `none` |
+| [CA1065](#ca1065-do-not-raise-exceptions-in-unexpected-locations) | Do not raise exceptions in unexpected locations | ✅ `warning` |  | `none` |
+| [CA1066](#ca1066-implement-iequatable-when-overriding-objectequals) | Implement IEquatable when overriding Object.Equals | ✅ `warning` | yes | `none` |
+| [CA1067](#ca1067-override-objectequalsobject-when-implementing-iequatablet) | Override Object.Equals(object) when implementing IEquatable\<T\> | ✅ `warning` | yes | `suggestion` |
+| [CA1068](#ca1068-cancellationtoken-parameters-must-come-last) | CancellationToken parameters must come last | ✅ `warning` |  | `suggestion` |
+| [CA1069](#ca1069-enums-values-should-not-be-duplicated) | Enums values should not be duplicated | ✅ `warning` |  | `suggestion` |
+| [CA1070](#ca1070-do-not-declare-event-fields-as-virtual) | Do not declare event fields as virtual | ✅ `warning` |  | `suggestion` |
 | [CA1200](#ca1200-avoid-using-cref-tags-with-a-prefix) | Avoid using cref tags with a prefix |  |  | `silent` |
 | [CA1303](#ca1303-do-not-pass-literals-as-localized-parameters) | Do not pass literals as localized parameters |  |  | `none` |
-| [CA1304](#ca1304-specify-cultureinfo) | Specify CultureInfo |  |  | `silent` |
-| [CA1305](#ca1305-specify-iformatprovider) | Specify IFormatProvider |  |  | `silent` |
-| [CA1307](#ca1307-specify-stringcomparison-for-clarity) | Specify StringComparison for clarity |  |  | `none` |
+| [CA1304](#ca1304-specify-cultureinfo) | Specify CultureInfo | ✅ `warning` |  | `silent` |
+| [CA1305](#ca1305-specify-iformatprovider) | Specify IFormatProvider | ✅ `warning` |  | `silent` |
+| [CA1307](#ca1307-specify-stringcomparison-for-clarity) | Specify StringComparison for clarity | ✅ `warning` |  | `none` |
 | [CA1308](#ca1308-normalize-strings-to-uppercase) | Normalize strings to uppercase |  |  | `none` |
-| [CA1309](#ca1309-use-ordinal-string-comparison) | Use ordinal string comparison |  | yes | `silent` |
-| [CA1310](#ca1310-specify-stringcomparison-for-correctness) | Specify StringComparison for correctness |  |  | `silent` |
-| [CA1311](#ca1311-specify-a-culture-or-use-an-invariant-version) | Specify a culture or use an invariant version |  | yes | `silent` |
+| [CA1309](#ca1309-use-ordinal-string-comparison) | Use ordinal string comparison | ✅ `warning` | yes | `silent` |
+| [CA1310](#ca1310-specify-stringcomparison-for-correctness) | Specify StringComparison for correctness | ✅ `warning` |  | `silent` |
+| [CA1311](#ca1311-specify-a-culture-or-use-an-invariant-version) | Specify a culture or use an invariant version | ✅ `warning` | yes | `silent` |
 | [CA1401](#ca1401-pinvokes-should-not-be-visible) | P/Invokes should not be visible |  |  | `suggestion` |
 | [CA1416](#ca1416-validate-platform-compatibility) | Validate platform compatibility | ✅ `warning` |  | `warning` |
 | [CA1417](#ca1417-do-not-use-outattribute-on-string-parameters-for-pinvokes) | Do not use 'OutAttribute' on string parameters for P/Invokes | ✅ `warning` |  | `warning` |
 | [CA1418](#ca1418-use-valid-platform-string) | Use valid platform string | ✅ `warning` |  | `warning` |
-| [CA1419](#ca1419-provide-a-parameterless-constructor-that-is-as-visible-as-the-containing-type-for-concrete-types-derived-from-systemruntimeinteropservicessafehandle) | Provide a parameterless constructor that is as visible as the containing type for concrete types derived from 'System.Runtime.InteropServices.SafeHandle' |  | yes | `suggestion` |
+| [CA1419](#ca1419-provide-a-parameterless-constructor-that-is-as-visible-as-the-containing-type-for-concrete-types-derived-from-systemruntimeinteropservicessafehandle) | Provide a parameterless constructor that is as visible as the containing type for concrete types derived from 'System.Runtime.InteropServices.SafeHandle' | ✅ `warning` | yes | `suggestion` |
 | [CA1420](#ca1420-property-type-or-attribute-requires-runtime-marshalling) | Property, type, or attribute requires runtime marshalling | ✅ `warning` |  | `warning` |
 | [CA1421](#ca1421-this-method-uses-runtime-marshalling-even-when-the-disableruntimemarshallingattribute-is-applied) | This method uses runtime marshalling even when the 'DisableRuntimeMarshallingAttribute' is applied |  | yes | `suggestion` |
 | [CA1422](#ca1422-validate-platform-compatibility) | Validate platform compatibility | ✅ `warning` |  | `warning` |
@@ -84,51 +84,51 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA1502](#ca1502-avoid-excessive-complexity) | Avoid excessive complexity |  |  | `none` |
 | [CA1505](#ca1505-avoid-unmaintainable-code) | Avoid unmaintainable code |  |  | `none` |
 | [CA1506](#ca1506-avoid-excessive-class-coupling) | Avoid excessive class coupling |  |  | `none` |
-| [CA1507](#ca1507-use-nameof-to-express-symbol-names) | Use nameof to express symbol names |  | yes | `suggestion` |
-| [CA1508](#ca1508-avoid-dead-conditional-code) | Avoid dead conditional code |  |  | `none` |
-| [CA1509](#ca1509-invalid-entry-in-code-metrics-rule-specification-file) | Invalid entry in code metrics rule specification file |  |  | `none` |
-| [CA1510](#ca1510-use-argumentnullexception-throw-helper) | Use ArgumentNullException throw helper |  | yes | `suggestion` |
-| [CA1511](#ca1511-use-argumentexception-throw-helper) | Use ArgumentException throw helper |  | yes | `suggestion` |
-| [CA1512](#ca1512-use-argumentoutofrangeexception-throw-helper) | Use ArgumentOutOfRangeException throw helper |  | yes | `suggestion` |
-| [CA1513](#ca1513-use-objectdisposedexception-throw-helper) | Use ObjectDisposedException throw helper |  | yes | `suggestion` |
-| [CA1514](#ca1514-avoid-redundant-length-argument) | Avoid redundant length argument |  | yes | `suggestion` |
+| [CA1507](#ca1507-use-nameof-to-express-symbol-names) | Use nameof to express symbol names | ✅ `warning` | yes | `suggestion` |
+| [CA1508](#ca1508-avoid-dead-conditional-code) | Avoid dead conditional code | ✅ `warning` |  | `none` |
+| [CA1509](#ca1509-invalid-entry-in-code-metrics-rule-specification-file) | Invalid entry in code metrics rule specification file | ✅ `warning` |  | `none` |
+| [CA1510](#ca1510-use-argumentnullexception-throw-helper) | Use ArgumentNullException throw helper | ✅ `warning` | yes | `suggestion` |
+| [CA1511](#ca1511-use-argumentexception-throw-helper) | Use ArgumentException throw helper | ✅ `warning` | yes | `suggestion` |
+| [CA1512](#ca1512-use-argumentoutofrangeexception-throw-helper) | Use ArgumentOutOfRangeException throw helper | ✅ `warning` | yes | `suggestion` |
+| [CA1513](#ca1513-use-objectdisposedexception-throw-helper) | Use ObjectDisposedException throw helper | ✅ `warning` | yes | `suggestion` |
+| [CA1514](#ca1514-avoid-redundant-length-argument) | Avoid redundant length argument | ✅ `warning` | yes | `suggestion` |
 | [CA1515](#ca1515-consider-making-public-types-internal) | Consider making public types internal |  | yes | `none` |
 | [CA1516](#ca1516-use-cross-platform-intrinsics) | Use cross-platform intrinsics |  | yes | `suggestion` |
 | [CA1700](#ca1700-do-not-name-enum-values-reserved) | Do not name enum values 'Reserved' |  |  | `none` |
 | [CA1707](#ca1707-identifiers-should-not-contain-underscores) | Identifiers should not contain underscores |  | yes | `silent` |
-| [CA1708](#ca1708-identifiers-should-differ-by-more-than-case) | Identifiers should differ by more than case |  |  | `silent` |
-| [CA1710](#ca1710-identifiers-should-have-correct-suffix) | Identifiers should have correct suffix |  |  | `silent` |
-| [CA1711](#ca1711-identifiers-should-not-have-incorrect-suffix) | Identifiers should not have incorrect suffix |  |  | `silent` |
-| [CA1712](#ca1712-do-not-prefix-enum-values-with-type-name) | Do not prefix enum values with type name |  |  | `silent` |
-| [CA1713](#ca1713-events-should-not-have-before-or-after-prefix) | Events should not have 'Before' or 'After' prefix |  |  | `none` |
-| [CA1715](#ca1715-identifiers-should-have-correct-prefix) | Identifiers should have correct prefix |  |  | `silent` |
+| [CA1708](#ca1708-identifiers-should-differ-by-more-than-case) | Identifiers should differ by more than case | ✅ `warning` |  | `silent` |
+| [CA1710](#ca1710-identifiers-should-have-correct-suffix) | Identifiers should have correct suffix | ✅ `warning` |  | `silent` |
+| [CA1711](#ca1711-identifiers-should-not-have-incorrect-suffix) | Identifiers should not have incorrect suffix | ✅ `warning` |  | `silent` |
+| [CA1712](#ca1712-do-not-prefix-enum-values-with-type-name) | Do not prefix enum values with type name | ✅ `warning` |  | `silent` |
+| [CA1713](#ca1713-events-should-not-have-before-or-after-prefix) | Events should not have 'Before' or 'After' prefix | ✅ `warning` |  | `none` |
+| [CA1715](#ca1715-identifiers-should-have-correct-prefix) | Identifiers should have correct prefix | ✅ `warning` |  | `silent` |
 | [CA1716](#ca1716-identifiers-should-not-match-keywords) | Identifiers should not match keywords |  |  | `silent` |
-| [CA1720](#ca1720-identifier-contains-type-name) | Identifier contains type name |  |  | `silent` |
-| [CA1721](#ca1721-property-names-should-not-match-get-methods) | Property names should not match get methods |  |  | `none` |
-| [CA1724](#ca1724-type-names-should-not-match-namespaces) | Type names should not match namespaces |  |  | `none` |
+| [CA1720](#ca1720-identifier-contains-type-name) | Identifier contains type name | ✅ `warning` |  | `silent` |
+| [CA1721](#ca1721-property-names-should-not-match-get-methods) | Property names should not match get methods | ✅ `warning` |  | `none` |
+| [CA1724](#ca1724-type-names-should-not-match-namespaces) | Type names should not match namespaces | ✅ `warning` |  | `none` |
 | [CA1725](#ca1725-parameter-names-should-match-base-declaration) | Parameter names should match base declaration | ✅ `warning` | yes | `silent` |
-| [CA1727](#ca1727-use-pascalcase-for-named-placeholders) | Use PascalCase for named placeholders |  |  | `silent` |
-| [CA1802](#ca1802-use-literals-where-appropriate) | Use literals where appropriate |  | yes | `none` |
-| [CA1805](#ca1805-do-not-initialize-unnecessarily) | Do not initialize unnecessarily |  | yes | `silent` |
-| [CA1806](#ca1806-do-not-ignore-method-results) | Do not ignore method results |  |  | `suggestion` |
-| [CA1810](#ca1810-initialize-reference-type-static-fields-inline) | Initialize reference type static fields inline |  |  | `none` |
+| [CA1727](#ca1727-use-pascalcase-for-named-placeholders) | Use PascalCase for named placeholders | ✅ `warning` |  | `silent` |
+| [CA1802](#ca1802-use-literals-where-appropriate) | Use literals where appropriate | ✅ `warning` | yes | `none` |
+| [CA1805](#ca1805-do-not-initialize-unnecessarily) | Do not initialize unnecessarily | ✅ `warning` | yes | `silent` |
+| [CA1806](#ca1806-do-not-ignore-method-results) | Do not ignore method results | ✅ `warning` |  | `suggestion` |
+| [CA1810](#ca1810-initialize-reference-type-static-fields-inline) | Initialize reference type static fields inline | ✅ `warning` |  | `none` |
 | [CA1812](#ca1812-avoid-uninstantiated-internal-classes) | Avoid uninstantiated internal classes |  |  | `none` |
-| [CA1813](#ca1813-avoid-unsealed-attributes) | Avoid unsealed attributes |  | yes | `none` |
+| [CA1813](#ca1813-avoid-unsealed-attributes) | Avoid unsealed attributes | ✅ `warning` | yes | `none` |
 | [CA1814](#ca1814-prefer-jagged-arrays-over-multidimensional) | Prefer jagged arrays over multidimensional |  |  | `none` |
 | [CA1815](#ca1815-override-equals-and-operator-equals-on-value-types) | Override equals and operator equals on value types |  | yes | `none` |
-| [CA1816](#ca1816-dispose-methods-should-call-suppressfinalize) | Dispose methods should call SuppressFinalize |  |  | `suggestion` |
-| [CA1819](#ca1819-properties-should-not-return-arrays) | Properties should not return arrays |  |  | `none` |
-| [CA1820](#ca1820-test-for-empty-strings-using-string-length) | Test for empty strings using string length |  | yes | `none` |
-| [CA1821](#ca1821-remove-empty-finalizers) | Remove empty Finalizers |  | yes | `suggestion` |
-| [CA1822](#ca1822-mark-members-as-static) | Mark members as static |  | yes | `suggestion` |
-| [CA1823](#ca1823-avoid-unused-private-fields) | Avoid unused private fields |  | yes | `none` |
+| [CA1816](#ca1816-dispose-methods-should-call-suppressfinalize) | Dispose methods should call SuppressFinalize | ✅ `warning` |  | `suggestion` |
+| [CA1819](#ca1819-properties-should-not-return-arrays) | Properties should not return arrays | ✅ `warning` |  | `none` |
+| [CA1820](#ca1820-test-for-empty-strings-using-string-length) | Test for empty strings using string length | ✅ `warning` | yes | `none` |
+| [CA1821](#ca1821-remove-empty-finalizers) | Remove empty Finalizers | ✅ `warning` | yes | `suggestion` |
+| [CA1822](#ca1822-mark-members-as-static) | Mark members as static | ✅ `warning` | yes | `suggestion` |
+| [CA1823](#ca1823-avoid-unused-private-fields) | Avoid unused private fields | ✅ `warning` | yes | `none` |
 | [CA1824](#ca1824-mark-assemblies-with-neutralresourceslanguageattribute) | Mark assemblies with NeutralResourcesLanguageAttribute | ✅ `warning` |  | `suggestion` |
-| [CA1825](#ca1825-avoid-zero-length-array-allocations) | Avoid zero-length array allocations |  | yes | `suggestion` |
-| [CA1826](#ca1826-do-not-use-enumerable-methods-on-indexable-collections) | Do not use Enumerable methods on indexable collections |  | yes | `suggestion` |
-| [CA1827](#ca1827-do-not-use-count-or-longcount-when-any-can-be-used) | Do not use Count() or LongCount() when Any() can be used |  | yes | `suggestion` |
+| [CA1825](#ca1825-avoid-zero-length-array-allocations) | Avoid zero-length array allocations | ✅ `warning` | yes | `suggestion` |
+| [CA1826](#ca1826-do-not-use-enumerable-methods-on-indexable-collections) | Do not use Enumerable methods on indexable collections | ✅ `warning` | yes | `suggestion` |
+| [CA1827](#ca1827-do-not-use-count-or-longcount-when-any-can-be-used) | Do not use Count() or LongCount() when Any() can be used | ✅ `warning` | yes | `suggestion` |
 | [CA1828](#ca1828-do-not-use-countasync-or-longcountasync-when-anyasync-can-be-used) | Do not use CountAsync() or LongCountAsync() when AnyAsync() can be used | ✅ `warning` | yes | `suggestion` |
-| [CA1829](#ca1829-use-lengthcount-property-instead-of-count-when-available) | Use Length/Count property instead of Count() when available |  | yes | `suggestion` |
-| [CA1830](#ca1830-prefer-strongly-typed-append-and-insert-method-overloads-on-stringbuilder) | Prefer strongly-typed Append and Insert method overloads on StringBuilder |  | yes | `suggestion` |
+| [CA1829](#ca1829-use-lengthcount-property-instead-of-count-when-available) | Use Length/Count property instead of Count() when available | ✅ `warning` | yes | `suggestion` |
+| [CA1830](#ca1830-prefer-strongly-typed-append-and-insert-method-overloads-on-stringbuilder) | Prefer strongly-typed Append and Insert method overloads on StringBuilder | ✅ `warning` | yes | `suggestion` |
 | [CA1831](#ca1831-use-asspan-or-asmemory-instead-of-range-based-indexers-when-appropriate) | Use AsSpan or AsMemory instead of Range-based indexers when appropriate | ✅ `warning` | yes | `warning` |
 | [CA1832](#ca1832-use-asspan-or-asmemory-instead-of-range-based-indexers-when-appropriate) | Use AsSpan or AsMemory instead of Range-based indexers when appropriate | ✅ `warning` | yes | `suggestion` |
 | [CA1833](#ca1833-use-asspan-or-asmemory-instead-of-range-based-indexers-when-appropriate) | Use AsSpan or AsMemory instead of Range-based indexers when appropriate | ✅ `warning` | yes | `suggestion` |
@@ -370,6 +370,8 @@ public static class Page
 
 ## CA1001: Types that own disposable fields should be disposable
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1001)
@@ -555,6 +557,8 @@ public class OrderCollection(string[] orders) : IEnumerable<string>
 ```
 
 ## CA1012: Abstract types should not have public constructors
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
@@ -800,6 +804,8 @@ public class Invoice(decimal net, decimal tax)
 
 ## CA1027: Mark enums with FlagsAttribute
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1027)
@@ -968,6 +974,8 @@ public class PaymentDeclinedException : Exception
 
 ## CA1033: Interface methods should be callable by child types
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1033)
@@ -1038,6 +1046,8 @@ public class OrderLine
 ```
 
 ## CA1036: Override methods on comparable types
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1368,6 +1378,8 @@ public static class TaxRates
 
 ## CA1054: URI-like parameters should not be strings
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1054)
@@ -1393,6 +1405,8 @@ public class InvoiceClient(HttpClient http)
 ```
 
 ## CA1055: URI-like return values should not be strings
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -1420,6 +1434,8 @@ public class TrackingLinks
 
 ## CA1056: URI-like properties should not be strings
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1056)
@@ -1445,6 +1461,8 @@ public class WebhookOptions
 ```
 
 ## CA1058: Types should not extend certain base types
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -1509,6 +1527,8 @@ internal static class NativeMethods
 ```
 
 ## CA1061: Do not hide base class methods
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -1576,6 +1596,8 @@ public static class OrderLabels
 
 ## CA1063: Implement IDisposable Correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1063)
@@ -1622,6 +1644,8 @@ public class ReportWriter : IDisposable
 
 ## CA1064: Exceptions should be public
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1064)
@@ -1641,6 +1665,8 @@ public class PaymentDeclinedException(string message) : Exception(message);
 ```
 
 ## CA1065: Do not raise exceptions in unexpected locations
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -1672,6 +1698,8 @@ public class Invoice
 ```
 
 ## CA1066: Implement IEquatable when overriding Object.Equals
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
@@ -1709,6 +1737,8 @@ public readonly struct Weight(int grams) : IEquatable<Weight>
 
 ## CA1067: Override Object.Equals(object) when implementing IEquatable\<T\>
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1067)
@@ -1743,6 +1773,8 @@ public sealed class Customer(int id) : IEquatable<Customer>
 
 ## CA1068: CancellationToken parameters must come last
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1068)
@@ -1770,6 +1802,8 @@ public class OrderStore
 ```
 
 ## CA1069: Enums values should not be duplicated
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -1800,6 +1834,8 @@ public enum OrderStatus
 ```
 
 ## CA1070: Do not declare event fields as virtual
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -1880,6 +1916,8 @@ Console.WriteLine(messages.GetString("OrderShipped"));
 
 ## CA1304: Specify CultureInfo
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1304)
@@ -1907,6 +1945,8 @@ Console.WriteLine(messages.GetString("OrderShipped", CultureInfo.CurrentUICultur
 
 ## CA1305: Specify IFormatProvider
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1305)
@@ -1930,6 +1970,8 @@ File.WriteAllText("price.txt", price.ToString("N2", CultureInfo.InvariantCulture
 ```
 
 ## CA1307: Specify StringComparison for clarity
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -1977,6 +2019,8 @@ Console.WriteLine(key);
 
 ## CA1309: Use ordinal string comparison
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1309)
@@ -1999,6 +2043,8 @@ Console.WriteLine(string.Equals(sku, "ab-1", StringComparison.OrdinalIgnoreCase)
 
 ## CA1310: Specify StringComparison for correctness
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1310)
@@ -2020,6 +2066,8 @@ Console.WriteLine(sku.StartsWith("AB", StringComparison.Ordinal));
 ```
 
 ## CA1311: Specify a culture or use an invariant version
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2167,6 +2215,8 @@ public static class Chime
 ```
 
 ## CA1419: Provide a parameterless constructor that is as visible as the containing type for concrete types derived from 'System.Runtime.InteropServices.SafeHandle'
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -2507,6 +2557,8 @@ public static class Receipts
 
 ## CA1507: Use nameof to express symbol names
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1507)
@@ -2534,6 +2586,8 @@ public static class OrderLabels
 ```
 
 ## CA1508: Avoid dead conditional code
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -2567,6 +2621,8 @@ Console.WriteLine(customer);
 
 ## CA1509: Invalid entry in code metrics rule specification file
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1509)
@@ -2590,6 +2646,8 @@ CA1502: 20
 ```
 
 ## CA1510: Use ArgumentNullException throw helper
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -2628,6 +2686,8 @@ Print("Ada");
 
 ## CA1511: Use ArgumentException throw helper
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1511)
@@ -2665,6 +2725,8 @@ Print("Ada");
 
 ## CA1512: Use ArgumentOutOfRangeException throw helper
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1512)
@@ -2701,6 +2763,8 @@ Reserve(3);
 ```
 
 ## CA1513: Use ObjectDisposedException throw helper
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -2748,6 +2812,8 @@ public sealed class Connection : IDisposable
 ```
 
 ## CA1514: Avoid redundant length argument
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -2886,6 +2952,8 @@ public class Order
 
 ## CA1708: Identifiers should differ by more than case
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1708)
@@ -2916,6 +2984,8 @@ public class Parcel
 
 ## CA1710: Identifiers should have correct suffix
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1710)
@@ -2935,6 +3005,8 @@ public class PaymentDeclinedException(string message) : Exception(message);
 ```
 
 ## CA1711: Identifiers should not have incorrect suffix
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -2964,6 +3036,8 @@ public enum OrderStatus
 
 ## CA1712: Do not prefix enum values with type name
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1712)
@@ -2991,6 +3065,8 @@ public enum OrderStatus
 ```
 
 ## CA1713: Events should not have 'Before' or 'After' prefix
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -3033,6 +3109,8 @@ public class Till
 ```
 
 ## CA1715: Identifiers should have correct prefix
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -3086,6 +3164,8 @@ public interface ITimer
 
 ## CA1720: Identifier contains type name
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1720)
@@ -3111,6 +3191,8 @@ public class OrderStore
 ```
 
 ## CA1721: Property names should not match get methods
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -3141,6 +3223,8 @@ public class Invoice(decimal net)
 ```
 
 ## CA1724: Type names should not match namespaces
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -3210,6 +3294,8 @@ public class EmailNotifier : Notifier
 
 ## CA1727: Use PascalCase for named placeholders
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1727)
@@ -3239,6 +3325,8 @@ public class OrderService(ILogger<OrderService> logger)
 ```
 
 ## CA1802: Use literals where appropriate
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
@@ -3270,6 +3358,8 @@ public class RetryPolicy
 
 ## CA1805: Do not initialize unnecessarily
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1805)
@@ -3300,6 +3390,8 @@ public class RetryPolicy
 
 ## CA1806: Do not ignore method results
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1806)
@@ -3323,6 +3415,8 @@ Console.WriteLine(customer);
 ```
 
 ## CA1810: Initialize reference type static fields inline
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -3389,6 +3483,8 @@ public class Checkout
 ```
 
 ## CA1813: Avoid unsealed attributes
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
@@ -3465,6 +3561,8 @@ public readonly record struct Weight(int Grams);
 
 ## CA1816: Dispose methods should call SuppressFinalize
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1816)
@@ -3502,6 +3600,8 @@ public class ReportWriter : IDisposable
 
 ## CA1819: Properties should not return arrays
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1819)
@@ -3527,6 +3627,8 @@ public class Order(string[] lines)
 ```
 
 ## CA1820: Test for empty strings using string length
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
@@ -3555,6 +3657,8 @@ if (string.IsNullOrEmpty(customer))
 ```
 
 ## CA1821: Remove empty Finalizers
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -3586,6 +3690,8 @@ public class ReportWriter
 
 ## CA1822: Mark members as static
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1822)
@@ -3615,6 +3721,8 @@ public class Invoice(decimal net)
 ```
 
 ## CA1823: Avoid unused private fields
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`
@@ -3684,6 +3792,8 @@ internal class Messages
 
 ## CA1825: Avoid zero-length array allocations
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1825)
@@ -3710,6 +3820,8 @@ public class Order
 
 ## CA1826: Do not use Enumerable methods on indexable collections
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1826)
@@ -3735,6 +3847,8 @@ public static class Orders
 ```
 
 ## CA1827: Do not use Count() or LongCount() when Any() can be used
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -3796,6 +3910,8 @@ public static class Orders
 
 ## CA1829: Use Length/Count property instead of Count() when available
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1829)
@@ -3817,6 +3933,8 @@ Console.WriteLine(orders.Count);
 ```
 
 ## CA1830: Prefer strongly-typed Append and Insert method overloads on StringBuilder
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`

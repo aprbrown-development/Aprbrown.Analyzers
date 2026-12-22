@@ -132,6 +132,7 @@ public class Panel : IResizable
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
+- **Mutually exclusive with:** [IDE2006: Blank line not allowed after arrow expression clause token](IDE.md#ide2006-blank-line-not-allowed-after-arrow-expression-clause-token), because one requires a wrapped expression body's `=>` to end the declaration line and the other rejects it there
 - [Vendor documentation](../consuming.md#the-custom-rules)
 
 When an expression body wraps, the `=>` ends the declaration line rather than starting the next one. Lambdas and switch-expression arms are not covered.
@@ -191,6 +192,8 @@ public class Retry
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`
+- **Mutually exclusive with:** [IDE0045: Convert to conditional expression](IDE.md#ide0045-convert-to-conditional-expression), because one forbids the nested conditional expression the other asks for when a branch already holds one
+- **Mutually exclusive with:** [IDE0046: Convert to conditional expression](IDE.md#ide0046-convert-to-conditional-expression), because one forbids the nested conditional expression the other asks for when a branch already holds one
 - [Vendor documentation](../consuming.md#the-custom-rules)
 
 A conditional expression inside another's condition or branches is hard to follow. Use a switch expression or an `if` statement.

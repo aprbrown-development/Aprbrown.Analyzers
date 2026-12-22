@@ -18,8 +18,8 @@
 #     -o artifacts -p:Version=0.0.1-smoke
 #   ./scripts/verify-package.sh artifacts/Aprbrown.Analyzers.0.0.1-smoke.nupkg
 #
-# The shipped config is complete — APB0001-APB0006, the Meziantou tier, the SDK CA tier, the five
-# StyleCop rules and the IDE, naming and style tier, all under the blanket — so the assertions
+# The shipped config is complete — APB0001-APB0006, the Meziantou tier, the SDK CA tier, the
+# StyleCop tier and the IDE, naming and style tier, all under the blanket — so the assertions
 # are:
 #   - the given .nupkg holds exactly the packed-file list;
 #   - its .nuspec depends on exactly Meziantou.Analyzer and StyleCop.Analyzers, each at a minimum

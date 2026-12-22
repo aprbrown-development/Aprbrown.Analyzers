@@ -23,17 +23,17 @@ public sealed class Lathe
     // specificity, not by declaration order. This field sits *before* the general rule's own
     // violation below, so were the rules ordered by declaration the general rule would claim it
     // and this marker would go unmet.
-    // expect: IDE1006 warning
+    // expect: IDE1006 warning, IDE0044 warning
     private static int _created = 1;
 
     // Must stay silent: a private static in PascalCase is what the specific rule asks for.
-    private static int Produced = 2;
+    private static readonly int Produced = Environment.ProcessorCount;
 
     // IDE1006 — a private instance field with no `_` prefix, against
     // dotnet_naming_rule.private_fields_are_underscored. IDE1006 is the single ID every
     // dotnet_naming_rule violation reports under, which is why the shipped config must enumerate
     // it for any of the naming block to do anything at all.
-    // expect: IDE1006 warning
+    // expect: IDE1006 warning, IDE0044 warning
     private int count = 3;
 
     // Must stay silent: the shape the general rule asks for, so the file proves the rules fire on
@@ -66,19 +66,17 @@ public sealed class Lathe
     // IDE0003 must NOT fire, and that is a limitation rather than a decision. `this.` on a field
     // is exactly what it reports, `dotnet_style_qualification_for_field = false` is what tells it
     // so, and both are in place — but IDE0003 is one of the Simplify-family rules Roslyn runs only
-    // in the IDE, so a command-line build never reports it. Measured on SDK 10.0.110: IDE0009, the
-    // add-qualification half, fires from the same options in the same build; IDE0003 does not.
+    // in the IDE, so a command-line build never reports it. Measured on SDK 10.0.110.
     //
-    // The pair still ships. In an editor both halves work, which is where a developer meets them —
-    // and this is the one house convention the build does not gate. The smoke test pins the
-    // silence so an SDK that fixes it cannot do so unnoticed.
+    // It still ships. An editor reports it, which is where a developer meets it, and the smoke test pins
+    // the silence so an SDK that starts running it in a build cannot do so unnoticed.
     public int Measure() => this._size;
 
     // IDE0040 — no accessibility modifier, against
     // dotnet_style_require_accessibility_modifiers = always. C# would infer `private`; the house
     // rule is that access is always something the author chose rather than something the reader
     // has to know the language rules to recover. Never called, so IDE0051 reports it too.
-    // expect: IDE0040 warning, IDE0051 warning
+    // expect: IDE0040 warning, IDE0051 warning, CA1822 warning
     void Idle()
     {
     }
