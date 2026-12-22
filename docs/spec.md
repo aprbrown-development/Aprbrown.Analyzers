@@ -139,12 +139,12 @@ re-enabling by category is forbidden.
 **Do not set `AnalysisMode` or `AnalysisLevel` anywhere.** They cannot reach past the blanket at any
 value (ADR-0002 decision 4). Setting them would document an intent the build does not honour.
 
-**Step 3 — StyleCop: four ordering rules, and `SA1107` since 4.0.0.**
+**Step 3 — StyleCop: four ordering rules, and `SA1107` (Unreleased).**
 
 `SA1201`, `SA1202`, `SA1203`, `SA1204` — member ordering by kind, then access, then const, then
 static. The one mainstream analyzer shipping ordering rules; this is not a StyleCop adoption.
 
-`SA1107` (one statement per line) was added in 4.0.0 as a house convention rather than from this
+`SA1107` (one statement per line) was added (Unreleased) as a house convention rather than from this
 derivation, bringing the tier to five. It passes the universality test: its rationale is the same in
 every kind of project.
 
@@ -169,8 +169,8 @@ nor warns that it is inactive.
 - `dotnet_style_qualification_for_field` / `_property` / `_method` / `_event` = `false`.
 - `IDE0011` with `csharp_prefer_braces = true`, so a control-flow body without braces is reported even
   on one line, which `when_multiline` allows. `dotnet format style` fixes it, which is why it is on
-  and StyleCop's `SA1503`, the same check, is not. Added in 4.0.0, taking this tier to 16 rules and
-  the shipped config to 217.
+  and StyleCop's `SA1503`, the same check, is not. Added (Unreleased), taking this tier to 16
+  rules and the shipped config to 217.
 - Seven `csharp_style_expression_bodied_*` entries, their IDs at **`warning`**. They first shipped
   at `suggestion` as non-gating nudges; #67 raised them, because a suggestion never reaches a build
   log but SonarQube imports it, so a quality gate failed on code every build had passed.
@@ -793,8 +793,9 @@ ADR-0003 and ADR-0004 settle these; the deliverables are listed here so nothing 
   a temp feed, restores `tests/Fixture.Consumer` against it, builds, and asserts an exact diagnostic
   set. It never packs: the caller does, so `release.yml` gates the file it pushes (ADR-0003
   amendment 3). Assertions in section 6.
-- `CHANGELOG.md` — build-impact classified per ADR-0004; `release.yml` cuts a GitHub Release from the
-  matching section.
+- `CHANGELOG.md` — build-impact classified per ADR-0004. Changes collect under `## Unreleased` until
+  release preparation picks the version; `release.yml` refuses a tag while that section exists, and
+  cuts a GitHub Release from the version's section.
 - `AnalyzerReleases.Shipped.md` / `.Unshipped.md` from day one. `release.yml` asserts `Unshipped.md`
   contains no rule rows — deliberately version-agnostic, since a detection-fix patch adds no section.
 

@@ -16,9 +16,10 @@
 The first two were made while writing the consumption spec
 ([#8](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/8)), and the third in an
 architecture review ([#50](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/50)),
-and the fourth once the package was published
-([#70](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/70)).
-The decisions below stand; four statements in them did not.
+the fourth once the package was published
+([#70](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/70)), and the fifth when two
+pull requests had each opened a changelog section for the same unreleased version.
+The decisions below stand; four statements in them did not, and the fifth amendment adds to them.
 
 1. **There is no `AnalysisMode` tier** (decision 5's assertion table). #4 assumed the SDK's 27
    default-on `CA` rules could be restored past the blanket by an `AnalysisMode` tier, and left
@@ -55,6 +56,13 @@ The decisions below stand; four statements in them did not.
    own code would otherwise deadlock the build and the fix. That case is answered by a temporary
    deviation in the local `.editorconfig`, scoped to the analyzer project's path, never by rolling
    the pin back (spec §7).
+5. **The changelog collects changes under `## Unreleased`, and a tag is refused while that section
+   exists** (decisions 8 and 9). Pull requests used to name the version they expected to ship in. A
+   later change can demand a higher bump, so that number was a guess, and `scripts/deploy.sh` would
+   have tagged it. The version is now chosen once, when the release is prepared, from everything that
+   collected. `verify-release.sh` asserts the section is gone, as it does for `Unshipped.md`'s rows.
+   The number is still judged rather than computed from the headings: a raised toolchain floor
+   (major) and a new rule (minor) share one.
 
 ## Context
 

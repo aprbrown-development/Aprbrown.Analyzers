@@ -4,8 +4,8 @@
 # follow release.yml through the approval gate, then confirm the package is on nuget.org and the
 # GitHub Release exists. This is what `/deploy` runs.
 #
-# It covers only what follows the merge. Promoting AnalyzerReleases.Unshipped.md's rows and authoring
-# the CHANGELOG.md section are judgement, made in a pull request, and they come first (README,
+# It covers only what follows the merge. Promoting AnalyzerReleases.Unshipped.md's rows and settling
+# the CHANGELOG.md section's version are judgement, made in a pull request, and they come first (README,
 # "Releasing").
 #
 #   scripts/deploy.sh
@@ -45,6 +45,8 @@ echo "deploy: main at $(git log --oneline -1)"
 # bump was decided, by build impact, so it is read rather than typed a second time. The build still
 # takes its version from the tag alone; this only picks the tag.
 version=$(awk '$1 == "##" { print $2; exit }' CHANGELOG.md)
+[[ $version != Unreleased ]] \
+  || fail "CHANGELOG.md's top section is still '## Unreleased'; run /write-changelog and merge its pull request first"
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] \
   || fail "CHANGELOG.md's top section is '## $version', not '## X.Y.Z'"
 tag="v$version"

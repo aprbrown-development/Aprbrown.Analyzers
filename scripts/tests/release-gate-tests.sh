@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Tests for the two release-time gates.
+# Tests for the release-time gates.
 #
 # verify-package.sh is an assertion over a real artifact and its failure mode is loud; its few
 # tests, in verify-package-tests.sh, pin only that it refuses a broken package it is handed. These
@@ -163,6 +163,18 @@ write "$CHANGELOG_EMPTY_SECTION" \
   '' \
   'Body of the first.'
 
+CHANGELOG_UNRELEASED="$WORK/CHANGELOG-unreleased.md"
+write "$CHANGELOG_UNRELEASED" \
+  '# Changelog' \
+  '' \
+  '## Unreleased' \
+  '' \
+  'Body of the unreleased.' \
+  '' \
+  '## 1.0.0' \
+  '' \
+  'Body of the first.'
+
 # --- changelog-section.sh ---------------------------------------------------------------------
 SECTION="$SCRIPTS/changelog-section.sh"
 
@@ -194,6 +206,10 @@ assert_stdout 'Body of the first.
 Second paragraph of the first.' \
   'a prerelease tag resolves to the section of the version it prefixes' \
   env CHANGELOG_FILE="$CHANGELOG" "$SECTION" 1.0.0-preview.1
+
+assert_stdout 'Body of the first.' \
+  'an Unreleased section above a version does not leak into its body' \
+  env CHANGELOG_FILE="$CHANGELOG_UNRELEASED" "$SECTION" 1.0.0
 
 # The same trap by the other door, and the one that actually bit. An awk -v assignment carries
 # strnum semantics, so two headings that both look like numbers are compared *as* numbers — and
@@ -237,6 +253,9 @@ assert_exits 1 'a changed rule left unshipped fails the release' \
 
 assert_exits 1 'a missing changelog section fails the release' \
   env UNSHIPPED_FILE="$UNSHIPPED_CLEAN" CHANGELOG_FILE="$CHANGELOG" "$VERIFY" 9.9.9
+
+assert_exits 1 'an Unreleased changelog section fails the release, even beside a section for the version' \
+  env UNSHIPPED_FILE="$UNSHIPPED_CLEAN" CHANGELOG_FILE="$CHANGELOG_UNRELEASED" "$VERIFY" 1.0.0
 
 assert_exits 1 'a missing Unshipped.md fails rather than passing vacuously' \
   env UNSHIPPED_FILE="$WORK/does-not-exist.md" CHANGELOG_FILE="$CHANGELOG" "$VERIFY" 1.0.0

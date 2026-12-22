@@ -157,9 +157,11 @@ API responses, without network access.
    (`tests/Aprbrown.Analyzers.Tests/DescriptorContractTests.cs`) picks the new rule up unedited and
    fails `dotnet test` unless its help link lands on a heading there and its default severity is the
    one step 5 shipped.
-7. Record it in [`CHANGELOG.md`](CHANGELOG.md) under the version it will ship in, classified by build
-   impact. A new rule can fail a build that was green on the previous version, and the changelog is the
-   only place that says so — release tracking covers the rule table, not the consequence.
+7. Record it in [`CHANGELOG.md`](CHANGELOG.md) under `## Unreleased`, adding that section at the top
+   if the last release left none, and classify it by build impact. Leave the version number to the
+   release: where `docs/spec.md` has to say when the change arrived, write `(Unreleased)`. A new rule
+   can fail a build that was green on the previous version, and the changelog is the only place that
+   says so — release tracking covers the rule table, not the consequence.
 
 ### Releasing
 
@@ -170,25 +172,27 @@ moment it is pushed.
 
 Every gate therefore runs at pull request time, and
 [`release.yml`](.github/workflows/release.yml) re-runs the same set expecting to discover nothing new.
-It adds only the two checks that cannot exist before a tag, both in `scripts/verify-release.sh` and both
-runnable locally:
+It adds only the three checks that cannot pass before a release is prepared, all in
+`scripts/verify-release.sh` and all runnable locally:
 
 ```bash
-./scripts/verify-release.sh 1.0.0        # the two release-time gates
+./scripts/verify-release.sh 1.0.0        # the three release-time gates
 ./scripts/changelog-section.sh 1.0.0     # the release body, exactly as the workflow cuts it
 ```
 
 1. `AnalyzerReleases.Unshipped.md` holds no rule rows — the build already catches rules that were never
    *recorded*; this catches rules recorded but never promoted to *shipped*.
-2. `CHANGELOG.md` has a non-empty section for the version, because the GitHub Release body is cut from
+2. `CHANGELOG.md` has no `## Unreleased` section, so no change ships without a version accounting for it.
+3. `CHANGELOG.md` has a non-empty section for the version, because the GitHub Release body is cut from
    it. A prerelease tag reads the section of the version it prefixes: `v1.0.0-preview.1` is a rehearsal
    for `1.0.0` and carries that version's build impact.
 
 To cut a release:
 
 1. In a pull request, promote `AnalyzerReleases.Unshipped.md`'s rows into `AnalyzerReleases.Shipped.md`
-   under a `## Release X.Y` heading, and author the `CHANGELOG.md` section at the top of the file. That
-   heading is where the version is chosen, by build impact (see the table at the head of the changelog).
+   under a `## Release X.Y` heading, choose the version from the highest build impact under
+   `## Unreleased` (see the table at the head of the changelog), and rename that heading and every
+   `(Unreleased)` in `docs/spec.md` to it. `/write-changelog` in Claude Code does all of this.
 2. Merge it.
 3. Run `scripts/deploy.sh` (or `/deploy` in Claude Code) from any checkout. It releases the version the
    changelog's top section names: runs `verify-release.sh`, pushes the annotated tag, follows

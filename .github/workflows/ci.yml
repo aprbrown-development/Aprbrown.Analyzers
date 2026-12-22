@@ -2,9 +2,9 @@ name: CI
 
 # Every gate runs at PR time. A nuget.org version number is spent the moment it is pushed, so a
 # gate that first fires at tag time has already cost one. release.yml re-runs this set and is meant
-# to discover nothing new; the only checks it adds are the two that cannot exist before a tag —
-# AnalyzerReleases.Unshipped.md holding no rule rows, and the CHANGELOG section its release body is
-# cut from.
+# to discover nothing new; the only checks it adds are the three that cannot pass before a release is
+# prepared — AnalyzerReleases.Unshipped.md holding no rule rows, CHANGELOG.md holding no Unreleased
+# section, and the CHANGELOG section its release body is cut from.
 on:
   push:
     branches: [main]
@@ -172,8 +172,8 @@ jobs:
             -s .github/actions/pipeline-check/tests \
             -t .github/actions/pipeline-check
 
-      # The release-time gates are the one pair of checks that cannot run at PR time — neither has
-      # anything to check until a version number exists — but the *scripts* implementing them can,
+      # The release-time gates are the only checks that cannot run at PR time — they cannot pass
+      # until a release is prepared — but the *scripts* implementing them can,
       # and by the same reasoning: a parser that first proves itself at release time has already
       # cost a version number if it was wrong. These tests run them over fixtures, so what fires at
       # tag time is a gate that has been demonstrated to fire.
