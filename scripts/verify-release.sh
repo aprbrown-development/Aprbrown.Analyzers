@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# The two checks that cannot exist before a tag.
+# The three checks that cannot pass before a release is prepared.
 #
 # Everything else release.yml runs — build, test, verify-package.sh — already ran at PR time, and is
-# re-run there to discover nothing new. These two are the exceptions, because neither has anything
-# to check until a version number exists:
+# re-run there to discover nothing new. These three are the exceptions, because between releases
+# the first two legitimately fail and the third has no version number to check:
 #
 #   1. AnalyzerReleases.Unshipped.md holds no rule rows. The build already catches rules that were
 #      never *recorded* — the RS2000-series is re-enabled in this repository's .editorconfig and
@@ -12,19 +12,22 @@
 #      promoted to shipped. Deliberately version-agnostic rather than "the tag matches a
 #      ## Release X.Y header", which would wrongly fail every patch release, since a detection fix
 #      adds no section.
-#   2. CHANGELOG.md has a non-empty section for this version, because release.yml cuts the release
+#   2. CHANGELOG.md has no "## Unreleased" section. Changes collect there without a version number,
+#      so one still present means the tagged code holds changes no version accounts for.
+#   3. CHANGELOG.md has a non-empty section for this version, because release.yml cuts the release
 #      body from it.
 #
 #   scripts/verify-release.sh 1.0.0
 #
-# UNSHIPPED_FILE is overridable for the tests in scripts/tests/release-gate-tests.sh, as is
-# CHANGELOG_FILE — read not here but by changelog-section.sh, which inherits it. release.yml sets
-# neither and gets the checkout's own files.
+# UNSHIPPED_FILE and CHANGELOG_FILE are overridable for the tests in
+# scripts/tests/release-gate-tests.sh. changelog-section.sh is handed the same CHANGELOG_FILE.
+# release.yml sets neither and gets the checkout's own files.
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UNSHIPPED_FILE="${UNSHIPPED_FILE:-$REPO_ROOT/src/Aprbrown.Analyzers/AnalyzerReleases.Unshipped.md}"
+export CHANGELOG_FILE="${CHANGELOG_FILE:-$REPO_ROOT/CHANGELOG.md}"
 
 fail() { echo "RELEASE FAIL: $*" >&2; exit 1; }
 info() { echo "  release: $*"; }
@@ -50,6 +53,13 @@ if [ -n "$ROWS" ]; then
   fail "AnalyzerReleases.Unshipped.md still holds rule rows; promote them into AnalyzerReleases.Shipped.md under a '## Release X.Y' heading before tagging"
 fi
 info "AnalyzerReleases.Unshipped.md holds no rule rows"
+
+# --- Assertion: no change is still waiting for a version ---------------------------------------
+[ -f "$CHANGELOG_FILE" ] || fail "no changelog at $CHANGELOG_FILE"
+if grep -qE '^##[[:space:]]+Unreleased([[:space:]]|$)' "$CHANGELOG_FILE"; then
+  fail "CHANGELOG.md still has an '## Unreleased' section; run /write-changelog to settle its version before tagging"
+fi
+info "CHANGELOG.md has no Unreleased section"
 
 # --- Assertion: the release body exists --------------------------------------------------------
 # Delegated rather than reimplemented, for the same reason ci.yml invokes verify-package.sh instead

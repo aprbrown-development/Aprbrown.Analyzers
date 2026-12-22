@@ -30,17 +30,20 @@ and no commit convention reliably encodes "this now catches more".
 matching its tag, so there is exactly one authored source and the release page cannot disagree with
 this file. A prerelease tag reads the section of the version it prefixes — `v1.0.0-preview.1` is a
 rehearsal for `1.0.0` and carries that version's build impact, because it has none of its own.
+
+Changes collect under `## Unreleased`, without a version number. Preparing the release picks the
+number, from the highest bump any of them demands, and renames the heading to it.
+
 The entry for a vendor analyzer version change links that vendor's release notes, since the
 detection changes it brings are the vendor's to describe.
 
-## 4.0.0
+## Unreleased
 
 The analyzers are now built against Roslyn 5.9 instead of 5.0, so the minimum toolchain rises to
-**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**; that is why it is a major version. Two rules
-also join the ruleset: StyleCop's `SA1107`, which reports two statements on one line, and `IDE0011`,
-which requires braces around control-flow bodies. Either can fail a build that was green on `3.0.0`,
-and `dotnet format` fixes what both report. The ruleset is now 217 rules, 212 of them warnings and
-five errors.
+**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**. Two rules also join the ruleset: StyleCop's
+`SA1107`, which reports two statements on one line, and `IDE0011`, which requires braces around
+control-flow bodies. Either can fail a build that was green on `3.0.0`, and `dotnet format` fixes
+what both report. The ruleset is now 217 rules, 212 of them warnings and five errors.
 
 ### Fails a green build — by design
 
