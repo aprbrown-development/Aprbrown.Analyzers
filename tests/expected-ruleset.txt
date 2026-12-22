@@ -275,7 +275,7 @@ dotnet_diagnostic.SA1202.severity = warning
 dotnet_diagnostic.SA1203.severity = warning
 dotnet_diagnostic.SA1204.severity = warning
 
-# --- IDE, naming and style: 15 rules and the options they enforce ---------------------------------
+# --- IDE, naming and style: 16 rules and the options they enforce ---------------------------------
 # Under the blanket an IDE rule whose severity is not set explicitly is silently unenforced, so a
 # line missing here is a rule that quietly does nothing.
 #
@@ -346,3 +346,8 @@ dotnet_diagnostic.IDE0027.severity = warning
 dotnet_diagnostic.IDE0026.severity = warning
 dotnet_diagnostic.IDE0053.severity = warning
 dotnet_diagnostic.IDE0061.severity = warning
+
+# IDE0011 (add braces). `true` rather than `when_multiline`, which allows `if (x) return;` on one line.
+
+csharp_prefer_braces = true
+dotnet_diagnostic.IDE0011.severity = warning
