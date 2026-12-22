@@ -35,9 +35,10 @@ detection changes it brings are the vendor's to describe.
 
 ## 3.1.0
 
-StyleCop's `SA1107` joins the ruleset, so two statements on one line now fail a consumer's build. It
-is a minor version because it adds a rule. The ruleset is now 216 rules, 211 of them warnings and
-five errors.
+Two rules join the ruleset: StyleCop's `SA1107`, which reports two statements on one line, and
+`IDE0011`, which requires braces around control-flow bodies. Either can fail a build that was green
+on `3.0.0`, and `dotnet format` fixes what both report. It is a minor version because it adds rules.
+The ruleset is now 217 rules, 212 of them warnings and five errors.
 
 ### Fails a green build — by design
 
@@ -49,6 +50,13 @@ five errors.
   `dotnet format`, and delete the line. See
   [Build, and fix what it reports](docs/consuming.md#3-build-and-fix-what-it-reports), and
   [the rules](docs/consuming.md#the-rules) for the forms it does not report.
+- **`IDE0011` is on at warning: an `if`, `else`, loop, `using`, `lock` or `fixed` body needs
+  braces**, on one line as well as wrapped, so `if (value is null) return null;` now reports. Stacked `using`,
+  `lock` or `fixed` headers may still share one block. The one
+  repository measured had 312 hits, all cleared by `dotnet format style --diagnostics IDE0011` once
+  `dotnet_diagnostic.IDE0011.severity = warning` was in its `.editorconfig` for the run. Delete any
+  `csharp_prefer_braces` line of your own, which would override the house setting. See
+  [the rules](docs/consuming.md#the-rules).
 
 ### Fails a green build — silently
 
@@ -58,6 +66,8 @@ _Nothing. No existing rule catches more than it did in `3.0.0`._
 
 - **The install guide documents `SA1107`**, the forms it does not report and how to fix a whole
   repository, and its tier table and totals count it.
+- **The install guide documents `IDE0011`** under [the rules](docs/consuming.md#the-rules), and its
+  tier table and totals count it.
 
 ## 3.0.0
 

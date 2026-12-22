@@ -3,7 +3,7 @@
 One .NET coding standard, delivered as a NuGet package.
 
 It ships two things: six custom Roslyn analyzers (`APB0001`–`APB0006`), and — the larger half — a
-configuration that decides which **216 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
+configuration that decides which **217 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
 the .NET SDK's own `CA` and `IDE` analyzers are switched on.
 
 There is one universal ruleset. No profiles, no presets, no tiers to pick from, nothing to configure.
@@ -146,11 +146,14 @@ and `PascalCase` private statics were each measured at **zero violations across 
 repositories** the ruleset was derived from, and have stayed at zero on every repository onboarded
 since.
 
-`IDE0040` is the exception. Its hits are interface members declared without an explicit `public`, so
+`IDE0040` is not free. Its hits are interface members declared without an explicit `public`, so
 what it costs you scales with how many hand-written interfaces you have: the three repositories
 onboarded so far scored 0, 20 and 259. The fix is mechanical and purely additive —
 `dotnet format style --diagnostics IDE0040` — and the reason it fires at all is
 [the note on `dotnet_style_require_accessibility_modifiers`](#the-rules).
+
+`IDE0011` (missing braces) can report more than any other style rule: 312 hits in the one repository
+measured. `dotnet format style` clears them all; [the rules](#the-rules) has the command.
 
 **The performance tier is mostly mechanical.** 50 of its 53 rules ship a code fix, such as
 `GetOrAdd(key, _ => value)` for `MA0242` or `Contains('#')` for `CA1847`. `dotnet format analyzers`
@@ -245,9 +248,9 @@ Nothing else. No runtime assembly, no `.props` or `.targets` you have to import 
 | .NET SDK `CA` | 31 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods) and `CA1052` (static holder types, at every accessibility) |
 | Performance (`Meziantou.Analyzer` + `CA`) | 53 | 23 `Meziantou.Analyzer` and 30 `CA` rules whose rewrite keeps behaviour and costs less, raised to warning. [Mostly auto-fixable](#3-build-and-fix-what-it-reports) |
 | `StyleCop.Analyzers` | 5 | `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
-| `IDE` / naming | 15 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, and `CA1725`: an override keeps its base declaration's parameter names, at every accessibility |
+| `IDE` / naming | 16 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, braces around control-flow bodies, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, and `CA1725`: an override keeps its base declaration's parameter names, at every accessibility |
 
-216 rules in total. **211 are warnings and five are errors.**
+217 rules in total. **212 are warnings and five are errors.**
 
 **`CA1725` checks every override, internal ones included**, because the configuration sets
 `dotnet_code_quality.CA1725.api_surface = all`. That covers framework overrides: `Equals(object? obj)`,
@@ -271,7 +274,7 @@ clears that too.
 **`SA1107` reports a second statement on the same line in the same block**, as in
 `writer.Write(id); writer.Write(name);`, including inside a one-line block or lambda body such as
 `() => { A(); B(); }`. It is not a guarantee of one statement per line: `case 1: A(); break;` and
-`if (x) return 1;` both pass. A stray `;;` raises `MA0037` as well, and the `SA1107` fix only moves
+`if (x) return 1;` both pass it, though `IDE0011` reports the second for its missing braces. A stray `;;` raises `MA0037` as well, and the `SA1107` fix only moves
 the extra `;` to its own line, where `MA0037` still reports it: delete it instead. To fix a whole
 repository, see [the steps above](#3-build-and-fix-what-it-reports).
 
@@ -282,6 +285,20 @@ SonarQube's `S1905` and `S1144`. `dotnet format style --diagnostics IDE0004 IDE0
 first two across a repository once their `dotnet_diagnostic.<ID>.severity = warning` lines are in
 your `.editorconfig` for the run. `IDE0052` has no code fix: deleting the member or starting to
 read it is yours to decide.
+
+**`IDE0011` requires braces around control-flow bodies**, single-line ones included:
+`if (value is null) return null;` is reported as well as the wrapped form, because the configuration
+sets `csharp_prefer_braces = true` rather than `when_multiline`. `else if`, and one `using`, `lock` or
+`fixed` stacked directly on another of its kind, need no braces between them. The fix is mechanical. The one
+repository measured had 312 hits, and this cleared all of them once
+`dotnet_diagnostic.IDE0011.severity = warning` was in its `.editorconfig` for the run:
+
+```sh
+dotnet format style --diagnostics IDE0011
+```
+
+If your own `.editorconfig` sets `csharp_prefer_braces`, delete the line: it overrides the house
+setting.
 
 The **seven expression-bodied-member preferences** (`IDE0021`, `IDE0022`, `IDE0025`, `IDE0026`,
 `IDE0027`, `IDE0053`, `IDE0061`) gate like every other warning.
