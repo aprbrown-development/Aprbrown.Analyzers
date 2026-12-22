@@ -2,7 +2,7 @@
 
 This repository is public, so it can't call the private `aprbrown-development/Standards`
 workflows and actions. It carries its own copy of each one it needs instead. Every copy mirrors
-**Standards v3.1.1**. When Standards releases again, diff each copy against the new tag, bring it
+**Standards v4.0.0**. When Standards releases again, diff each copy against the new tag, bring it
 across, and update the release named here.
 
 | Copy | Mirrors | Differs by |
@@ -19,11 +19,12 @@ The Pipeline workflow, `.github/workflows/ci.yml`, writes out the jobs of Standa
 `test-coverage.yml`, `sonar.yml`, `sonar-pr-compare.yml` and `sonar-pr-cleanup.yml` in place of
 calling them. It differs from them in two ways:
 
-- Coverage comes from Microsoft.Testing.Platform's `--coverage` as Visual Studio XML, not from
-  coverlet's opencover on VSTest.
 - `test-coverage`, `sonarqube`, `compare` and `delete-pr-project` run on the repository's own
   `homelab-public` runner (`docs/adr/0006`). Coverage paths are absolute, so the coverage run and
   the analysis share one runner's work directory.
+- `test-coverage`, `sonarqube` and `delete-pr-project` skip fork pull requests, and `test-coverage`
+  also skips Dependabot's (`docs/adr/0012`). Standards skips only Dependabot's, in its Sonar and
+  cleanup jobs.
 
 The pipeline check runs after the baseline check in the `baseline` job. A `pipeline workflow`
 Deviation in `.github/baseline-deviations.toml` makes this a mirroring repo, so the check finds the

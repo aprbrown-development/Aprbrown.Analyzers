@@ -3,7 +3,7 @@ file = ".github/workflows"
 rule = "pipeline workflow"
 reason = """\
 Public repo: it can't call Standards' private Shared workflows, so ci.yml writes their jobs out and \
-runs local copies of Standards' actions, which mirror v3.1.1 (.github/actions/README.md).\
+runs local copies of Standards' actions, which mirror v4.0.0 (.github/actions/README.md).\
 """
 
 [[deviations]]

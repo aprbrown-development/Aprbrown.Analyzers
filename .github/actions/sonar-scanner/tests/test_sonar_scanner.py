@@ -68,7 +68,7 @@ class BeginTests(unittest.TestCase):
     def test_passes_each_line_of_the_callers_arguments_after_its_own_skipping_blank_lines(self):
         scanner = FakeScanner()
         arguments = (
-            "/d:sonar.cs.opencover.reportsPaths=**/TestResults/**/coverage.opencover.xml\n"
+            "/d:sonar.cs.cobertura.reportsPaths=**/TestResults/**/*.cobertura.xml\n"
             "\n"
             "  /d:sonar.exclusions=.claude/**,**/wwwroot/lib/**  \n"
         )
@@ -76,7 +76,7 @@ class BeginTests(unittest.TestCase):
         begin(push_environ(), scanner, arguments)
 
         self.assertEqual(scanner.calls[0][-2:], [
-            "/d:sonar.cs.opencover.reportsPaths=**/TestResults/**/coverage.opencover.xml",
+            "/d:sonar.cs.cobertura.reportsPaths=**/TestResults/**/*.cobertura.xml",
             "/d:sonar.exclusions=.claude/**,**/wwwroot/lib/**",
         ])
 
