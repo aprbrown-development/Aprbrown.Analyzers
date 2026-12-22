@@ -60,8 +60,10 @@ _Avoid_: the repos, consumers, downstream projects
 
 **Vendor analyzer**:
 A third-party analyzer package the house ruleset draws rules from (`Meziantou.Analyzer`,
-`StyleCop.Analyzers`), carried by this package at one exact version. A consuming repository never
-references it directly; upgrading this package is how it receives a new vendor version.
+`StyleCop.Analyzers`), carried by this package: `StyleCop.Analyzers` at one exact version,
+`Meziantou.Analyzer` at a minimum. A consuming repository normally references neither directly;
+upgrading this package is how it receives a new vendor version. It may reference
+`Meziantou.Analyzer` to take a newer version sooner.
 _Avoid_: third-party dependency, upstream package, bundled analyzer
 
 **Onboarding**:

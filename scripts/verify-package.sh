@@ -22,8 +22,8 @@
 # StyleCop rules and the IDE, naming and style tier, all under the blanket — so the assertions
 # are:
 #   - the given .nupkg holds exactly the packed-file list;
-#   - its .nuspec depends on exactly Meziantou.Analyzer and StyleCop.Analyzers, each at an exact
-#     version and with no asset excluded, so both reach a consumer's compiler;
+#   - its .nuspec depends on exactly Meziantou.Analyzer, at a minimum version, and StyleCop.Analyzers,
+#     at an exact one, with no asset excluded, so both reach a consumer's compiler;
 #   - both MSBuild property defaults (EnforceCodeStyleInBuild, TreatWarningsAsErrors) arrive —
 #     a silent failure otherwise;
 #   - the packed config is exactly the expected ruleset (tests/expected-ruleset.txt), checked
@@ -147,10 +147,10 @@ if [ "$ACTUAL" != "$EXPECTED" ]; then
 fi
 info "package contents match the §4.2 allowlist"
 
-# --- Assertion: the vendor analyzers are exact, unexcluded dependencies ----------------------
+# --- Assertion: the vendor analyzers are unexcluded dependencies at the intended ranges -------
 # A consumer references this package alone, so these two dependencies are the only way the vendor
-# rules in the shipped config get an assembly to bind to. An exact range keeps the vendor version
-# the one this release names; an exclude attribute, which pack writes for any private asset, would
+# rules in the shipped config get an assembly to bind to. StyleCop's exact range keeps its version
+# the one this release names, and Meziantou's minimum lets a consumer raise it; an exclude attribute, which pack writes for any private asset, would
 # keep the analyzers out of the consumer's compiler while restore still succeeds.
 VENDOR_ANALYZERS=(Meziantou.Analyzer StyleCop.Analyzers)
 DEPENDENCIES="$(grep -oE '<dependency [^>]*>' "$NUSPEC" | LC_ALL=C sort || true)"
@@ -158,13 +158,19 @@ DEPENDENCY_IDS="$(sed -nE 's/.* id="([^"]*)".*/\1/p' <<< "$DEPENDENCIES" | tr '\
 [ "$DEPENDENCY_IDS" = "${VENDOR_ANALYZERS[*]} " ] \
   || fail "the package should depend on exactly Meziantou.Analyzer and StyleCop.Analyzers; found: ${DEPENDENCY_IDS:-none}"
 while IFS= read -r dependency; do
-  grep -qE ' version="\[[^],]+\]"' <<< "$dependency" \
-    || fail "a vendor dependency is not at an exact version: $dependency"
+  case "$dependency" in
+    *' id="StyleCop.Analyzers"'*)
+      grep -qE ' version="\[[^],]+\]"' <<< "$dependency" \
+        || fail "StyleCop.Analyzers is not at an exact version: $dependency" ;;
+    *)
+      grep -qE ' version="[0-9][^],)]*"' <<< "$dependency" \
+        || fail "Meziantou.Analyzer is not at a minimum version: $dependency" ;;
+  esac
   if grep -q ' exclude="' <<< "$dependency"; then
     fail "a vendor dependency excludes assets from the consumer: $dependency"
   fi
 done <<< "$DEPENDENCIES"
-info "the package depends on both vendor analyzers at exact versions, excluding nothing"
+info "the package depends on Meziantou.Analyzer at a minimum version and StyleCop.Analyzers at an exact one, excluding nothing"
 
 # --- Assertion: the packed config is exactly the expected ruleset ----------------------------
 # Read out of the .nupkg, not out of src/: the source file is what was written, the packed one is

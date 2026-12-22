@@ -21,8 +21,8 @@ nuget.org page. In short: reference the package from your `Directory.Build.props
 <PackageReference Include="Aprbrown.Analyzers" Version="3.0.0" PrivateAssets="all" />
 ```
 
-The package carries `Meziantou.Analyzer` and `StyleCop.Analyzers` at exact versions, so never reference
-either directly: upgrading this package is how a new vendor version arrives. Adopting it switches
+The package carries `Meziantou.Analyzer` and `StyleCop.Analyzers`, so a repository needs no reference to
+either: upgrading this package is how a new vendor version arrives. Adopting it switches
 `TreatWarningsAsErrors` on by default, so it will fail builds that currently pass — read the install
 guide before starting.
 

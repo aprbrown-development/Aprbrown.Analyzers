@@ -15,9 +15,10 @@
 
     <PackageVersion Include="Aprbrown.Analyzers" Version="3.0.0" />
 
-    <!-- Exact ranges: the package carries these as dependencies, and pack copies each range into
-         the nuspec as written, so a consumer's vendor version is the one this release names. -->
-    <PackageVersion Include="Meziantou.Analyzer" Version="[3.0.354]" />
+    <!-- The package carries these as dependencies, and pack copies each version into the nuspec as
+         written. Meziantou.Analyzer is a minimum, which a consumer may raise with a reference of its
+         own; StyleCop.Analyzers is an exact range, which a consumer cannot change. -->
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.359" />
     <PackageVersion Include="StyleCop.Analyzers" Version="[1.3.180]" />
 
     <PackageVersion Include="xunit.v3" Version="4.0.4" />

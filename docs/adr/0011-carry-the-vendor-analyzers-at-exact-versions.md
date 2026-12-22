@@ -1,6 +1,7 @@
 # ADR-0011: Carry the vendor analyzers at exact versions
 
-- **Status:** Accepted
+- **Status:** Accepted; decisions 1 and 2 superseded for `Meziantou.Analyzer` by
+  [ADR-0014](0014-carry-meziantou-at-a-minimum-version.md)
 - **Date:** 2026-12-13
 - **Ticket:** [Carry the vendor analyzers at exact versions](https://github.com/aprbrown-development/Aprbrown.Analyzers/issues/116)
 - **Supersedes:** [ADR-0002](0002-sealed-allowlist-ruleset-architecture.md) decision 1 only; decisions 2–5 stand
