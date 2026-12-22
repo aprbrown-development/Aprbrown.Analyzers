@@ -9,42 +9,42 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 [About these documents](README.md)
 
 <!-- index:start -->
-5 of 202 rules are enabled.
+35 of 202 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
 | [SA0001](#sa0001-xml-comment-analysis-disabled) | XML comment analysis disabled |  |  | `warning` |
 | [SA0002](#sa0002-invalid-settings-file) | Invalid settings file |  |  | `warning` |
-| [SA1000](#sa1000-keywords-should-be-spaced-correctly) | Keywords should be spaced correctly |  | yes | `warning` |
-| [SA1001](#sa1001-commas-should-be-spaced-correctly) | Commas should be spaced correctly |  | yes | `warning` |
-| [SA1002](#sa1002-semicolons-should-be-spaced-correctly) | Semicolons should be spaced correctly |  | yes | `warning` |
-| [SA1003](#sa1003-symbols-should-be-spaced-correctly) | Symbols should be spaced correctly |  | yes | `warning` |
-| [SA1004](#sa1004-documentation-lines-should-begin-with-single-space) | Documentation lines should begin with single space |  | yes | `warning` |
-| [SA1005](#sa1005-single-line-comments-should-begin-with-single-space) | Single line comments should begin with single space |  | yes | `warning` |
-| [SA1006](#sa1006-preprocessor-keywords-should-not-be-preceded-by-space) | Preprocessor keywords should not be preceded by space |  | yes | `warning` |
-| [SA1007](#sa1007-operator-keyword-should-be-followed-by-space) | Operator keyword should be followed by space |  | yes | `warning` |
-| [SA1008](#sa1008-opening-parenthesis-should-be-spaced-correctly) | Opening parenthesis should be spaced correctly |  | yes | `warning` |
-| [SA1009](#sa1009-closing-parenthesis-should-be-spaced-correctly) | Closing parenthesis should be spaced correctly |  | yes | `warning` |
-| [SA1010](#sa1010-opening-square-brackets-should-be-spaced-correctly) | Opening square brackets should be spaced correctly |  | yes | `warning` |
-| [SA1011](#sa1011-closing-square-brackets-should-be-spaced-correctly) | Closing square brackets should be spaced correctly |  | yes | `warning` |
-| [SA1012](#sa1012-opening-braces-should-be-spaced-correctly) | Opening braces should be spaced correctly |  | yes | `warning` |
-| [SA1013](#sa1013-closing-braces-should-be-spaced-correctly) | Closing braces should be spaced correctly |  | yes | `warning` |
-| [SA1014](#sa1014-opening-generic-brackets-should-be-spaced-correctly) | Opening generic brackets should be spaced correctly |  | yes | `warning` |
-| [SA1015](#sa1015-closing-generic-brackets-should-be-spaced-correctly) | Closing generic brackets should be spaced correctly |  | yes | `warning` |
-| [SA1016](#sa1016-opening-attribute-brackets-should-be-spaced-correctly) | Opening attribute brackets should be spaced correctly |  | yes | `warning` |
-| [SA1017](#sa1017-closing-attribute-brackets-should-be-spaced-correctly) | Closing attribute brackets should be spaced correctly |  | yes | `warning` |
-| [SA1018](#sa1018-nullable-type-symbols-should-be-spaced-correctly) | Nullable type symbols should be spaced correctly |  | yes | `warning` |
-| [SA1019](#sa1019-member-access-symbols-should-be-spaced-correctly) | Member access symbols should be spaced correctly |  | yes | `warning` |
-| [SA1020](#sa1020-increment-decrement-symbols-should-be-spaced-correctly) | Increment decrement symbols should be spaced correctly |  | yes | `warning` |
-| [SA1021](#sa1021-negative-signs-should-be-spaced-correctly) | Negative signs should be spaced correctly |  | yes | `warning` |
-| [SA1022](#sa1022-positive-signs-should-be-spaced-correctly) | Positive signs should be spaced correctly |  | yes | `warning` |
-| [SA1023](#sa1023-dereference-and-access-of-symbols-should-be-spaced-correctly) | Dereference and access of symbols should be spaced correctly |  | yes | `warning` |
-| [SA1024](#sa1024-colons-should-be-spaced-correctly) | Colons Should Be Spaced Correctly |  | yes | `warning` |
-| [SA1025](#sa1025-code-should-not-contain-multiple-whitespace-in-a-row) | Code should not contain multiple whitespace in a row |  | yes | `warning` |
-| [SA1026](#sa1026-code-should-not-contain-space-after-new-or-stackalloc-keyword-in-implicitly-typed-array-allocation) | Code should not contain space after new or stackalloc keyword in implicitly typed array allocation |  | yes | `warning` |
-| [SA1027](#sa1027-use-tabs-correctly) | Use tabs correctly |  | yes | `warning` |
-| [SA1028](#sa1028-code-should-not-contain-trailing-whitespace) | Code should not contain trailing whitespace |  | yes | `warning` |
-| [SA1100](#sa1100-do-not-prefix-calls-with-base-unless-local-implementation-exists) | Do not prefix calls with base unless local implementation exists |  | yes | `warning` |
+| [SA1000](#sa1000-keywords-should-be-spaced-correctly) | Keywords should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1001](#sa1001-commas-should-be-spaced-correctly) | Commas should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1002](#sa1002-semicolons-should-be-spaced-correctly) | Semicolons should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1003](#sa1003-symbols-should-be-spaced-correctly) | Symbols should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1004](#sa1004-documentation-lines-should-begin-with-single-space) | Documentation lines should begin with single space | ✅ `warning` | yes | `warning` |
+| [SA1005](#sa1005-single-line-comments-should-begin-with-single-space) | Single line comments should begin with single space | ✅ `warning` | yes | `warning` |
+| [SA1006](#sa1006-preprocessor-keywords-should-not-be-preceded-by-space) | Preprocessor keywords should not be preceded by space | ✅ `warning` | yes | `warning` |
+| [SA1007](#sa1007-operator-keyword-should-be-followed-by-space) | Operator keyword should be followed by space | ✅ `warning` | yes | `warning` |
+| [SA1008](#sa1008-opening-parenthesis-should-be-spaced-correctly) | Opening parenthesis should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1009](#sa1009-closing-parenthesis-should-be-spaced-correctly) | Closing parenthesis should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1010](#sa1010-opening-square-brackets-should-be-spaced-correctly) | Opening square brackets should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1011](#sa1011-closing-square-brackets-should-be-spaced-correctly) | Closing square brackets should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1012](#sa1012-opening-braces-should-be-spaced-correctly) | Opening braces should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1013](#sa1013-closing-braces-should-be-spaced-correctly) | Closing braces should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1014](#sa1014-opening-generic-brackets-should-be-spaced-correctly) | Opening generic brackets should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1015](#sa1015-closing-generic-brackets-should-be-spaced-correctly) | Closing generic brackets should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1016](#sa1016-opening-attribute-brackets-should-be-spaced-correctly) | Opening attribute brackets should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1017](#sa1017-closing-attribute-brackets-should-be-spaced-correctly) | Closing attribute brackets should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1018](#sa1018-nullable-type-symbols-should-be-spaced-correctly) | Nullable type symbols should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1019](#sa1019-member-access-symbols-should-be-spaced-correctly) | Member access symbols should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1020](#sa1020-increment-decrement-symbols-should-be-spaced-correctly) | Increment decrement symbols should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1021](#sa1021-negative-signs-should-be-spaced-correctly) | Negative signs should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1022](#sa1022-positive-signs-should-be-spaced-correctly) | Positive signs should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1023](#sa1023-dereference-and-access-of-symbols-should-be-spaced-correctly) | Dereference and access of symbols should be spaced correctly | ✅ `warning` | yes | `warning` |
+| [SA1024](#sa1024-colons-should-be-spaced-correctly) | Colons Should Be Spaced Correctly | ✅ `warning` | yes | `warning` |
+| [SA1025](#sa1025-code-should-not-contain-multiple-whitespace-in-a-row) | Code should not contain multiple whitespace in a row | ✅ `warning` | yes | `warning` |
+| [SA1026](#sa1026-code-should-not-contain-space-after-new-or-stackalloc-keyword-in-implicitly-typed-array-allocation) | Code should not contain space after new or stackalloc keyword in implicitly typed array allocation | ✅ `warning` | yes | `warning` |
+| [SA1027](#sa1027-use-tabs-correctly) | Use tabs correctly | ✅ `warning` | yes | `warning` |
+| [SA1028](#sa1028-code-should-not-contain-trailing-whitespace) | Code should not contain trailing whitespace | ✅ `warning` | yes | `warning` |
+| [SA1100](#sa1100-do-not-prefix-calls-with-base-unless-local-implementation-exists) | Do not prefix calls with base unless local implementation exists | ✅ `warning` | yes | `warning` |
 | [SA1101](#sa1101-prefix-local-calls-with-this) | Prefix local calls with this | ⛔ by [IDE0003](IDE.md#ide0003-remove-this-qualification) | yes | `warning` |
 | [SA1102](#sa1102-query-clause-should-follow-previous-clause) | Query clause should follow previous clause |  | yes | `warning` |
 | [SA1103](#sa1103-query-clauses-should-be-on-separate-lines-or-all-on-one-line) | Query clauses should be on separate lines or all on one line |  | yes | `warning` |
@@ -290,6 +290,8 @@ public class Order
 
 ## SA1000: Keywords should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1000.html)
@@ -318,6 +320,8 @@ while (attempts > 0)
 
 ## SA1001: Commas should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1001.html)
@@ -339,6 +343,8 @@ Console.WriteLine(total);
 ```
 
 ## SA1002: Semicolons should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -366,6 +372,8 @@ for (var attempt = 0; attempt < 3; attempt++)
 
 ## SA1003: Symbols should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1003.html)
@@ -389,6 +397,8 @@ Console.WriteLine(total);
 ```
 
 ## SA1004: Documentation lines should begin with single space
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -418,6 +428,8 @@ public class Order
 
 ## SA1005: Single line comments should begin with single space
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1005.html)
@@ -439,6 +451,8 @@ Console.WriteLine("Retrying");
 ```
 
 ## SA1006: Preprocessor keywords should not be preceded by space
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -466,6 +480,8 @@ Console.WriteLine("Started");
 
 ## SA1007: Operator keyword should be followed by space
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1007.html)
@@ -492,6 +508,8 @@ public readonly record struct Money(decimal Amount)
 
 ## SA1008: Opening parenthesis should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1008.html)
@@ -513,6 +531,8 @@ Console.WriteLine(total);
 ```
 
 ## SA1009: Closing parenthesis should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -536,6 +556,8 @@ Console.WriteLine(total);
 
 ## SA1010: Opening square brackets should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1010.html)
@@ -557,6 +579,8 @@ Console.WriteLine(totals[0]);
 ```
 
 ## SA1011: Closing square brackets should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -580,6 +604,8 @@ Console.WriteLine(totals[0]);
 
 ## SA1012: Opening braces should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1012.html)
@@ -601,6 +627,8 @@ Console.WriteLine(totals.Sum());
 ```
 
 ## SA1013: Closing braces should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -624,6 +652,8 @@ Console.WriteLine(totals.Sum());
 
 ## SA1014: Opening generic brackets should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1014.html)
@@ -646,6 +676,8 @@ Console.WriteLine(totals.Count);
 
 ## SA1015: Closing generic brackets should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1015.html)
@@ -667,6 +699,8 @@ Console.WriteLine(totals.Count);
 ```
 
 ## SA1016: Opening attribute brackets should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -696,6 +730,8 @@ public class Order
 
 ## SA1017: Closing attribute brackets should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1017.html)
@@ -724,6 +760,8 @@ public class Order
 
 ## SA1018: Nullable type symbols should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1018.html)
@@ -750,6 +788,8 @@ public class Order
 
 ## SA1019: Member access symbols should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1019.html)
@@ -771,6 +811,8 @@ Console.WriteLine(customer.Trim());
 ```
 
 ## SA1020: Increment decrement symbols should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -796,6 +838,8 @@ Console.WriteLine(attempts);
 
 ## SA1021: Negative signs should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1021.html)
@@ -818,6 +862,8 @@ Console.WriteLine(discount);
 
 ## SA1022: Positive signs should be spaced correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1022.html)
@@ -839,6 +885,8 @@ Console.WriteLine(surcharge);
 ```
 
 ## SA1023: Dereference and access of symbols should be spaced correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -866,6 +914,8 @@ public static class Pixels
 
 ## SA1024: Colons Should Be Spaced Correctly
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1024.html)
@@ -889,6 +939,8 @@ public class OrderNotFoundException : Exception
 ```
 
 ## SA1025: Code should not contain multiple whitespace in a row
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -914,6 +966,8 @@ Console.WriteLine(net - discount);
 
 ## SA1026: Code should not contain space after new or stackalloc keyword in implicitly typed array allocation
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1026.html)
@@ -935,6 +989,8 @@ Console.WriteLine(totals.Sum());
 ```
 
 ## SA1027: Use tabs correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
@@ -966,6 +1022,8 @@ public class Order
 
 ## SA1028: Code should not contain trailing whitespace
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1028.html)
@@ -987,6 +1045,8 @@ Console.WriteLine(total);
 ```
 
 ## SA1100: Do not prefix calls with base unless local implementation exists
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`

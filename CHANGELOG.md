@@ -40,10 +40,11 @@ detection changes it brings are the vendor's to describe.
 ## Unreleased
 
 The analyzers are now built against Roslyn 5.9 instead of 5.0, so the minimum toolchain rises to
-**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**. Two rules also join the ruleset: StyleCop's
-`SA1107`, which reports two statements on one line, and `IDE0011`, which requires braces around
-control-flow bodies. Either can fail a build that was green on `3.0.0`, and `dotnet format` fixes
-what both report. The ruleset is now 217 rules, 212 of them warnings and five errors.
+**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**. 179 rules also join the ruleset: StyleCop's
+`SA1107`, which reports two statements on one line, `IDE0011`, which requires braces around
+control-flow bodies, and 177 more StyleCop spacing, `CA` and `IDE` style rules. Expect a build that was
+green on `3.0.0` to fail. `IDE0009` leaves, since it could never report. The ruleset is now 393 rules,
+388 of them warnings and five errors.
 `Meziantou.Analyzer` moves to `3.0.359`, and both vendor analyzers are now carried at minimum versions
 rather than exact ones.
 
@@ -70,6 +71,24 @@ rather than exact ones.
   `dotnet_diagnostic.IDE0011.severity = warning` was in its `.editorconfig` for the run. Delete any
   `csharp_prefer_braces` line of your own, which would override the house setting. See
   [the rules](docs/consuming.md#the-rules).
+- **177 more rules are on at warning.** They are:
+  - StyleCop: `SA1000`–`SA1028` and `SA1100`;
+  - `CA`: `CA1001`, `CA1012`, `CA1027`, `CA1033`, `CA1036`, `CA1054`–`CA1056`, `CA1058`,
+    `CA1061`, `CA1063`–`CA1070`, `CA1304`, `CA1305`, `CA1307`, `CA1309`–`CA1311`, `CA1419`, `CA1507`–`CA1514`,
+    `CA1708`, `CA1710`–`CA1713`, `CA1715`, `CA1720`, `CA1721`, `CA1724`, `CA1727`, `CA1802`, `CA1805`,
+    `CA1806`, `CA1810`, `CA1813`, `CA1816`, `CA1819`–`CA1823`, `CA1825`–`CA1827`, `CA1829` and `CA1830`;
+  - `IDE`: `IDE0001`, `IDE0002`, `IDE0005`, `IDE0007`, `IDE0016`–`IDE0020`, `IDE0023`, `IDE0024`,
+    `IDE0028`–`IDE0034`, `IDE0036`, `IDE0037`, `IDE0039`, `IDE0041`, `IDE0042`, `IDE0044`, `IDE0048`,
+    `IDE0049`, `IDE0054`–`IDE0057`, `IDE0059`, `IDE0060`, `IDE0062`, `IDE0063`, `IDE0065`, `IDE0066`,
+    `IDE0070`, `IDE0071`, `IDE0074`–`IDE0078`, `IDE0080`, `IDE0082`, `IDE0083`, `IDE0090`, `IDE0100`,
+    `IDE0110`, `IDE0120`, `IDE0121`, `IDE0130`, `IDE0150`, `IDE0161`, `IDE0170`, `IDE0180`, `IDE0200`,
+    `IDE0210`, `IDE0230`, `IDE0240`, `IDE0241`, `IDE0250`, `IDE0251`, `IDE0260`, `IDE0270`, `IDE0280`,
+    `IDE0300`–`IDE0306`, `IDE0330`, `IDE0340`, `IDE0350`, `IDE0360`, `IDE0370`, `IDE0380`, `IDE0390`,
+    `IDE0391`, `IDE1005` and `IDE2000`–`IDE2005`.
+
+  Most have a code fix. The configuration also sets the options some of these rules need, so delete your own `csharp_style_var_*`,
+  `csharp_style_namespace_declarations` and `csharp_style_expression_bodied_operators` lines. See
+  [the rules](docs/consuming.md#the-rules).
 - **`Meziantou.Analyzer` moves from `3.0.354` to `3.0.359`.** No rule this package enables is known to
   catch more: the one detection change is to `MA0036`, which stays off. The `MA0061` code fix now also
   corrects neighbouring parameters where fixing one alone would not compile. See the
@@ -86,6 +105,9 @@ _Nothing. No existing rule catches more than it did in `3.0.0`._
   ones.** A repository may reference a newer version of either directly without failing the restore.
   With no reference of your own, you still get the versions this package names. See
   [Reference the package](docs/consuming.md#1-reference-the-package).
+- **`IDE0009` (add `this.`) is no longer on.** It reports only where a
+  `dotnet_style_qualification_for_*` option is `true`, and the package sets all four to `false`. If you
+  set one to `true` yourself, add `dotnet_diagnostic.IDE0009.severity = warning` to keep it reporting.
 - **The package is now tested on the .NET 11 SDK** as well as on .NET SDK 10.0.4xx. The `CA` rules
   the .NET 11 SDK adds stay off, like any rule the ruleset does not name.
 - **The install guide names the new minimum toolchain** in its

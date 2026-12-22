@@ -10,6 +10,9 @@ internal static class RuleConflicts
     public static IReadOnlyList<RuleConflict> All { get; } =
     [
         new("APB0001", "IDE0290", "one forbids the primary constructors the other asks for"),
+        new("APB0004", "IDE2006", "one requires a wrapped expression body's `=>` to end the declaration line and the other rejects it there"),
+        new("APB0006", "IDE0045", "one forbids the nested conditional expression the other asks for when a branch already holds one"),
+        new("APB0006", "IDE0046", "one forbids the nested conditional expression the other asks for when a branch already holds one"),
         new("CA1515", "xUnit1027", "in a test project that builds an executable, one wants a collection definition class internal and the other wants it public"),
         new("IDE0003", "SA1101", "one removes the `this.` the other requires, under the `dotnet_style_qualification_for_*` options this package sets"),
         new("IDE1006", "SA1306", "the naming rules this package sets want a private static field in `PascalCase`, not `camelCase`"),

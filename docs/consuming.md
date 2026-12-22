@@ -3,7 +3,7 @@
 One .NET coding standard, delivered as a NuGet package.
 
 It ships two things: six custom Roslyn analyzers (`APB0001`–`APB0006`), and — the larger half — a
-configuration that decides which **217 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
+configuration that decides which **393 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
 the .NET SDK's own `CA` and `IDE` analyzers are switched on.
 
 There is one universal ruleset. No profiles, no presets, no tiers to pick from, nothing to configure.
@@ -158,6 +158,11 @@ onboarded so far scored 0, 20 and 259. The fix is mechanical and purely additive
 `IDE0011` (missing braces) can report more than any other style rule: 312 hits in the one repository
 measured. `dotnet format style` clears them all; [the rules](#the-rules) has the command.
 
+**Most of the `IDE` and `SA10xx` rules have a code fix.** The [rule documents](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/main/docs/analyzer-rules/README.md)
+say which. Add a `dotnet_diagnostic.<ID>.severity = warning` line for each to your `.editorconfig`,
+run `dotnet format style --severity warn --diagnostics <IDs>` for `IDE` rules and
+`dotnet format analyzers` with the same arguments for `CA` and `SA` rules, then delete the lines.
+
 **The performance tier is mostly mechanical.** 50 of its 53 rules ship a code fix, such as
 `GetOrAdd(key, _ => value)` for `MA0242` or `Contains('#')` for `CA1847`. `dotnet format analyzers`
 applies them, but only for rules whose severity it finds in an `.editorconfig`: the package's
@@ -248,12 +253,27 @@ Nothing else. No runtime assembly, no `.props` or `.targets` you have to import 
 |---|---|---|
 | `APB` | 6 | The [custom rules](#the-custom-rules) below |
 | `Meziantou.Analyzer` | 106 | Every rule it enables by default *at a build-gating severity*, minus `MA0004`, plus `MA0032` |
-| .NET SDK `CA` | 31 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods) and `CA1052` (static holder types, at every accessibility) |
+| .NET SDK `CA` | 90 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods), `CA1052` (static holder types, at every accessibility) and 59 design, globalization, naming, maintainability and performance rules |
 | Performance (`Meziantou.Analyzer` + `CA`) | 53 | 23 `Meziantou.Analyzer` and 30 `CA` rules whose rewrite keeps behaviour and costs less, raised to warning. [Mostly auto-fixable](#3-build-and-fix-what-it-reports) |
-| `StyleCop.Analyzers` | 5 | `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
-| `IDE` / naming | 16 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, braces around control-flow bodies, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, and `CA1725`: an override keeps its base declaration's parameter names, at every accessibility |
+| `StyleCop.Analyzers` | 35 | `SA1000`–`SA1028`, spacing, `SA1100`, needless `base.`, `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
+| `IDE` / naming | 103 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, braces around control-flow bodies, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, `CA1725`: an override keeps its base declaration's parameter names, at every accessibility, and most of the SDK's other style rules, `var` and file-scoped namespaces among them |
 
-217 rules in total. **212 are warnings and five are errors.**
+393 rules in total. **388 are warnings and five are errors.**
+
+[`docs/analyzer-rules/`](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/main/docs/analyzer-rules/README.md)
+lists every rule with an example, and marks the ones that are on. Some need more than their entry says:
+
+- **`IDE0005` (unnecessary `using`) gates only where `GenerateDocumentationFile` is `true`.** The SDK
+  runs it in a build only there; elsewhere an editor reports it and a build does not. Turning that
+  property on also turns on `CS1591`, which asks for documentation on every public member, so add
+  `CS1591` to `NoWarn` if you do not want it.
+- **`IDE0007` asks for `var` everywhere**, built-in types included. Delete any `csharp_style_var_*`
+  lines of your own.
+- **`IDE2001` reports a block on one line as well**, such as `() => { A(); B(); }`.
+- **The `CA` rules about design and naming check public API only**, the vendor's default, except
+  `CA1052` and `CA1725`. Set `dotnet_code_quality.<ID>.api_surface = all` to widen one.
+- **One mistake can report twice.** `CA1305` and `MA0011` both report a missing `IFormatProvider`, and
+  the `SA10xx` spacing rules mostly overlap `IDE0055`. One fix clears both.
 
 **`CA1725` checks every override, internal ones included**, because the configuration sets
 `dotnet_code_quality.CA1725.api_surface = all`. That covers framework overrides: `Equals(object? obj)`,
@@ -332,8 +352,9 @@ one place in the naming and accessibility tier you are likely to meet friction.
 
 **`this.` qualification is enforced by your editor, not by your build.** `IDE0003` (remove `this.`) is
 one of the rules Roslyn only runs inside an IDE, so an unwanted `this.` shows up as a squiggle with a
-one-key fix but will not stop a command-line build. `IDE0009`, the add-`this.` half, does gate. Every
-other rule in the table above gates.
+one-key fix but will not stop a command-line build. `IDE0001`, `IDE0002` and `IDE0049`, which shorten
+names, are the same. Every other rule in the table above gates, except `IDE0005` in a project that
+generates no documentation file.
 
 ### The custom rules
 
@@ -487,8 +508,9 @@ A few things usually fall out:
   that vendor, remove it, and restore.
 - **`NU1605` naming `Meziantou.Analyzer` or `StyleCop.Analyzers`.** The repository references a vendor
   analyzer directly, below the version the package needs. Delete the reference; see [step 1](#1-reference-the-package).
-- **The IDE flags something the build does not.** Expected for `IDE0003`, and only for that rule. See
-  above.
+- **The IDE flags something the build does not.** Expected for `IDE0001`, `IDE0002`, `IDE0003` and
+  `IDE0049`, and for `IDE0005` in a project that generates no documentation file. See
+  [the rules](#the-rules).
 - **The IDE offers to *introduce* something the build rejects.** Seen with ReSharper installed, and
   not a sign the ruleset is wrong. See
   [below](#resharper-offers-the-primary-constructor-apb0001-forbids).

@@ -11,10 +11,10 @@ public sealed class Turnstile
 
     public void Reset()
     {
-        // expect: SA1107 warning
+        // expect: SA1107 warning, IDE2001 warning
         _entries = 0; _exits = 0;
     }
 
-    // expect: SA1107 warning
+    // expect: SA1107 warning, IDE2001 warning, IDE2001 warning
     public Action PassThrough() => () => { _entries++; _exits++; };
 }

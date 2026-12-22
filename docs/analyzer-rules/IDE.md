@@ -11,136 +11,138 @@ Most follow an `.editorconfig` option as well as a severity. An entry names the 
 [About these documents](README.md)
 
 <!-- index:start -->
-15 of 123 rules are enabled.
+102 of 123 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
-| [IDE0001](#ide0001-simplify-name) | Simplify name |  | yes | `silent` |
-| [IDE0002](#ide0002-simplify-member-access) | Simplify member access |  | yes | `silent` |
+| [IDE0001](#ide0001-simplify-name) | Simplify name | ✅ `warning` | yes | `silent` |
+| [IDE0002](#ide0002-simplify-member-access) | Simplify member access | ✅ `warning` | yes | `silent` |
 | [IDE0003](#ide0003-remove-this-qualification) | Remove 'this' qualification | ✅ `warning` | yes | `silent` |
 | [IDE0004](#ide0004-remove-unnecessary-cast) | Remove Unnecessary Cast | ✅ `warning` | yes | `silent` |
-| [IDE0005](#ide0005-using-directive-is-unnecessary) | Using directive is unnecessary |  | yes | `silent` |
-| [IDE0007](#ide0007-use-implicit-type) | Use implicit type |  | yes | `silent` |
+| [IDE0005](#ide0005-using-directive-is-unnecessary) | Using directive is unnecessary | ✅ `warning` | yes | `silent` |
+| [IDE0007](#ide0007-use-implicit-type) | Use implicit type | ✅ `warning` | yes | `silent` |
 | [IDE0008](#ide0008-use-explicit-type) | Use explicit type |  | yes | `silent` |
-| [IDE0009](#ide0009-member-access-should-be-qualified) | Member access should be qualified | ✅ `warning` | yes | `silent` |
+| [IDE0009](#ide0009-member-access-should-be-qualified) | Member access should be qualified |  | yes | `silent` |
 | [IDE0010](#ide0010-add-missing-cases) | Add missing cases |  | yes | `silent` |
 | [IDE0011](#ide0011-add-braces) | Add braces | ✅ `warning` | yes | `silent` |
-| [IDE0016](#ide0016-use-throw-expression) | Use 'throw' expression |  | yes | `silent` |
-| [IDE0017](#ide0017-simplify-object-initialization) | Simplify object initialization |  | yes | `silent` |
-| [IDE0018](#ide0018-inline-variable-declaration) | Inline variable declaration |  | yes | `silent` |
-| [IDE0019](#ide0019-use-pattern-matching) | Use pattern matching |  | yes | `silent` |
-| [IDE0020](#ide0020-use-pattern-matching) | Use pattern matching |  | yes | `silent` |
+| [IDE0016](#ide0016-use-throw-expression) | Use 'throw' expression | ✅ `warning` | yes | `silent` |
+| [IDE0017](#ide0017-simplify-object-initialization) | Simplify object initialization | ✅ `warning` | yes | `silent` |
+| [IDE0018](#ide0018-inline-variable-declaration) | Inline variable declaration | ✅ `warning` | yes | `silent` |
+| [IDE0019](#ide0019-use-pattern-matching) | Use pattern matching | ✅ `warning` | yes | `silent` |
+| [IDE0020](#ide0020-use-pattern-matching) | Use pattern matching | ✅ `warning` | yes | `silent` |
 | [IDE0021](#ide0021-use-expression-body-for-constructor) | Use expression body for constructor | ✅ `warning` | yes | `silent` |
 | [IDE0022](#ide0022-use-expression-body-for-method) | Use expression body for method | ✅ `warning` | yes | `silent` |
-| [IDE0023](#ide0023-use-expression-body-for-conversion-operator) | Use expression body for conversion operator |  | yes | `silent` |
-| [IDE0024](#ide0024-use-expression-body-for-operator) | Use expression body for operator |  | yes | `silent` |
+| [IDE0023](#ide0023-use-expression-body-for-conversion-operator) | Use expression body for conversion operator | ✅ `warning` | yes | `silent` |
+| [IDE0024](#ide0024-use-expression-body-for-operator) | Use expression body for operator | ✅ `warning` | yes | `silent` |
 | [IDE0025](#ide0025-use-expression-body-for-property) | Use expression body for property | ✅ `warning` | yes | `silent` |
 | [IDE0026](#ide0026-use-expression-body-for-indexer) | Use expression body for indexer | ✅ `warning` | yes | `silent` |
 | [IDE0027](#ide0027-use-expression-body-for-accessor) | Use expression body for accessor | ✅ `warning` | yes | `silent` |
-| [IDE0028](#ide0028-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0029](#ide0029-use-coalesce-expression) | Use coalesce expression |  | yes | `silent` |
-| [IDE0030](#ide0030-use-coalesce-expression) | Use coalesce expression |  | yes | `silent` |
-| [IDE0031](#ide0031-use-null-propagation) | Use null propagation |  | yes | `silent` |
-| [IDE0032](#ide0032-use-auto-property) | Use auto property |  | yes | `silent` |
-| [IDE0033](#ide0033-use-explicitly-provided-tuple-name) | Use explicitly provided tuple name |  | yes | `silent` |
-| [IDE0034](#ide0034-simplify-default-expression) | Simplify 'default' expression |  | yes | `silent` |
+| [IDE0028](#ide0028-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0029](#ide0029-use-coalesce-expression) | Use coalesce expression | ✅ `warning` | yes | `silent` |
+| [IDE0030](#ide0030-use-coalesce-expression) | Use coalesce expression | ✅ `warning` | yes | `silent` |
+| [IDE0031](#ide0031-use-null-propagation) | Use null propagation | ✅ `warning` | yes | `silent` |
+| [IDE0032](#ide0032-use-auto-property) | Use auto property | ✅ `warning` | yes | `silent` |
+| [IDE0033](#ide0033-use-explicitly-provided-tuple-name) | Use explicitly provided tuple name | ✅ `warning` | yes | `silent` |
+| [IDE0034](#ide0034-simplify-default-expression) | Simplify 'default' expression | ✅ `warning` | yes | `silent` |
 | [IDE0035](#ide0035-unreachable-code-detected) | Unreachable code detected |  |  | `silent` |
-| [IDE0036](#ide0036-order-modifiers) | Order modifiers |  | yes | `silent` |
-| [IDE0037](#ide0037-use-inferred-member-name) | Use inferred member name |  | yes | `silent` |
-| [IDE0039](#ide0039-use-local-function) | Use local function |  | yes | `silent` |
+| [IDE0036](#ide0036-order-modifiers) | Order modifiers | ✅ `warning` | yes | `silent` |
+| [IDE0037](#ide0037-use-inferred-member-name) | Use inferred member name | ✅ `warning` | yes | `silent` |
+| [IDE0039](#ide0039-use-local-function) | Use local function | ✅ `warning` | yes | `silent` |
 | [IDE0040](#ide0040-add-accessibility-modifiers) | Add accessibility modifiers | ✅ `warning` | yes | `silent` |
-| [IDE0041](#ide0041-use-is-null-check) | Use 'is null' check |  | yes | `silent` |
-| [IDE0042](#ide0042-deconstruct-variable-declaration) | Deconstruct variable declaration |  | yes | `silent` |
+| [IDE0041](#ide0041-use-is-null-check) | Use 'is null' check | ✅ `warning` | yes | `silent` |
+| [IDE0042](#ide0042-deconstruct-variable-declaration) | Deconstruct variable declaration | ✅ `warning` | yes | `silent` |
 | [IDE0043](#ide0043-invalid-format-string) | Invalid format string |  |  | `suggestion` |
-| [IDE0044](#ide0044-add-readonly-modifier) | Add readonly modifier |  | yes | `silent` |
-| [IDE0045](#ide0045-convert-to-conditional-expression) | Convert to conditional expression |  | yes | `silent` |
-| [IDE0046](#ide0046-convert-to-conditional-expression) | Convert to conditional expression |  | yes | `silent` |
+| [IDE0044](#ide0044-add-readonly-modifier) | Add readonly modifier | ✅ `warning` | yes | `silent` |
+| [IDE0045](#ide0045-convert-to-conditional-expression) | Convert to conditional expression | ⛔ by [APB0006](APB.md#apb0006-do-not-nest-conditional-expressions) | yes | `silent` |
+| [IDE0046](#ide0046-convert-to-conditional-expression) | Convert to conditional expression | ⛔ by [APB0006](APB.md#apb0006-do-not-nest-conditional-expressions) | yes | `silent` |
 | [IDE0047](#ide0047-remove-unnecessary-parentheses) | Remove unnecessary parentheses |  | yes | `silent` |
-| [IDE0048](#ide0048-add-parentheses-for-clarity) | Add parentheses for clarity |  | yes | `silent` |
-| [IDE0049](#ide0049-use-language-keywords-instead-of-framework-type-names-for-type-references) | Use language keywords instead of framework type names for type references |  | yes | `silent` |
+| [IDE0048](#ide0048-add-parentheses-for-clarity) | Add parentheses for clarity | ✅ `warning` | yes | `silent` |
+| [IDE0049](#ide0049-use-language-keywords-instead-of-framework-type-names-for-type-references) | Use language keywords instead of framework type names for type references | ✅ `warning` | yes | `silent` |
 | [IDE0051](#ide0051-remove-unused-private-members) | Remove unused private members | ✅ `warning` | yes | `silent` |
 | [IDE0052](#ide0052-remove-unread-private-members) | Remove unread private members | ✅ `warning` |  | `silent` |
 | [IDE0053](#ide0053-use-expression-body-for-lambda-expression) | Use expression body for lambda expression | ✅ `warning` | yes | `silent` |
-| [IDE0054](#ide0054-use-compound-assignment) | Use compound assignment |  | yes | `silent` |
-| [IDE0055](#ide0055-fix-formatting) | Fix formatting |  | yes | `silent` |
-| [IDE0056](#ide0056-use-index-operator) | Use index operator |  | yes | `silent` |
-| [IDE0057](#ide0057-use-range-operator) | Use range operator |  | yes | `silent` |
+| [IDE0054](#ide0054-use-compound-assignment) | Use compound assignment | ✅ `warning` | yes | `silent` |
+| [IDE0055](#ide0055-fix-formatting) | Fix formatting | ✅ `warning` | yes | `silent` |
+| [IDE0056](#ide0056-use-index-operator) | Use index operator | ✅ `warning` | yes | `silent` |
+| [IDE0057](#ide0057-use-range-operator) | Use range operator | ✅ `warning` | yes | `silent` |
 | [IDE0058](#ide0058-expression-value-is-never-used) | Expression value is never used |  | yes | `silent` |
-| [IDE0059](#ide0059-unnecessary-assignment-of-a-value) | Unnecessary assignment of a value |  | yes | `silent` |
-| [IDE0060](#ide0060-remove-unused-parameter) | Remove unused parameter |  |  | `silent` |
+| [IDE0059](#ide0059-unnecessary-assignment-of-a-value) | Unnecessary assignment of a value | ✅ `warning` | yes | `silent` |
+| [IDE0060](#ide0060-remove-unused-parameter) | Remove unused parameter | ✅ `warning` |  | `silent` |
 | [IDE0061](#ide0061-use-expression-body-for-local-function) | Use expression body for local function | ✅ `warning` | yes | `silent` |
-| [IDE0062](#ide0062-make-local-function-static) | Make local function 'static' |  | yes | `silent` |
-| [IDE0063](#ide0063-use-simple-using-statement) | Use simple 'using' statement |  | yes | `silent` |
+| [IDE0062](#ide0062-make-local-function-static) | Make local function 'static' | ✅ `warning` | yes | `silent` |
+| [IDE0063](#ide0063-use-simple-using-statement) | Use simple 'using' statement | ✅ `warning` | yes | `silent` |
 | [IDE0064](#ide0064-make-readonly-fields-writable) | Make readonly fields writable |  | yes | `suggestion` |
-| [IDE0065](#ide0065-misplaced-using-directive) | Misplaced using directive |  | yes | `silent` |
-| [IDE0066](#ide0066-convert-switch-statement-to-expression) | Convert switch statement to expression |  | yes | `silent` |
-| [IDE0070](#ide0070-use-systemhashcode) | Use 'System.HashCode' |  | yes | `silent` |
-| [IDE0071](#ide0071-simplify-interpolation) | Simplify interpolation |  | yes | `silent` |
+| [IDE0065](#ide0065-misplaced-using-directive) | Misplaced using directive | ✅ `warning` | yes | `silent` |
+| [IDE0066](#ide0066-convert-switch-statement-to-expression) | Convert switch statement to expression | ✅ `warning` | yes | `silent` |
+| [IDE0070](#ide0070-use-systemhashcode) | Use 'System.HashCode' | ✅ `warning` | yes | `silent` |
+| [IDE0071](#ide0071-simplify-interpolation) | Simplify interpolation | ✅ `warning` | yes | `silent` |
 | [IDE0072](#ide0072-add-missing-cases) | Add missing cases |  | yes | `silent` |
 | [IDE0073](#ide0073-the-file-header-does-not-match-the-required-text) | The file header does not match the required text |  | yes | `silent` |
-| [IDE0074](#ide0074-use-compound-assignment) | Use compound assignment |  | yes | `silent` |
-| [IDE0075](#ide0075-simplify-conditional-expression) | Simplify conditional expression |  | yes | `silent` |
-| [IDE0076](#ide0076-invalid-global-suppressmessageattribute) | Invalid global 'SuppressMessageAttribute' |  | yes | `suggestion` |
-| [IDE0077](#ide0077-avoid-legacy-format-target-in-suppressmessageattribute) | Avoid legacy format target in 'SuppressMessageAttribute' |  | yes | `suggestion` |
-| [IDE0078](#ide0078-use-pattern-matching) | Use pattern matching |  | yes | `silent` |
+| [IDE0074](#ide0074-use-compound-assignment) | Use compound assignment | ✅ `warning` | yes | `silent` |
+| [IDE0075](#ide0075-simplify-conditional-expression) | Simplify conditional expression | ✅ `warning` | yes | `silent` |
+| [IDE0076](#ide0076-invalid-global-suppressmessageattribute) | Invalid global 'SuppressMessageAttribute' | ✅ `warning` | yes | `suggestion` |
+| [IDE0077](#ide0077-avoid-legacy-format-target-in-suppressmessageattribute) | Avoid legacy format target in 'SuppressMessageAttribute' | ✅ `warning` | yes | `suggestion` |
+| [IDE0078](#ide0078-use-pattern-matching) | Use pattern matching | ✅ `warning` | yes | `silent` |
 | [IDE0079](#ide0079-remove-unnecessary-suppression) | Remove unnecessary suppression |  |  | `suggestion` |
-| [IDE0080](#ide0080-remove-unnecessary-suppression-operator) | Remove unnecessary suppression operator |  | yes | `silent` |
-| [IDE0082](#ide0082-typeof-can-be-converted-to-nameof) | 'typeof' can be converted to 'nameof' |  | yes | `silent` |
-| [IDE0083](#ide0083-use-pattern-matching) | Use pattern matching |  | yes | `silent` |
-| [IDE0090](#ide0090-use-new) | Use 'new(...)' |  | yes | `silent` |
-| [IDE0100](#ide0100-remove-redundant-equality) | Remove redundant equality |  | yes | `silent` |
-| [IDE0110](#ide0110-remove-unnecessary-discard) | Remove unnecessary discard |  | yes | `silent` |
-| [IDE0120](#ide0120-simplify-linq-expression) | Simplify LINQ expression |  | yes | `silent` |
-| [IDE0121](#ide0121-simplify-linq-expression) | Simplify LINQ expression |  | yes | `silent` |
-| [IDE0130](#ide0130-namespace-does-not-match-folder-structure) | Namespace does not match folder structure |  |  | `silent` |
-| [IDE0150](#ide0150-prefer-null-check-over-type-check) | Prefer 'null' check over type check |  | yes | `silent` |
+| [IDE0080](#ide0080-remove-unnecessary-suppression-operator) | Remove unnecessary suppression operator | ✅ `warning` | yes | `silent` |
+| [IDE0082](#ide0082-typeof-can-be-converted-to-nameof) | 'typeof' can be converted to 'nameof' | ✅ `warning` | yes | `silent` |
+| [IDE0083](#ide0083-use-pattern-matching) | Use pattern matching | ✅ `warning` | yes | `silent` |
+| [IDE0090](#ide0090-use-new) | Use 'new(...)' | ✅ `warning` | yes | `silent` |
+| [IDE0100](#ide0100-remove-redundant-equality) | Remove redundant equality | ✅ `warning` | yes | `silent` |
+| [IDE0110](#ide0110-remove-unnecessary-discard) | Remove unnecessary discard | ✅ `warning` | yes | `silent` |
+| [IDE0120](#ide0120-simplify-linq-expression) | Simplify LINQ expression | ✅ `warning` | yes | `silent` |
+| [IDE0121](#ide0121-simplify-linq-expression) | Simplify LINQ expression | ✅ `warning` | yes | `silent` |
+| [IDE0130](#ide0130-namespace-does-not-match-folder-structure) | Namespace does not match folder structure | ✅ `warning` |  | `silent` |
+| [IDE0150](#ide0150-prefer-null-check-over-type-check) | Prefer 'null' check over type check | ✅ `warning` | yes | `silent` |
 | [IDE0160](#ide0160-convert-to-block-scoped-namespace) | Convert to block scoped namespace |  | yes | `silent` |
-| [IDE0161](#ide0161-convert-to-file-scoped-namespace) | Convert to file-scoped namespace |  | yes | `silent` |
-| [IDE0170](#ide0170-property-pattern-can-be-simplified) | Property pattern can be simplified |  | yes | `silent` |
-| [IDE0180](#ide0180-use-tuple-to-swap-values) | Use tuple to swap values |  | yes | `silent` |
-| [IDE0200](#ide0200-remove-unnecessary-lambda-expression) | Remove unnecessary lambda expression |  | yes | `silent` |
-| [IDE0210](#ide0210-convert-to-top-level-statements) | Convert to top-level statements |  | yes | `silent` |
+| [IDE0161](#ide0161-convert-to-file-scoped-namespace) | Convert to file-scoped namespace | ✅ `warning` | yes | `silent` |
+| [IDE0170](#ide0170-property-pattern-can-be-simplified) | Property pattern can be simplified | ✅ `warning` | yes | `silent` |
+| [IDE0180](#ide0180-use-tuple-to-swap-values) | Use tuple to swap values | ✅ `warning` | yes | `silent` |
+| [IDE0200](#ide0200-remove-unnecessary-lambda-expression) | Remove unnecessary lambda expression | ✅ `warning` | yes | `silent` |
+| [IDE0210](#ide0210-convert-to-top-level-statements) | Convert to top-level statements | ✅ `warning` | yes | `silent` |
 | [IDE0211](#ide0211-convert-to-programmain-style-program) | Convert to 'Program.Main' style program |  | yes | `silent` |
 | [IDE0220](#ide0220-add-explicit-cast) | Add explicit cast |  | yes | `silent` |
 | [IDE0221](#ide0221-add-explicit-cast) | Add explicit cast |  | yes | `silent` |
-| [IDE0230](#ide0230-use-utf-8-string-literal) | Use UTF-8 string literal |  | yes | `silent` |
-| [IDE0240](#ide0240-remove-redundant-nullable-directive) | Remove redundant nullable directive |  | yes | `silent` |
-| [IDE0241](#ide0241-remove-unnecessary-nullable-directive) | Remove unnecessary nullable directive |  | yes | `silent` |
-| [IDE0250](#ide0250-make-struct-readonly) | Make struct 'readonly' |  | yes | `silent` |
-| [IDE0251](#ide0251-make-member-readonly) | Make member 'readonly' |  | yes | `silent` |
-| [IDE0260](#ide0260-use-pattern-matching) | Use pattern matching |  | yes | `silent` |
-| [IDE0270](#ide0270-use-coalesce-expression) | Use coalesce expression |  | yes | `silent` |
-| [IDE0280](#ide0280-use-nameof) | Use 'nameof' |  | yes | `silent` |
+| [IDE0230](#ide0230-use-utf-8-string-literal) | Use UTF-8 string literal | ✅ `warning` | yes | `silent` |
+| [IDE0240](#ide0240-remove-redundant-nullable-directive) | Remove redundant nullable directive | ✅ `warning` | yes | `silent` |
+| [IDE0241](#ide0241-remove-unnecessary-nullable-directive) | Remove unnecessary nullable directive | ✅ `warning` | yes | `silent` |
+| [IDE0250](#ide0250-make-struct-readonly) | Make struct 'readonly' | ✅ `warning` | yes | `silent` |
+| [IDE0251](#ide0251-make-member-readonly) | Make member 'readonly' | ✅ `warning` | yes | `silent` |
+| [IDE0260](#ide0260-use-pattern-matching) | Use pattern matching | ✅ `warning` | yes | `silent` |
+| [IDE0270](#ide0270-use-coalesce-expression) | Use coalesce expression | ✅ `warning` | yes | `silent` |
+| [IDE0280](#ide0280-use-nameof) | Use 'nameof' | ✅ `warning` | yes | `silent` |
 | [IDE0290](#ide0290-use-primary-constructor) | Use primary constructor | ⛔ by [APB0001](APB.md#apb0001-do-not-use-primary-constructors-on-classes-or-structs) | yes | `silent` |
-| [IDE0300](#ide0300-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0301](#ide0301-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0302](#ide0302-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0303](#ide0303-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0304](#ide0304-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0305](#ide0305-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
-| [IDE0306](#ide0306-simplify-collection-initialization) | Simplify collection initialization |  | yes | `silent` |
+| [IDE0300](#ide0300-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0301](#ide0301-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0302](#ide0302-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0303](#ide0303-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0304](#ide0304-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0305](#ide0305-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
+| [IDE0306](#ide0306-simplify-collection-initialization) | Simplify collection initialization | ✅ `warning` | yes | `silent` |
 | [IDE0320](#ide0320-make-anonymous-function-static) | Make anonymous function static |  |  | `silent` |
-| [IDE0330](#ide0330-use-systemthreadinglock) | Use 'System.Threading.Lock' |  | yes | `silent` |
-| [IDE0340](#ide0340-use-unbound-generic-type) | Use unbound generic type |  | yes | `silent` |
-| [IDE0350](#ide0350-use-implicitly-typed-lambda) | Use implicitly typed lambda |  | yes | `silent` |
-| [IDE0360](#ide0360-simplify-property-accessor) | Simplify property accessor |  | yes | `silent` |
-| [IDE0370](#ide0370-remove-unnecessary-suppression) | Remove unnecessary suppression |  | yes | `silent` |
-| [IDE0380](#ide0380-remove-unnecessary-unsafe-modifier) | Remove unnecessary 'unsafe' modifier |  | yes | `silent` |
-| [IDE0390](#ide0390-make-method-synchronous) | Make method synchronous |  | yes | `silent` |
-| [IDE0391](#ide0391-make-method-synchronous) | Make method synchronous |  | yes | `silent` |
+| [IDE0330](#ide0330-use-systemthreadinglock) | Use 'System.Threading.Lock' | ✅ `warning` | yes | `silent` |
+| [IDE0340](#ide0340-use-unbound-generic-type) | Use unbound generic type | ✅ `warning` | yes | `silent` |
+| [IDE0350](#ide0350-use-implicitly-typed-lambda) | Use implicitly typed lambda | ✅ `warning` | yes | `silent` |
+| [IDE0360](#ide0360-simplify-property-accessor) | Simplify property accessor | ✅ `warning` | yes | `silent` |
+| [IDE0370](#ide0370-remove-unnecessary-suppression) | Remove unnecessary suppression | ✅ `warning` | yes | `silent` |
+| [IDE0380](#ide0380-remove-unnecessary-unsafe-modifier) | Remove unnecessary 'unsafe' modifier | ✅ `warning` | yes | `silent` |
+| [IDE0390](#ide0390-make-method-synchronous) | Make method synchronous | ✅ `warning` | yes | `silent` |
+| [IDE0391](#ide0391-make-method-synchronous) | Make method synchronous | ✅ `warning` | yes | `silent` |
 | [IDE0410](#ide0410-use-labeled-jump-statement) | Use labeled jump statement |  | yes | `silent` |
-| [IDE1005](#ide1005-delegate-invocation-can-be-simplified) | Delegate invocation can be simplified |  | yes | `silent` |
+| [IDE1005](#ide1005-delegate-invocation-can-be-simplified) | Delegate invocation can be simplified | ✅ `warning` | yes | `silent` |
 | [IDE1006](#ide1006-naming-styles) | Naming Styles | ✅ `warning` |  | `silent` |
-| [IDE2000](#ide2000-avoid-multiple-blank-lines) | Avoid multiple blank lines |  | yes | `silent` |
-| [IDE2001](#ide2001-embedded-statements-must-be-on-their-own-line) | Embedded statements must be on their own line |  | yes | `silent` |
-| [IDE2002](#ide2002-consecutive-braces-must-not-have-blank-line-between-them) | Consecutive braces must not have blank line between them |  | yes | `silent` |
-| [IDE2003](#ide2003-blank-line-required-between-block-and-subsequent-statement) | Blank line required between block and subsequent statement |  | yes | `silent` |
-| [IDE2004](#ide2004-blank-line-not-allowed-after-constructor-initializer-colon) | Blank line not allowed after constructor initializer colon |  | yes | `silent` |
-| [IDE2005](#ide2005-blank-line-not-allowed-after-conditional-expression-token) | Blank line not allowed after conditional expression token |  | yes | `silent` |
-| [IDE2006](#ide2006-blank-line-not-allowed-after-arrow-expression-clause-token) | Blank line not allowed after arrow expression clause token |  | yes | `silent` |
+| [IDE2000](#ide2000-avoid-multiple-blank-lines) | Avoid multiple blank lines | ✅ `warning` | yes | `silent` |
+| [IDE2001](#ide2001-embedded-statements-must-be-on-their-own-line) | Embedded statements must be on their own line | ✅ `warning` | yes | `silent` |
+| [IDE2002](#ide2002-consecutive-braces-must-not-have-blank-line-between-them) | Consecutive braces must not have blank line between them | ✅ `warning` | yes | `silent` |
+| [IDE2003](#ide2003-blank-line-required-between-block-and-subsequent-statement) | Blank line required between block and subsequent statement | ✅ `warning` | yes | `silent` |
+| [IDE2004](#ide2004-blank-line-not-allowed-after-constructor-initializer-colon) | Blank line not allowed after constructor initializer colon | ✅ `warning` | yes | `silent` |
+| [IDE2005](#ide2005-blank-line-not-allowed-after-conditional-expression-token) | Blank line not allowed after conditional expression token | ✅ `warning` | yes | `silent` |
+| [IDE2006](#ide2006-blank-line-not-allowed-after-arrow-expression-clause-token) | Blank line not allowed after arrow expression clause token | ⛔ by [APB0004](APB.md#apb0004-put-an-expression-bodys-arrow-at-the-end-of-the-declaration-line) | yes | `silent` |
 <!-- index:end -->
 
 ## IDE0001: Simplify name
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -168,6 +170,8 @@ public class Basket
 ```
 
 ## IDE0002: Simplify member access
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -265,6 +269,8 @@ Console.WriteLine(total);
 
 ## IDE0005: Using directive is unnecessary
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0005)
@@ -291,6 +297,8 @@ Console.WriteLine(builder.Append(42));
 ```
 
 ## IDE0007: Use implicit type
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -355,8 +363,6 @@ Console.WriteLine(root?.FullName);
 ```
 
 ## IDE0009: Member access should be qualified
-
-✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -479,6 +485,8 @@ if (args.Length == 0)
 
 ## IDE0016: Use 'throw' expression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0016)
@@ -524,6 +532,8 @@ public class Customer
 
 ## IDE0017: Simplify object initialization
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0017)
@@ -566,6 +576,8 @@ public class Invoice
 
 ## IDE0018: Inline variable declaration
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0018)
@@ -592,6 +604,8 @@ if (int.TryParse(args[0], out int quantity))
 ```
 
 ## IDE0019: Use pattern matching
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -645,6 +659,8 @@ public class Parcel
 ```
 
 ## IDE0020: Use pattern matching
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -781,6 +797,8 @@ public class Basket
 
 ## IDE0023: Use expression body for conversion operator
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0023)
@@ -816,6 +834,8 @@ public readonly record struct Celsius(double Degrees)
 ```
 
 ## IDE0024: Use expression body for operator
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -963,6 +983,8 @@ public class Thermostat
 
 ## IDE0028: Simplify collection initialization
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0028)
@@ -988,6 +1010,8 @@ Console.WriteLine(carriers.Count);
 ```
 
 ## IDE0029: Use coalesce expression
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1015,6 +1039,8 @@ Console.WriteLine(name);
 
 ## IDE0030: Use coalesce expression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0030)
@@ -1041,6 +1067,8 @@ Console.WriteLine(pageSize);
 
 ## IDE0031: Use null propagation
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0031)
@@ -1066,6 +1094,8 @@ Console.WriteLine(length);
 ```
 
 ## IDE0032: Use auto property
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1099,6 +1129,8 @@ public class Customer
 
 ## IDE0033: Use explicitly provided tuple name
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0033)
@@ -1122,6 +1154,8 @@ Console.WriteLine(line.Name);
 ```
 
 ## IDE0034: Simplify 'default' expression
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1185,6 +1219,8 @@ public static class Pricing
 
 ## IDE0036: Order modifiers
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0036)
@@ -1210,6 +1246,8 @@ public class OrderStore
 ```
 
 ## IDE0037: Use inferred member name
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1238,6 +1276,8 @@ Console.WriteLine(line.name);
 ```
 
 ## IDE0039: Use local function
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1295,6 +1335,8 @@ internal class Basket
 
 ## IDE0041: Use 'is null' check
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0041)
@@ -1324,6 +1366,8 @@ if (note is null)
 ```
 
 ## IDE0042: Deconstruct variable declaration
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1374,6 +1418,8 @@ Console.WriteLine(line);
 
 ## IDE0044: Add readonly modifier
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0044)
@@ -1408,8 +1454,11 @@ public class Customer
 
 ## IDE0045: Convert to conditional expression
 
+⛔ **Cannot be enabled** alongside [APB0006](APB.md#apb0006-do-not-nest-conditional-expressions)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
+- **Mutually exclusive with:** [APB0006: Do not nest conditional expressions](APB.md#apb0006-do-not-nest-conditional-expressions), because one forbids the nested conditional expression the other asks for when a branch already holds one
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0045)
 
 Reports an `if`/`else` whose branches only assign the same variable. It is a taste call, since long conditions can read worse as a conditional expression.
@@ -1440,8 +1489,11 @@ Console.WriteLine(label);
 
 ## IDE0046: Convert to conditional expression
 
+⛔ **Cannot be enabled** alongside [APB0006](APB.md#apb0006-do-not-nest-conditional-expressions)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
+- **Mutually exclusive with:** [APB0006: Do not nest conditional expressions](APB.md#apb0006-do-not-nest-conditional-expressions), because one forbids the nested conditional expression the other asks for when a branch already holds one
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0046)
 
 Reports an `if` whose branches only return a value. It also reports guard clauses followed by a final `return`, so it can be noisy.
@@ -1505,6 +1557,8 @@ Console.WriteLine(total);
 
 ## IDE0048: Add parentheses for clarity
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0048)
@@ -1532,6 +1586,8 @@ Console.WriteLine(total);
 ```
 
 ## IDE0049: Use language keywords instead of framework type names for type references
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1677,6 +1733,8 @@ Console.WriteLine(cheap.Count());
 
 ## IDE0054: Use compound assignment
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0054)
@@ -1702,6 +1760,8 @@ Console.WriteLine(total);
 ```
 
 ## IDE0055: Fix formatting
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1738,6 +1798,8 @@ public class Basket
 
 ## IDE0056: Use index operator
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0056)
@@ -1761,6 +1823,8 @@ Console.WriteLine(steps[^1]);
 ```
 
 ## IDE0057: Use range operator
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -1824,6 +1888,8 @@ public class Parcel
 
 ## IDE0059: Unnecessary assignment of a value
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0059)
@@ -1848,6 +1914,8 @@ Console.WriteLine(shipping);
 ```
 
 ## IDE0060: Remove unused parameter
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -1911,6 +1979,8 @@ static decimal WithTax(decimal price) => price * 1.2m;
 
 ## IDE0062: Make local function 'static'
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0062)
@@ -1934,6 +2004,8 @@ static decimal WithTax(decimal price) => price * 1.2m;
 ```
 
 ## IDE0063: Use simple 'using' statement
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2005,6 +2077,8 @@ public struct Cursor
 
 ## IDE0065: Misplaced using directive
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0065)
@@ -2040,6 +2114,8 @@ namespace Shop.Orders
 ```
 
 ## IDE0066: Convert switch statement to expression
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2085,6 +2161,8 @@ public static class Shipping
 ```
 
 ## IDE0070: Use 'System.HashCode'
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2132,6 +2210,8 @@ public class Address
 ```
 
 ## IDE0071: Simplify interpolation
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2231,6 +2311,8 @@ public record Order(int Number);
 
 ## IDE0074: Use compound assignment
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0074)
@@ -2260,6 +2342,8 @@ Console.WriteLine(name);
 
 ## IDE0075: Simplify conditional expression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0075)
@@ -2285,6 +2369,8 @@ Console.WriteLine(freeShipping);
 ```
 
 ## IDE0076: Invalid global 'SuppressMessageAttribute'
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -2326,6 +2412,8 @@ namespace Shop
 
 ## IDE0077: Avoid legacy format target in 'SuppressMessageAttribute'
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0077)
@@ -2365,6 +2453,8 @@ namespace Shop
 ```
 
 ## IDE0078: Use pattern matching
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2435,6 +2525,8 @@ public class Basket
 
 ## IDE0080: Remove unnecessary suppression operator
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0080)
@@ -2465,6 +2557,8 @@ if (item is string)
 
 ## IDE0082: 'typeof' can be converted to 'nameof'
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0082)
@@ -2488,6 +2582,8 @@ public record Invoice(int Number);
 ```
 
 ## IDE0083: Use pattern matching
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2519,6 +2615,8 @@ if (item is not string)
 
 ## IDE0090: Use 'new(...)'
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0090)
@@ -2549,6 +2647,8 @@ public class Basket
 
 ## IDE0100: Remove redundant equality
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0100)
@@ -2578,6 +2678,8 @@ if (isPaid)
 ```
 
 ## IDE0110: Remove unnecessary discard
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2613,6 +2715,8 @@ switch (item)
 
 ## IDE0120: Simplify LINQ expression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0120)
@@ -2636,6 +2740,8 @@ Console.WriteLine(prices.Count(price => price < 20));
 ```
 
 ## IDE0121: Simplify LINQ expression
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2663,6 +2769,8 @@ Console.WriteLine(names.Count());
 
 ## IDE0130: Namespace does not match folder structure
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0130)
@@ -2686,6 +2794,8 @@ public record Receipt(int Number);
 ```
 
 ## IDE0150: Prefer 'null' check over type check
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2749,6 +2859,8 @@ namespace Shop.Orders
 
 ## IDE0161: Convert to file-scoped namespace
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0161)
@@ -2780,6 +2892,8 @@ public record Order(int Number);
 ```
 
 ## IDE0170: Property pattern can be simplified
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -2817,6 +2931,8 @@ public record Address(string City);
 
 ## IDE0180: Use tuple to swap values
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0180)
@@ -2849,6 +2965,8 @@ Console.WriteLine($"{low} to {high}");
 
 ## IDE0200: Remove unnecessary lambda expression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0200)
@@ -2874,6 +2992,8 @@ Console.WriteLine(quantities.Sum());
 ```
 
 ## IDE0210: Convert to top-level statements
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3015,6 +3135,8 @@ public class Label
 
 ## IDE0230: Use UTF-8 string literal
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0230)
@@ -3038,6 +3160,8 @@ Console.WriteLine(method.Length);
 ```
 
 ## IDE0240: Remove redundant nullable directive
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3066,6 +3190,8 @@ public class Customer
 ```
 
 ## IDE0241: Remove unnecessary nullable directive
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3097,6 +3223,8 @@ public enum OrderStatus
 
 ## IDE0250: Make struct 'readonly'
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0250)
@@ -3126,6 +3254,8 @@ public readonly struct Money
 ```
 
 ## IDE0251: Make member 'readonly'
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3161,6 +3291,8 @@ public struct Tally
 
 ## IDE0260: Use pattern matching
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0260)
@@ -3191,6 +3323,8 @@ if (input is string { Length: 0 })
 
 ## IDE0270: Use coalesce expression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0270)
@@ -3218,6 +3352,8 @@ Console.WriteLine(line);
 ```
 
 ## IDE0280: Use 'nameof'
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3289,6 +3425,8 @@ public class OrderService(TimeProvider clock)
 
 ## IDE0300: Simplify collection initialization
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0300)
@@ -3312,6 +3450,8 @@ Console.WriteLine(carriers.Length);
 ```
 
 ## IDE0301: Simplify collection initialization
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3337,6 +3477,8 @@ Console.WriteLine(carriers.Length);
 
 ## IDE0302: Simplify collection initialization
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0302)
@@ -3360,6 +3502,8 @@ Console.WriteLine(sizes.Length);
 ```
 
 ## IDE0303: Simplify collection initialization
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3388,6 +3532,8 @@ Console.WriteLine(sizes.Length);
 ```
 
 ## IDE0304: Simplify collection initialization
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3420,6 +3566,8 @@ Console.WriteLine(carriers.Length);
 
 ## IDE0305: Simplify collection initialization
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0305)
@@ -3445,6 +3593,8 @@ Console.WriteLine(cheap.Count);
 ```
 
 ## IDE0306: Simplify collection initialization
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3497,6 +3647,8 @@ public class Catalogue
 
 ## IDE0330: Use 'System.Threading.Lock'
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0330)
@@ -3541,6 +3693,8 @@ public class Counter
 
 ## IDE0340: Use unbound generic type
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0340)
@@ -3560,6 +3714,8 @@ Console.WriteLine(nameof(Dictionary<,>));
 ```
 
 ## IDE0350: Use implicitly typed lambda
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3586,6 +3742,8 @@ Console.WriteLine(cheap.Count());
 ```
 
 ## IDE0360: Simplify property accessor
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3621,6 +3779,8 @@ public class Thermostat
 
 ## IDE0370: Remove unnecessary suppression
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0370)
@@ -3644,6 +3804,8 @@ Console.WriteLine(name.Length);
 ```
 
 ## IDE0380: Remove unnecessary 'unsafe' modifier
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3670,6 +3832,8 @@ public static class Pricing
 ```
 
 ## IDE0390: Make method synchronous
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3702,6 +3866,8 @@ public class PriceList
 ```
 
 ## IDE0391: Make method synchronous
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3792,6 +3958,8 @@ Console.WriteLine("Search finished");
 
 ## IDE1005: Delegate invocation can be simplified
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide1005)
@@ -3862,6 +4030,8 @@ public interface IOrderStore
 
 ## IDE2000: Avoid multiple blank lines
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide2000)
@@ -3894,6 +4064,8 @@ Console.WriteLine(quantity);
 
 ## IDE2001: Embedded statements must be on their own line
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide2001)
@@ -3925,6 +4097,8 @@ Console.WriteLine(args[0]);
 ```
 
 ## IDE2002: Consecutive braces must not have blank line between them
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3970,6 +4144,8 @@ public class Basket
 
 ## IDE2003: Blank line required between block and subsequent statement
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide2003)
@@ -4005,6 +4181,8 @@ Console.WriteLine("Done");
 ```
 
 ## IDE2004: Blank line not allowed after constructor initializer colon
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -4046,6 +4224,8 @@ public class OrderException : Exception
 
 ## IDE2005: Blank line not allowed after conditional expression token
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide2005)
@@ -4082,8 +4262,11 @@ Console.WriteLine(label);
 
 ## IDE2006: Blank line not allowed after arrow expression clause token
 
+⛔ **Cannot be enabled** alongside [APB0004](APB.md#apb0004-put-an-expression-bodys-arrow-at-the-end-of-the-declaration-line)
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
+- **Mutually exclusive with:** [APB0004: Put an expression body's arrow at the end of the declaration line](APB.md#apb0004-put-an-expression-bodys-arrow-at-the-end-of-the-declaration-line), because one requires a wrapped expression body's `=>` to end the declaration line and the other rejects it there
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide2006)
 
 Reports an expression body whose `=>` ends its line, with or without a blank line after it, so it rejects a common way to wrap long members. It is off until the experimental option is `false`; the fixer moves the arrow but leaves any blank line behind.

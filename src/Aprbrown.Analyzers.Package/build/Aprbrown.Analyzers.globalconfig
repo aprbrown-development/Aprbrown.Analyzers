@@ -5,9 +5,9 @@
 # colliding keys. It is global only because of is_global = true below, and it
 # deliberately does not set global_level, so a consumer's own config outranks this baseline.
 #
-# The house ruleset is complete: APB0001-APB0006, the Meziantou tier, the SDK CA tier, the five
-# StyleCop rules and the IDE, naming and style tier are all enumerated below, along with the
-# performance tier — 217 rules under the blanket. Everything else is off, including rules that do
+# The house ruleset is complete: APB0001-APB0006, the Meziantou tier, the SDK CA tier, the
+# StyleCop tier and the IDE, naming and style tier are all enumerated below, along with the
+# performance tier — 393 rules under the blanket. Everything else is off, including rules that do
 # not exist yet, and adding one from here is a deliberate act: a rule added or a severity raised is
 # a minor version bump.
 #
@@ -401,6 +401,129 @@ dotnet_diagnostic.CA1849.severity = warning
 dotnet_diagnostic.CA1052.severity = warning
 dotnet_code_quality.CA1052.api_surface = all
 
+# Design, globalization, naming, maintainability and performance rules the house chose one by one,
+# all below warning upstream. Their options stay at the vendor's defaults, so those that take an
+# api_surface check public API only. Some overlap a Meziantou rule, and either or both may report.
+
+# CA1001 — Types that own disposable fields should be disposable
+dotnet_diagnostic.CA1001.severity = warning
+# CA1012 — Abstract types should not have public constructors
+dotnet_diagnostic.CA1012.severity = warning
+# CA1027 — Mark enums with FlagsAttribute
+dotnet_diagnostic.CA1027.severity = warning
+# CA1033 — Interface methods should be callable by child types
+dotnet_diagnostic.CA1033.severity = warning
+# CA1036 — Override methods on comparable types
+dotnet_diagnostic.CA1036.severity = warning
+# CA1054 — URI-like parameters should not be strings
+dotnet_diagnostic.CA1054.severity = warning
+# CA1055 — URI-like return values should not be strings
+dotnet_diagnostic.CA1055.severity = warning
+# CA1056 — URI-like properties should not be strings
+dotnet_diagnostic.CA1056.severity = warning
+# CA1058 — Types should not extend certain base types
+dotnet_diagnostic.CA1058.severity = warning
+# CA1061 — Do not hide base class methods
+dotnet_diagnostic.CA1061.severity = warning
+# CA1063 — Implement IDisposable Correctly
+dotnet_diagnostic.CA1063.severity = warning
+# CA1064 — Exceptions should be public
+dotnet_diagnostic.CA1064.severity = warning
+# CA1065 — Do not raise exceptions in unexpected locations
+dotnet_diagnostic.CA1065.severity = warning
+# CA1066 — Implement IEquatable when overriding Object.Equals
+dotnet_diagnostic.CA1066.severity = warning
+# CA1067 — Override Object.Equals(object) when implementing IEquatable<T>
+dotnet_diagnostic.CA1067.severity = warning
+# CA1068 — CancellationToken parameters must come last
+dotnet_diagnostic.CA1068.severity = warning
+# CA1069 — Enums values should not be duplicated
+dotnet_diagnostic.CA1069.severity = warning
+# CA1070 — Do not declare event fields as virtual
+dotnet_diagnostic.CA1070.severity = warning
+# CA1304 — Specify CultureInfo
+dotnet_diagnostic.CA1304.severity = warning
+# CA1305 — Specify IFormatProvider
+dotnet_diagnostic.CA1305.severity = warning
+# CA1307 — Specify StringComparison for clarity
+dotnet_diagnostic.CA1307.severity = warning
+# CA1309 — Use ordinal string comparison
+dotnet_diagnostic.CA1309.severity = warning
+# CA1310 — Specify StringComparison for correctness
+dotnet_diagnostic.CA1310.severity = warning
+# CA1311 — Specify a culture or use an invariant version
+dotnet_diagnostic.CA1311.severity = warning
+# CA1419 — Provide a parameterless constructor that is as visible as the containing type for concrete types derived from 'System.Runtime.InteropServices.SafeHandle'
+dotnet_diagnostic.CA1419.severity = warning
+# CA1507 — Use nameof to express symbol names
+dotnet_diagnostic.CA1507.severity = warning
+# CA1508 — Avoid dead conditional code
+dotnet_diagnostic.CA1508.severity = warning
+# CA1509 — Invalid entry in code metrics rule specification file
+dotnet_diagnostic.CA1509.severity = warning
+# CA1510 — Use ArgumentNullException throw helper
+dotnet_diagnostic.CA1510.severity = warning
+# CA1511 — Use ArgumentException throw helper
+dotnet_diagnostic.CA1511.severity = warning
+# CA1512 — Use ArgumentOutOfRangeException throw helper
+dotnet_diagnostic.CA1512.severity = warning
+# CA1513 — Use ObjectDisposedException throw helper
+dotnet_diagnostic.CA1513.severity = warning
+# CA1514 — Avoid redundant length argument
+dotnet_diagnostic.CA1514.severity = warning
+# CA1708 — Identifiers should differ by more than case
+dotnet_diagnostic.CA1708.severity = warning
+# CA1710 — Identifiers should have correct suffix
+dotnet_diagnostic.CA1710.severity = warning
+# CA1711 — Identifiers should not have incorrect suffix
+dotnet_diagnostic.CA1711.severity = warning
+# CA1712 — Do not prefix enum values with type name
+dotnet_diagnostic.CA1712.severity = warning
+# CA1713 — Events should not have 'Before' or 'After' prefix
+dotnet_diagnostic.CA1713.severity = warning
+# CA1715 — Identifiers should have correct prefix
+dotnet_diagnostic.CA1715.severity = warning
+# CA1720 — Identifier contains type name
+dotnet_diagnostic.CA1720.severity = warning
+# CA1721 — Property names should not match get methods
+dotnet_diagnostic.CA1721.severity = warning
+# CA1724 — Type names should not match namespaces
+dotnet_diagnostic.CA1724.severity = warning
+# CA1727 — Use PascalCase for named placeholders
+dotnet_diagnostic.CA1727.severity = warning
+# CA1802 — Use literals where appropriate
+dotnet_diagnostic.CA1802.severity = warning
+# CA1805 — Do not initialize unnecessarily
+dotnet_diagnostic.CA1805.severity = warning
+# CA1806 — Do not ignore method results
+dotnet_diagnostic.CA1806.severity = warning
+# CA1810 — Initialize reference type static fields inline
+dotnet_diagnostic.CA1810.severity = warning
+# CA1813 — Avoid unsealed attributes
+dotnet_diagnostic.CA1813.severity = warning
+# CA1816 — Dispose methods should call SuppressFinalize
+dotnet_diagnostic.CA1816.severity = warning
+# CA1819 — Properties should not return arrays
+dotnet_diagnostic.CA1819.severity = warning
+# CA1820 — Test for empty strings using string length
+dotnet_diagnostic.CA1820.severity = warning
+# CA1821 — Remove empty Finalizers
+dotnet_diagnostic.CA1821.severity = warning
+# CA1822 — Mark members as static
+dotnet_diagnostic.CA1822.severity = warning
+# CA1823 — Avoid unused private fields
+dotnet_diagnostic.CA1823.severity = warning
+# CA1825 — Avoid zero-length array allocations
+dotnet_diagnostic.CA1825.severity = warning
+# CA1826 — Do not use Enumerable methods on indexable collections
+dotnet_diagnostic.CA1826.severity = warning
+# CA1827 — Do not use Count() or LongCount() when Any() can be used
+dotnet_diagnostic.CA1827.severity = warning
+# CA1829 — Use Length/Count property instead of Count() when available
+dotnet_diagnostic.CA1829.severity = warning
+# CA1830 — Prefer strongly-typed Append and Insert method overloads on StringBuilder
+dotnet_diagnostic.CA1830.severity = warning
+
 # ---------------------------------------------------------------------------------------------
 # The performance tier — Meziantou.Analyzer 3.0.305 and the NetAnalyzers in .NET SDK 10.0.112.
 #
@@ -409,8 +532,8 @@ dotnet_code_quality.CA1052.api_surface = all
 # Info and are raised to warning here. Rules whose rewrite changes semantics, reshapes an API, or
 # trades readability for a gain that matters only on a hot path are left off.
 #
-# Meziantou stays silent on a pattern while its CA counterpart is enabled, so each pattern is named
-# once: the Meziantou rule where it covers the case, the CA rule only where nothing in Meziantou
+# Meziantou stays silent on some patterns while their CA counterpart is enabled, so in this tier each
+# pattern is named once: the Meziantou rule where it covers the case, the CA rule only where nothing in Meziantou
 # does. Naming both would hand the pattern to the CA rule, which in some cases is less careful —
 # CA1866 rewrites a culture-sensitive StartsWith("a") as an ordinal char comparison.
 # ---------------------------------------------------------------------------------------------
@@ -526,12 +649,12 @@ dotnet_diagnostic.CA1875.severity = warning
 # ---------------------------------------------------------------------------------------------
 # The StyleCop tier — StyleCop.Analyzers 1.3.180.
 #
-# Five rules, and only five: one statement per line (SA1107) and member ordering (SA1201-SA1204).
-# This is not a StyleCop adoption. Every other SA rule stays off under the blanket, so no
+# 35 rules: spacing (SA1000-SA1028), needless `base.` (SA1100), one statement per line (SA1107) and
+# member ordering (SA1201-SA1204). This is not a StyleCop adoption. Every other SA rule stays off under the blanket, so no
 # category-StyleCop.CSharp.*.severity = none line is needed: under a blanket it is redundant, and a
 # category line in this file would break the seal even when it points downwards.
 #
-# All five default to Warning in the vendor's descriptors, and ship at that severity.
+# All of them default to Warning in the vendor's descriptors, and ship at that severity.
 #
 # SA0001 is named only to switch it off. StyleCop reports it once per project that generates no XML
 # documentation file, with no location, and the blanket cannot reach a diagnostic that has no
@@ -541,6 +664,66 @@ dotnet_diagnostic.CA1875.severity = warning
 # SA0001 — XML comment analysis disabled
 dotnet_diagnostic.SA0001.severity = none
 
+# SA1000 — Keywords should be spaced correctly
+dotnet_diagnostic.SA1000.severity = warning
+# SA1001 — Commas should be spaced correctly
+dotnet_diagnostic.SA1001.severity = warning
+# SA1002 — Semicolons should be spaced correctly
+dotnet_diagnostic.SA1002.severity = warning
+# SA1003 — Symbols should be spaced correctly
+dotnet_diagnostic.SA1003.severity = warning
+# SA1004 — Documentation lines should begin with single space
+dotnet_diagnostic.SA1004.severity = warning
+# SA1005 — Single line comments should begin with single space
+dotnet_diagnostic.SA1005.severity = warning
+# SA1006 — Preprocessor keywords should not be preceded by space
+dotnet_diagnostic.SA1006.severity = warning
+# SA1007 — Operator keyword should be followed by space
+dotnet_diagnostic.SA1007.severity = warning
+# SA1008 — Opening parenthesis should be spaced correctly
+dotnet_diagnostic.SA1008.severity = warning
+# SA1009 — Closing parenthesis should be spaced correctly
+dotnet_diagnostic.SA1009.severity = warning
+# SA1010 — Opening square brackets should be spaced correctly
+dotnet_diagnostic.SA1010.severity = warning
+# SA1011 — Closing square brackets should be spaced correctly
+dotnet_diagnostic.SA1011.severity = warning
+# SA1012 — Opening braces should be spaced correctly
+dotnet_diagnostic.SA1012.severity = warning
+# SA1013 — Closing braces should be spaced correctly
+dotnet_diagnostic.SA1013.severity = warning
+# SA1014 — Opening generic brackets should be spaced correctly
+dotnet_diagnostic.SA1014.severity = warning
+# SA1015 — Closing generic brackets should be spaced correctly
+dotnet_diagnostic.SA1015.severity = warning
+# SA1016 — Opening attribute brackets should be spaced correctly
+dotnet_diagnostic.SA1016.severity = warning
+# SA1017 — Closing attribute brackets should be spaced correctly
+dotnet_diagnostic.SA1017.severity = warning
+# SA1018 — Nullable type symbols should be spaced correctly
+dotnet_diagnostic.SA1018.severity = warning
+# SA1019 — Member access symbols should be spaced correctly
+dotnet_diagnostic.SA1019.severity = warning
+# SA1020 — Increment decrement symbols should be spaced correctly
+dotnet_diagnostic.SA1020.severity = warning
+# SA1021 — Negative signs should be spaced correctly
+dotnet_diagnostic.SA1021.severity = warning
+# SA1022 — Positive signs should be spaced correctly
+dotnet_diagnostic.SA1022.severity = warning
+# SA1023 — Dereference and access of symbols should be spaced correctly
+dotnet_diagnostic.SA1023.severity = warning
+# SA1024 — Colons Should Be Spaced Correctly
+dotnet_diagnostic.SA1024.severity = warning
+# SA1025 — Code should not contain multiple whitespace in a row
+dotnet_diagnostic.SA1025.severity = warning
+# SA1026 — Code should not contain space after new or stackalloc keyword in implicitly typed array allocation
+dotnet_diagnostic.SA1026.severity = warning
+# SA1027 — Use tabs correctly
+dotnet_diagnostic.SA1027.severity = warning
+# SA1028 — Code should not contain trailing whitespace
+dotnet_diagnostic.SA1028.severity = warning
+# SA1100 — Do not prefix calls with base unless local implementation exists
+dotnet_diagnostic.SA1100.severity = warning
 # SA1107 — Code should not contain multiple statements on one line
 dotnet_diagnostic.SA1107.severity = warning
 # SA1201 — Elements should appear in the correct order
@@ -598,11 +781,6 @@ dotnet_diagnostic.IDE1006.severity = warning
 #          editor shows the squiggle and offers the fix. This is the one house convention a build
 #          does not gate.
 dotnet_diagnostic.IDE0003.severity = warning
-# IDE0009 — Add 'this' or 'Me' qualification
-#          The opposite half, and unreachable for the opposite reason: it fires in a build, but
-#          only where the options below say `true`, which the house ruleset never does. Enumerated
-#          so the pair is complete and a consumer flipping an option locally gets both halves.
-dotnet_diagnostic.IDE0009.severity = warning
 # IDE0040 — Add accessibility modifiers
 dotnet_diagnostic.IDE0040.severity = warning
 
@@ -642,9 +820,8 @@ dotnet_naming_style.underscored_camel_case.capitalization = camel_case
 
 dotnet_naming_style.pascal_case.capitalization = pascal_case
 
-# With the prefix in place `this.` is always redundant. Both directions are set, because the two
-# IDs are the two halves of the same preference: IDE0003 removes a qualification the options below
-# reject, IDE0009 adds one they would have required.
+# With the prefix in place `this.` is always redundant, and IDE0003 removes it. Its opposite,
+# IDE0009, reports only where an option below is true, so it is not enabled.
 dotnet_style_qualification_for_field = false
 dotnet_style_qualification_for_property = false
 dotnet_style_qualification_for_method = false
@@ -698,3 +875,218 @@ dotnet_diagnostic.IDE0061.severity = warning
 csharp_prefer_braces = true
 # IDE0011 — Add braces
 dotnet_diagnostic.IDE0011.severity = warning
+
+# Rules the SDK leaves at Hidden or Info, chosen one by one and raised to warning. IDE0045, IDE0046
+# and IDE2006 are off because each contradicts a rule above: the first two ask for the nested
+# conditional APB0006 forbids, and IDE2006 rejects the line-ending arrow APB0004 requires.
+
+# IDE0001 — Simplify name
+#          Reported by an editor only, as IDE0003 is.
+dotnet_diagnostic.IDE0001.severity = warning
+# IDE0002 — Simplify member access
+#          Reported by an editor only, as IDE0003 is.
+dotnet_diagnostic.IDE0002.severity = warning
+# IDE0005 — Using directive is unnecessary
+dotnet_diagnostic.IDE0005.severity = warning
+#          A build runs IDE0005 only in a project that generates a documentation file. In any
+#          other the SDK reports EnableGenerateDocumentationFile instead, which would fail every
+#          such build, so that report is off and IDE0005 is left to the editor there.
+dotnet_diagnostic.EnableGenerateDocumentationFile.severity = none
+
+# `var` everywhere: the type is on the right of the assignment, or an editor shows it.
+csharp_style_var_for_built_in_types = true
+csharp_style_var_when_type_is_apparent = true
+csharp_style_var_elsewhere = true
+# IDE0007 — Use implicit type
+dotnet_diagnostic.IDE0007.severity = warning
+
+# IDE0016 — Use 'throw' expression
+dotnet_diagnostic.IDE0016.severity = warning
+# IDE0017 — Simplify object initialization
+dotnet_diagnostic.IDE0017.severity = warning
+# IDE0018 — Inline variable declaration
+dotnet_diagnostic.IDE0018.severity = warning
+# IDE0019 — Use pattern matching
+dotnet_diagnostic.IDE0019.severity = warning
+# IDE0020 — Use pattern matching
+dotnet_diagnostic.IDE0020.severity = warning
+
+# Operators take expression bodies as methods do. IDE0023 and IDE0024 share the option.
+csharp_style_expression_bodied_operators = true
+# IDE0023 — Use expression body for conversion operator
+dotnet_diagnostic.IDE0023.severity = warning
+
+# IDE0024 — Use expression body for operator
+dotnet_diagnostic.IDE0024.severity = warning
+# IDE0028 — Simplify collection initialization
+dotnet_diagnostic.IDE0028.severity = warning
+# IDE0029 — Use coalesce expression
+dotnet_diagnostic.IDE0029.severity = warning
+# IDE0030 — Use coalesce expression
+dotnet_diagnostic.IDE0030.severity = warning
+# IDE0031 — Use null propagation
+dotnet_diagnostic.IDE0031.severity = warning
+# IDE0032 — Use auto property
+dotnet_diagnostic.IDE0032.severity = warning
+# IDE0033 — Use explicitly provided tuple name
+dotnet_diagnostic.IDE0033.severity = warning
+# IDE0034 — Simplify 'default' expression
+dotnet_diagnostic.IDE0034.severity = warning
+# IDE0036 — Order modifiers
+dotnet_diagnostic.IDE0036.severity = warning
+# IDE0037 — Use inferred member name
+dotnet_diagnostic.IDE0037.severity = warning
+# IDE0039 — Use local function
+dotnet_diagnostic.IDE0039.severity = warning
+# IDE0041 — Use 'is null' check
+dotnet_diagnostic.IDE0041.severity = warning
+# IDE0042 — Deconstruct variable declaration
+dotnet_diagnostic.IDE0042.severity = warning
+# IDE0044 — Add readonly modifier
+dotnet_diagnostic.IDE0044.severity = warning
+# IDE0048 — Add parentheses for clarity
+dotnet_diagnostic.IDE0048.severity = warning
+# IDE0049 — Use language keywords instead of framework type names for type references
+#          Reported by an editor only, as IDE0003 is.
+dotnet_diagnostic.IDE0049.severity = warning
+# IDE0054 — Use compound assignment
+dotnet_diagnostic.IDE0054.severity = warning
+# IDE0055 — Fix formatting
+dotnet_diagnostic.IDE0055.severity = warning
+# IDE0056 — Use index operator
+dotnet_diagnostic.IDE0056.severity = warning
+# IDE0057 — Use range operator
+dotnet_diagnostic.IDE0057.severity = warning
+# IDE0059 — Unnecessary assignment of a value
+dotnet_diagnostic.IDE0059.severity = warning
+# IDE0060 — Remove unused parameter
+dotnet_diagnostic.IDE0060.severity = warning
+# IDE0062 — Make local function 'static'
+dotnet_diagnostic.IDE0062.severity = warning
+# IDE0063 — Use simple 'using' statement
+dotnet_diagnostic.IDE0063.severity = warning
+# IDE0065 — Misplaced using directive
+dotnet_diagnostic.IDE0065.severity = warning
+# IDE0066 — Convert switch statement to expression
+dotnet_diagnostic.IDE0066.severity = warning
+# IDE0070 — Use 'System.HashCode'
+dotnet_diagnostic.IDE0070.severity = warning
+# IDE0071 — Simplify interpolation
+dotnet_diagnostic.IDE0071.severity = warning
+# IDE0074 — Use compound assignment
+dotnet_diagnostic.IDE0074.severity = warning
+# IDE0075 — Simplify conditional expression
+dotnet_diagnostic.IDE0075.severity = warning
+# IDE0076 — Invalid global 'SuppressMessageAttribute'
+dotnet_diagnostic.IDE0076.severity = warning
+# IDE0077 — Avoid legacy format target in 'SuppressMessageAttribute'
+dotnet_diagnostic.IDE0077.severity = warning
+# IDE0078 — Use pattern matching
+dotnet_diagnostic.IDE0078.severity = warning
+# IDE0080 — Remove unnecessary suppression operator
+dotnet_diagnostic.IDE0080.severity = warning
+# IDE0082 — 'typeof' can be converted to 'nameof'
+dotnet_diagnostic.IDE0082.severity = warning
+# IDE0083 — Use pattern matching
+dotnet_diagnostic.IDE0083.severity = warning
+# IDE0090 — Use 'new(...)'
+dotnet_diagnostic.IDE0090.severity = warning
+# IDE0100 — Remove redundant equality
+dotnet_diagnostic.IDE0100.severity = warning
+# IDE0110 — Remove unnecessary discard
+dotnet_diagnostic.IDE0110.severity = warning
+# IDE0120 — Simplify LINQ expression
+dotnet_diagnostic.IDE0120.severity = warning
+# IDE0121 — Simplify LINQ expression
+dotnet_diagnostic.IDE0121.severity = warning
+# IDE0130 — Namespace does not match folder structure
+dotnet_diagnostic.IDE0130.severity = warning
+# IDE0150 — Prefer 'null' check over type check
+dotnet_diagnostic.IDE0150.severity = warning
+
+# The option defaults to block_scoped, under which IDE0161 never reports.
+csharp_style_namespace_declarations = file_scoped
+# IDE0161 — Convert to file-scoped namespace
+dotnet_diagnostic.IDE0161.severity = warning
+
+# IDE0170 — Property pattern can be simplified
+dotnet_diagnostic.IDE0170.severity = warning
+# IDE0180 — Use tuple to swap values
+dotnet_diagnostic.IDE0180.severity = warning
+# IDE0200 — Remove unnecessary lambda expression
+dotnet_diagnostic.IDE0200.severity = warning
+# IDE0210 — Convert to top-level statements
+dotnet_diagnostic.IDE0210.severity = warning
+# IDE0230 — Use UTF-8 string literal
+dotnet_diagnostic.IDE0230.severity = warning
+# IDE0240 — Remove redundant nullable directive
+dotnet_diagnostic.IDE0240.severity = warning
+# IDE0241 — Remove unnecessary nullable directive
+dotnet_diagnostic.IDE0241.severity = warning
+# IDE0250 — Make struct 'readonly'
+dotnet_diagnostic.IDE0250.severity = warning
+# IDE0251 — Make member 'readonly'
+dotnet_diagnostic.IDE0251.severity = warning
+# IDE0260 — Use pattern matching
+dotnet_diagnostic.IDE0260.severity = warning
+# IDE0270 — Use coalesce expression
+dotnet_diagnostic.IDE0270.severity = warning
+# IDE0280 — Use 'nameof'
+dotnet_diagnostic.IDE0280.severity = warning
+# IDE0300 — Simplify collection initialization
+dotnet_diagnostic.IDE0300.severity = warning
+# IDE0301 — Simplify collection initialization
+dotnet_diagnostic.IDE0301.severity = warning
+# IDE0302 — Simplify collection initialization
+dotnet_diagnostic.IDE0302.severity = warning
+# IDE0303 — Simplify collection initialization
+dotnet_diagnostic.IDE0303.severity = warning
+# IDE0304 — Simplify collection initialization
+dotnet_diagnostic.IDE0304.severity = warning
+# IDE0305 — Simplify collection initialization
+dotnet_diagnostic.IDE0305.severity = warning
+# IDE0306 — Simplify collection initialization
+dotnet_diagnostic.IDE0306.severity = warning
+# IDE0330 — Use 'System.Threading.Lock'
+dotnet_diagnostic.IDE0330.severity = warning
+# IDE0340 — Use unbound generic type
+dotnet_diagnostic.IDE0340.severity = warning
+# IDE0350 — Use implicitly typed lambda
+dotnet_diagnostic.IDE0350.severity = warning
+# IDE0360 — Simplify property accessor
+dotnet_diagnostic.IDE0360.severity = warning
+# IDE0370 — Remove unnecessary suppression
+dotnet_diagnostic.IDE0370.severity = warning
+# IDE0380 — Remove unnecessary 'unsafe' modifier
+dotnet_diagnostic.IDE0380.severity = warning
+# IDE0390 — Make method synchronous
+dotnet_diagnostic.IDE0390.severity = warning
+# IDE0391 — Make method synchronous
+dotnet_diagnostic.IDE0391.severity = warning
+# IDE1005 — Delegate invocation can be simplified
+dotnet_diagnostic.IDE1005.severity = warning
+
+# IDE2000 to IDE2005 each report only once their option, which Roslyn marks experimental, is false.
+dotnet_style_allow_multiple_blank_lines_experimental = false
+# IDE2000 — Avoid multiple blank lines
+dotnet_diagnostic.IDE2000.severity = warning
+
+csharp_style_allow_embedded_statements_on_same_line_experimental = false
+# IDE2001 — Embedded statements must be on their own line
+dotnet_diagnostic.IDE2001.severity = warning
+
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false
+# IDE2002 — Consecutive braces must not have blank line between them
+dotnet_diagnostic.IDE2002.severity = warning
+
+dotnet_style_allow_statement_immediately_after_block_experimental = false
+# IDE2003 — Blank line required between block and subsequent statement
+dotnet_diagnostic.IDE2003.severity = warning
+
+csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false
+# IDE2004 — Blank line not allowed after constructor initializer colon
+dotnet_diagnostic.IDE2004.severity = warning
+
+csharp_style_allow_blank_line_after_token_in_conditional_expression_experimental = false
+# IDE2005 — Blank line not allowed after conditional expression token
+dotnet_diagnostic.IDE2005.severity = warning

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -78,15 +79,15 @@ internal sealed partial record RuleSection(Rule Rule, string? EnabledAt, string?
         var text = new StringBuilder($"## {Rule.Id}: {Markdown.Escape(Rule.Title)}\n\n");
         if (EnabledAt is not null)
         {
-            text.Append($"✅ **Enabled** at `{EnabledAt}`\n\n");
+            text.Append(CultureInfo.InvariantCulture, $"✅ **Enabled** at `{EnabledAt}`\n\n");
         }
         else if (BlockedBy.Any())
         {
-            text.Append($"{BlockedFlag} **Cannot be enabled** alongside {string.Join(" and ", BlockedBy.Select(rule => rule.ShortLink))}\n\n");
+            text.Append(CultureInfo.InvariantCulture, $"{BlockedFlag} **Cannot be enabled** alongside {string.Join(" and ", BlockedBy.Select(rule => rule.ShortLink))}\n\n");
         }
 
-        text.Append($"- **Fixed by `dotnet format`:** {YesNo(Rule.Fixable)}\n");
-        text.Append($"- **Vendor default:** `{Rule.VendorDefault}`\n");
+        text.Append(CultureInfo.InvariantCulture, $"- **Fixed by `dotnet format`:** {YesNo(Rule.Fixable)}\n");
+        text.Append(CultureInfo.InvariantCulture, $"- **Vendor default:** `{Rule.VendorDefault}`\n");
         if (!Rule.ReportedByBuild)
         {
             text.Append("- **Reported by a build:** no, only by an IDE\n");
@@ -94,17 +95,17 @@ internal sealed partial record RuleSection(Rule Rule, string? EnabledAt, string?
 
         foreach (var conflict in Conflicts)
         {
-            text.Append($"- **Mutually exclusive with:** {conflict.FullLink}, because {conflict.Reason}\n");
+            text.Append(CultureInfo.InvariantCulture, $"- **Mutually exclusive with:** {conflict.FullLink}, because {conflict.Reason}\n");
         }
 
         if (AddedIn is not null)
         {
-            text.Append($"- **Added in:** {AddedIn}\n");
+            text.Append(CultureInfo.InvariantCulture, $"- **Added in:** {AddedIn}\n");
         }
 
         if (Rule.HelpLink.Length > 0)
         {
-            text.Append($"- [Vendor documentation]({Rule.HelpLink})\n");
+            text.Append(CultureInfo.InvariantCulture, $"- [Vendor documentation]({Rule.HelpLink})\n");
         }
 
         return text.Append('\n').Append(Body).ToString();

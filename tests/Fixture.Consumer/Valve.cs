@@ -6,7 +6,7 @@ public static class Valve
 {
     public static int Release(int pressure)
     {
-        // expect: IDE0011 warning
+        // expect: IDE0011 warning, IDE2001 warning
         if (pressure < 0) return 0;
 
         if (pressure > 100)
