@@ -1,6 +1,4 @@
 using Aprbrown.Analyzers.CodeFixes;
-using Shouldly;
-using Xunit;
 using VerifyCS = Aprbrown.Analyzers.Tests.CSharpCodeFixVerifier<
     Aprbrown.Analyzers.InterfaceParameterNameAnalyzer,
     Aprbrown.Analyzers.CodeFixes.InterfaceParameterNameCodeFixProvider>;

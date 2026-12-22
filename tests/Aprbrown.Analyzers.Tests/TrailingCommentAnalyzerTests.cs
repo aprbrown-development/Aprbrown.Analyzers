@@ -1,4 +1,3 @@
-using Xunit;
 using VerifyCS = Aprbrown.Analyzers.Tests.CSharpAnalyzerVerifier<Aprbrown.Analyzers.TrailingCommentAnalyzer>;
 
 namespace Aprbrown.Analyzers.Tests;

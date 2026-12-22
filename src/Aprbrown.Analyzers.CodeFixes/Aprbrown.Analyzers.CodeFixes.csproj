@@ -4,7 +4,7 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
-    <ImplicitUsings>disable</ImplicitUsings>
+    <ImplicitUsings>enable</ImplicitUsings>
 
     <!-- This assembly is packed by Aprbrown.Analyzers.Package, not on its own. -->
     <IsPackable>false</IsPackable>
@@ -14,6 +14,11 @@
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.CodeAnalysis" />
+    <Using Include="System.Collections.Immutable" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Workspaces, not CSharp alone: the APB0003 fix renames a symbol rather than rewriting a

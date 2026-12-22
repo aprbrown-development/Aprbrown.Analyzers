@@ -2,8 +2,6 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
-using Shouldly;
-using Xunit;
 
 namespace Aprbrown.Analyzers.Tests;
 
