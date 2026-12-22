@@ -33,6 +33,32 @@ rehearsal for `1.0.0` and carries that version's build impact, because it has no
 The entry for a vendor analyzer version change links that vendor's release notes, since the
 detection changes it brings are the vendor's to describe.
 
+## 3.1.0
+
+StyleCop's `SA1107` joins the ruleset, so two statements on one line now fail a consumer's build. It
+is a minor version because it adds a rule. The ruleset is now 216 rules, 211 of them warnings and
+five errors.
+
+### Fails a green build — by design
+
+- **`SA1107` reports a second statement on the same line in the same block**, such as
+  `writer.Write(id); writer.Write(name);` or `() => { A(); B(); }`. The one repository measured so
+  far had 158 reports in 16 files, and the code fix cleared them all. `dotnet format` only acts on a
+  severity it finds in an `.editorconfig`, so add `dotnet_diagnostic.SA1107.severity = warning`
+  under `[*.cs]` in yours, run `dotnet format analyzers --diagnostics SA1107 --severity warn` and then a plain
+  `dotnet format`, and delete the line. See
+  [Build, and fix what it reports](docs/consuming.md#3-build-and-fix-what-it-reports), and
+  [the rules](docs/consuming.md#the-rules) for the forms it does not report.
+
+### Fails a green build — silently
+
+_Nothing. No existing rule catches more than it did in `3.0.0`._
+
+### Cannot fail a green build
+
+- **The install guide documents `SA1107`**, the forms it does not report and how to fix a whole
+  repository, and its tier table and totals count it.
+
 ## 3.0.0
 
 The package now carries `Meziantou.Analyzer` and `StyleCop.Analyzers` itself, at exact versions, so

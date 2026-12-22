@@ -13,7 +13,7 @@ namespace Fixture.Consumer;
 // ships. That property is load-bearing for this file the way the Meziantou dependency is for
 // Kettle — without it every line below is inert.
 //
-// Field order is static-before-instance so SA1204 stays out of the way; the four SA rules are
+// Field order is static-before-instance so SA1204 stays out of the way; the four ordering rules are
 // proven next door in Ordering.cs and have no business firing here.
 public sealed class Lathe
 {

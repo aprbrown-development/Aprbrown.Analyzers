@@ -5,9 +5,9 @@
 # colliding keys. It is global only because of is_global = true below, and it
 # deliberately does not set global_level, so a consumer's own config outranks this baseline.
 #
-# The house ruleset is complete: APB0001-APB0006, the Meziantou tier, the SDK CA tier, StyleCop's
-# four ordering rules and the IDE, naming and style tier are all enumerated below, along with the
-# performance tier — 215 rules under the blanket. Everything else is off, including rules that do
+# The house ruleset is complete: APB0001-APB0006, the Meziantou tier, the SDK CA tier, the five
+# StyleCop rules and the IDE, naming and style tier are all enumerated below, along with the
+# performance tier — 216 rules under the blanket. Everything else is off, including rules that do
 # not exist yet, and adding one from here is a deliberate act: a rule added or a severity raised is
 # a minor version bump.
 #
@@ -524,16 +524,14 @@ dotnet_diagnostic.CA1874.severity = warning
 dotnet_diagnostic.CA1875.severity = warning
 
 # ---------------------------------------------------------------------------------------------
-# The StyleCop ordering tier — StyleCop.Analyzers 1.3.180.
+# The StyleCop tier — StyleCop.Analyzers 1.3.180.
 #
-# Four rules, and only four. StyleCop is the one mainstream analyzer that ships member-ordering
-# rules, which is the whole reason it is carried; this is not a StyleCop adoption. Every other
-# SA rule stays off under the blanket, so no category-StyleCop.CSharp.*.severity = none line is
-# needed: under a blanket it is redundant, and a category line in this file would break the seal
-# even when it points downwards.
+# Five rules, and only five: one statement per line (SA1107) and member ordering (SA1201-SA1204).
+# This is not a StyleCop adoption. Every other SA rule stays off under the blanket, so no
+# category-StyleCop.CSharp.*.severity = none line is needed: under a blanket it is redundant, and a
+# category line in this file would break the seal even when it points downwards.
 #
-# Severities read off the vendor's descriptors during derivation, like every other tier: all four
-# default to Warning.
+# All five default to Warning in the vendor's descriptors, and ship at that severity.
 #
 # SA0001 is named only to switch it off. StyleCop reports it once per project that generates no XML
 # documentation file, with no location, and the blanket cannot reach a diagnostic that has no
@@ -543,6 +541,8 @@ dotnet_diagnostic.CA1875.severity = warning
 # SA0001 — XML comment analysis disabled
 dotnet_diagnostic.SA0001.severity = none
 
+# SA1107 — Code should not contain multiple statements on one line
+dotnet_diagnostic.SA1107.severity = warning
 # SA1201 — Elements should appear in the correct order
 dotnet_diagnostic.SA1201.severity = warning
 # SA1202 — Elements should be ordered by access
