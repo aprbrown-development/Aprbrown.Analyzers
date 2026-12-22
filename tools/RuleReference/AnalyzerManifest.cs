@@ -6,9 +6,12 @@ namespace Aprbrown.Analyzers.RuleReference;
 internal sealed record AnalyzerManifest(string SdkVersion, IReadOnlyList<AnalyzerAssembly> Assemblies)
 {
     /// <summary>Reads the manifest the build writes beside this assembly.</summary>
-    public static AnalyzerManifest Load()
+    public static AnalyzerManifest Load() =>
+        Parse(File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "analyzers.txt")));
+
+    /// <summary>Reads a manifest: the .NET SDK's version, then a line per assembly.</summary>
+    public static AnalyzerManifest Parse(IReadOnlyList<string> lines)
     {
-        var lines = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "analyzers.txt"));
         var assemblies = lines.Skip(1)
             .Select(line => line.Split('|'))
             .Select(parts => new AnalyzerAssembly(parts[0], parts[1], parts[2]))
