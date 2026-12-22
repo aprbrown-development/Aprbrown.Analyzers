@@ -3,7 +3,7 @@
 One .NET coding standard, delivered as a NuGet package.
 
 It ships two things: six custom Roslyn analyzers (`APB0001`–`APB0006`), and — the larger half — a
-configuration that decides which **215 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
+configuration that decides which **216 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
 the .NET SDK's own `CA` and `IDE` analyzers are switched on.
 
 There is one universal ruleset. No profiles, no presets, no tiers to pick from, nothing to configure.
@@ -158,7 +158,27 @@ applies them, but only for rules whose severity it finds in an `.editorconfig`: 
 configuration does not count. Add a `dotnet_diagnostic.<ID>.severity = warning` line for each rule
 you want to sweep, run `dotnet format analyzers --diagnostics <IDs>`, then delete the lines.
 
-**The StyleCop ordering tier has no code fix, so size it before you commit to the pass.**
+**`SA1107` (one statement per line) is fixed in two passes.** `dotnet format` ignores a severity that
+only the package sets, so the rule has to be in your `.editorconfig` while you run it:
+
+1. Add `dotnet_diagnostic.SA1107.severity = warning` to your root `.editorconfig`, under `[*.cs]`.
+2. Move each statement to its own line:
+
+   ```sh
+   dotnet format analyzers --diagnostics SA1107 --severity warn
+   ```
+
+3. Tidy the layout the first pass leaves, which `dotnet format --verify-no-changes` would reject:
+
+   ```sh
+   dotnet format
+   ```
+
+4. Delete the line you added.
+
+On the one repository measured so far this fixed all 158 reports, in 16 files.
+
+**The StyleCop ordering rules have no code fix, so size them before you commit to the pass.**
 Every `SA1201`–`SA1204` violation is a member moved by hand, or by a tool your repository supplies
 itself; one of the three repositories onboarded so far had 149 in production code alone. To confirm
 it, run this on a project with an ordering violation. It changes nothing and prints
@@ -224,10 +244,10 @@ Nothing else. No runtime assembly, no `.props` or `.targets` you have to import 
 | `Meziantou.Analyzer` | 106 | Every rule it enables by default *at a build-gating severity*, minus `MA0004`, plus `MA0032` |
 | .NET SDK `CA` | 31 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods) and `CA1052` (static holder types, at every accessibility) |
 | Performance (`Meziantou.Analyzer` + `CA`) | 53 | 23 `Meziantou.Analyzer` and 30 `CA` rules whose rewrite keeps behaviour and costs less, raised to warning. [Mostly auto-fixable](#3-build-and-fix-what-it-reports) |
-| `StyleCop.Analyzers` | 4 | `SA1201`–`SA1204` — member ordering only. This is not a StyleCop adoption. **No code fix**: [size it first](#3-build-and-fix-what-it-reports) |
+| `StyleCop.Analyzers` | 5 | `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
 | `IDE` / naming | 15 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, and `CA1725`: an override keeps its base declaration's parameter names, at every accessibility |
 
-215 rules in total. **210 are warnings and five are errors.**
+216 rules in total. **211 are warnings and five are errors.**
 
 **`CA1725` checks every override, internal ones included**, because the configuration sets
 `dotnet_code_quality.CA1725.api_surface = all`. That covers framework overrides: `Equals(object? obj)`,
@@ -247,6 +267,13 @@ included, because the configuration sets `dotnet_code_quality.CA1052.api_surface
 for `CA1725`. SonarQube's `S1118` asks for a private constructor instead; `static` satisfies both.
 An internal holder usually reports `CA1852` (seal internal types) on the same line, and `static`
 clears that too.
+
+**`SA1107` reports a second statement on the same line in the same block**, as in
+`writer.Write(id); writer.Write(name);`, including inside a one-line block or lambda body such as
+`() => { A(); B(); }`. It is not a guarantee of one statement per line: `case 1: A(); break;` and
+`if (x) return 1;` both pass. A stray `;;` raises `MA0037` as well, and the `SA1107` fix only moves
+the extra `;` to its own line, where `MA0037` still reports it: delete it instead. To fix a whole
+repository, see [the steps above](#3-build-and-fix-what-it-reports).
 
 **`IDE0004`, `IDE0051` and `IDE0052` remove what nothing needs**: a cast to the type an expression
 already has, a private member nothing uses, and a private member that is written but never read.

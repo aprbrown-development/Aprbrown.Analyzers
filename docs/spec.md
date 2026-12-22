@@ -144,6 +144,9 @@ value (ADR-0002 decision 4). Setting them would document an intent the build doe
 `SA1201`, `SA1202`, `SA1203`, `SA1204` — member ordering by kind, then access, then const, then
 static. The one mainstream analyzer shipping ordering rules; this is not a StyleCop adoption.
 
+`SA1107` (one statement per line) was added in 3.1.0, on the house's own preference rather than from
+this derivation, bringing the tier to five.
+
 `Mixologist`'s eight `category-StyleCop.CSharp.*.severity = none` lines are **redundant** under the
 blanket and must not be carried over. Do not port them.
 

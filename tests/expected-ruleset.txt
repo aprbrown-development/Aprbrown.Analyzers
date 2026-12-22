@@ -263,11 +263,13 @@ dotnet_diagnostic.CA1872.severity = warning
 dotnet_diagnostic.CA1874.severity = warning
 dotnet_diagnostic.CA1875.severity = warning
 
-# --- StyleCop: the four ordering rules, and only those ----------------------------------------------
-# Not a StyleCop adoption: StyleCop is carried only because it ships member-ordering rules. SA0001 is
-# named at none because the blanket cannot reach a diagnostic reported with no location.
+# --- StyleCop: 5 rules --------------------------------------------------------------------------
+# One statement per line (SA1107) and member ordering (SA1201-SA1204), and only those: not a StyleCop
+# adoption. SA0001 is named at none because the blanket cannot reach a diagnostic reported with no
+# location.
 
 dotnet_diagnostic.SA0001.severity = none
+dotnet_diagnostic.SA1107.severity = warning
 dotnet_diagnostic.SA1201.severity = warning
 dotnet_diagnostic.SA1202.severity = warning
 dotnet_diagnostic.SA1203.severity = warning
