@@ -1,4 +1,5 @@
 using Aprbrown.Analyzers.CodeFixes;
+using Shouldly;
 using Xunit;
 using VerifyCS = Aprbrown.Analyzers.Tests.CSharpCodeFixVerifier<
     Aprbrown.Analyzers.InterfaceParameterNameAnalyzer,
@@ -59,7 +60,7 @@ public sealed class InterfaceParameterNameCodeFixTests
     // occurrences" out of the IDE's light-bulb menu.
     [Fact]
     public void No_batch_fix_all_provider_is_registered() =>
-        Assert.Null(new InterfaceParameterNameCodeFixProvider().GetFixAllProvider());
+        new InterfaceParameterNameCodeFixProvider().GetFixAllProvider().ShouldBeNull();
 
     [Fact]
     public async Task Explicit_implementation_is_fixed()

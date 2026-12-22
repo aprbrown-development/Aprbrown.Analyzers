@@ -1,6 +1,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Shouldly;
 using Xunit;
 using VerifyCS = Aprbrown.Analyzers.Tests.CSharpAnalyzerVerifier<Aprbrown.Analyzers.CancellationTokenDefaultAnalyzer>;
 
@@ -327,7 +328,7 @@ public sealed class CancellationTokenDefaultAnalyzerTests
 
         var diagnostics = await withAnalyzers.GetAnalyzerDiagnosticsAsync(CancellationToken.None);
 
-        Assert.Empty(diagnostics);
+        diagnostics.ShouldBeEmpty();
     }
 
     [Fact]
@@ -365,6 +366,6 @@ public sealed class CancellationTokenDefaultAnalyzerTests
         var diagnostics = await withAnalyzers.GetAnalyzerDiagnosticsAsync(CancellationToken.None);
 
         // An analyzer exception arrives here as AD0001, so "only APB0002" rules it out.
-        Assert.All(diagnostics, diagnostic => Assert.Equal("APB0002", diagnostic.Id));
+        diagnostics.ShouldAllBe(diagnostic => string.Equals(diagnostic.Id, "APB0002", StringComparison.Ordinal));
     }
 }

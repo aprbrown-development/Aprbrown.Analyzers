@@ -15,6 +15,8 @@ lockfile a package change rewrites.
 Run tests alone with `dotnet test --solution Aprbrown.Analyzers.slnx -c Release` (the .NET 10
 SDK rejects a positional solution).
 
+Tests assert with Shouldly, except where the Roslyn analyzer and code fix verifiers do it.
+
 ## Agent skills
 
 ### Issue tracker

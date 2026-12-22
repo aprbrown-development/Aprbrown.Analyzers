@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Shouldly;
 using Xunit;
 
 namespace Aprbrown.Analyzers.Tests;
@@ -25,17 +26,17 @@ public sealed partial class DescriptorContractTests
         var link = Descriptor(id).HelpLinkUri;
         var match = GitHubFileLink().Match(link);
 
-        Assert.True(
-            match.Success,
+        match.Success.ShouldBeTrue(
             $"{id}'s help link '{link}' is not a #fragment of a file on GitHub at a full commit hash; a link "
             + "without a fragment lands a consumer at the top of the document rather than at the rule, and "
             + "one at a branch drifts from the version the consumer has.");
-        Assert.Equal(ConsumingGuidePath(), match.Groups["path"].Value);
+        match.Groups["path"].Value.ShouldBe(ConsumingGuidePath());
 
         var fragment = match.Groups["fragment"].Value;
         var headings = MarkdownHeadings.Slugs(ContractFiles.Read("consuming.md"));
-        Assert.True(
-            headings.Contains(fragment, StringComparer.Ordinal),
+        headings.ShouldContain(
+            fragment,
+            StringComparer.Ordinal,
             $"{id}'s help link fragment '#{fragment}' matches no heading in {ConsumingGuidePath()}. Either "
             + "restore the heading or point the link at one that is there. Headings: "
             + string.Join(", ", headings));
@@ -56,11 +57,10 @@ public sealed partial class DescriptorContractTests
             _ => "silent",
         };
 
-        Assert.True(
-            ShippedSeverities().TryGetValue(id, out var shipped),
+        ShippedSeverities().TryGetValue(id, out var shipped).ShouldBeTrue(
             $"{id} has no dotnet_diagnostic.{id}.severity line in the shipped config, so the blanket leaves it off.");
-        Assert.True(
-            string.Equals(shipped, expected, StringComparison.Ordinal),
+        shipped.ShouldBe(
+            expected,
             $"The shipped config sets {id} to '{shipped}' but its descriptor's DefaultSeverity is '{expected}'. "
             + "Change one to match the other.");
     }
@@ -77,8 +77,8 @@ public sealed partial class DescriptorContractTests
             .Order(StringComparer.Ordinal)
             .ToList();
 
-        Assert.NotEmpty(defined);
-        Assert.Equal(defined, configured);
+        defined.ShouldNotBeEmpty();
+        configured.ShouldBe(defined);
     }
 
     private static DiagnosticDescriptor Descriptor(string id) =>

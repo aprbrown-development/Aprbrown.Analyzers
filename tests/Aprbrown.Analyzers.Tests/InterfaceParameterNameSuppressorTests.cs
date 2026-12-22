@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
+using Shouldly;
 using Xunit;
 
 namespace Aprbrown.Analyzers.Tests;
@@ -22,7 +23,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : I { public void M(int beta) { } }
             """;
 
-        Assert.True(await IsSuppressedAsync(source, "beta"));
+        (await IsSuppressedAsync(source, "beta")).ShouldBeTrue();
     }
 
     [Fact]
@@ -33,7 +34,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : I { void I.M(int beta) { } }
             """;
 
-        Assert.True(await IsSuppressedAsync(source, "beta"));
+        (await IsSuppressedAsync(source, "beta")).ShouldBeTrue();
     }
 
     [Fact]
@@ -44,7 +45,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : B { public override void M(int beta) { } }
             """;
 
-        Assert.False(await IsSuppressedAsync(source, "beta"));
+        (await IsSuppressedAsync(source, "beta")).ShouldBeFalse();
     }
 
     [Fact]
@@ -56,7 +57,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : B, I { public override void M(int beta) { } }
             """;
 
-        Assert.False(await IsSuppressedAsync(source, "beta"));
+        (await IsSuppressedAsync(source, "beta")).ShouldBeFalse();
     }
 
     [Fact]
@@ -68,7 +69,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : B, I { public override void M(int beta) { } }
             """;
 
-        Assert.True(await IsSuppressedAsync(source, "beta"));
+        (await IsSuppressedAsync(source, "beta")).ShouldBeTrue();
     }
 
     [Fact]
@@ -80,7 +81,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : IA, IB { public void Z(int c) { } }
             """;
 
-        Assert.True(await IsSuppressedAsync(source, "c"));
+        (await IsSuppressedAsync(source, "c")).ShouldBeTrue();
     }
 
     [Fact]
@@ -91,7 +92,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C : I { public void M(int beta) { } }
             """;
 
-        Assert.False(await IsSuppressedAsync(source, "beta", EveryParameterAnalyzer.Other));
+        (await IsSuppressedAsync(source, "beta", EveryParameterAnalyzer.Other)).ShouldBeFalse();
     }
 
     [Fact]
@@ -101,7 +102,7 @@ public sealed class InterfaceParameterNameSuppressorTests
             class C { public void M(int beta) { } }
             """;
 
-        Assert.False(await IsSuppressedAsync(source, "beta"));
+        (await IsSuppressedAsync(source, "beta")).ShouldBeFalse();
     }
 
     private static async Task<bool> IsSuppressedAsync(string source, string parameter, string id = EveryParameterAnalyzer.CA1725) =>
