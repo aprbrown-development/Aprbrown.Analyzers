@@ -1,3 +1,4 @@
+using Shouldly;
 using Xunit;
 
 namespace Aprbrown.Analyzers.Tests;
@@ -10,9 +11,7 @@ public sealed class MarkdownHeadingsTests
 {
     [Fact]
     public void Heading_becomes_its_lowercase_hyphenated_slug() =>
-        Assert.Equal(
-            ["the-three-custom-rules"],
-            MarkdownHeadings.Slugs("### The three custom rules\n"));
+        MarkdownHeadings.Slugs("### The three custom rules\n").ShouldBe(["the-three-custom-rules"]);
 
     [Fact]
     public void Punctuation_is_dropped_but_hyphens_and_underscores_survive()
@@ -23,9 +22,12 @@ public sealed class MarkdownHeadingsTests
             ## snake_case and kebab-case
             """;
 
-        Assert.Equal(
-            ["resharper-offers-the-primary-constructor-apb0001-forbids", "1-reference-three-packages", "snake_case-and-kebab-case"],
-            MarkdownHeadings.Slugs(markdown));
+        MarkdownHeadings.Slugs(markdown).ShouldBe(
+        [
+            "resharper-offers-the-primary-constructor-apb0001-forbids",
+            "1-reference-three-packages",
+            "snake_case-and-kebab-case",
+        ]);
     }
 
     [Fact]
@@ -44,7 +46,7 @@ public sealed class MarkdownHeadingsTests
             ## After
             """;
 
-        Assert.Equal(["before", "after"], MarkdownHeadings.Slugs(markdown));
+        MarkdownHeadings.Slugs(markdown).ShouldBe(["before", "after"]);
     }
 
     [Fact]
@@ -59,7 +61,7 @@ public sealed class MarkdownHeadingsTests
             ## After
             """;
 
-        Assert.Equal(["after"], MarkdownHeadings.Slugs(markdown));
+        MarkdownHeadings.Slugs(markdown).ShouldBe(["after"]);
     }
 
     [Fact]
@@ -71,12 +73,10 @@ public sealed class MarkdownHeadingsTests
             ## Examples
             """;
 
-        Assert.Equal(["examples", "examples-1", "examples-2"], MarkdownHeadings.Slugs(markdown));
+        MarkdownHeadings.Slugs(markdown).ShouldBe(["examples", "examples-1", "examples-2"]);
     }
 
     [Fact]
     public void Closing_hashes_trailing_space_and_carriage_returns_are_not_part_of_the_slug() =>
-        Assert.Equal(
-            ["versioning", "links"],
-            MarkdownHeadings.Slugs("## Versioning ##\r\n## Links   \r\n"));
+        MarkdownHeadings.Slugs("## Versioning ##\r\n## Links   \r\n").ShouldBe(["versioning", "links"]);
 }

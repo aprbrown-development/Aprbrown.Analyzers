@@ -1,3 +1,4 @@
+using Shouldly;
 using Xunit;
 
 namespace Aprbrown.Analyzers.Tests;
@@ -21,7 +22,7 @@ public sealed class EditorConfigDriftTests
             .Where(entry => entry.Key.StartsWith("IDE", StringComparison.Ordinal))
             .ToList();
 
-        Assert.NotEmpty(restated);
+        restated.ShouldNotBeEmpty();
 
         var drifted = restated
             .Where(entry => !shipped.TryGetValue(entry.Key, out var severity)
@@ -30,8 +31,7 @@ public sealed class EditorConfigDriftTests
                 + (shipped.TryGetValue(entry.Key, out var severity) ? severity : "not set") + "'")
             .ToList();
 
-        Assert.True(
-            drifted.Count == 0,
+        drifted.ShouldBeEmpty(
             "The repository's .editorconfig restates severities that disagree with the shipped config: "
             + string.Join("; ", drifted)
             + ". Change the .editorconfig to match, or delete the line if the rule is no longer shipped.");

@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
+using Shouldly;
 using Xunit;
 
 namespace Aprbrown.Analyzers.Tests;
@@ -21,10 +22,10 @@ public sealed class InterfaceParameterNameDiagnosticTests
     {
         var (parameter, interfaceParameter, root) = Mismatch();
 
-        var contract = Assert.NotNull(InterfaceParameterNameDiagnostic.Read(Created(parameter, interfaceParameter), root));
+        var contract = InterfaceParameterNameDiagnostic.Read(Created(parameter, interfaceParameter), root).ShouldNotBeNull();
 
-        Assert.Same(parameter.DeclaringSyntaxReferences.Single().GetSyntax(CancellationToken.None), contract.Parameter);
-        Assert.Equal("alpha", contract.ExpectedName);
+        contract.Parameter.ShouldBeSameAs(parameter.DeclaringSyntaxReferences.Single().GetSyntax(CancellationToken.None));
+        contract.ExpectedName.ShouldBe("alpha");
     }
 
     [Fact]
@@ -37,7 +38,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
 
         var stripped = Recreated(created, properties: ImmutableDictionary<string, string?>.Empty);
 
-        Assert.Null(InterfaceParameterNameDiagnostic.Read(stripped, root));
+        InterfaceParameterNameDiagnostic.Read(stripped, root).ShouldBeNull();
     }
 
     [Fact]
@@ -51,7 +52,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
             created,
             properties: created.Properties.ToImmutableDictionary(property => property.Key, _ => (string?)string.Empty, StringComparer.Ordinal));
 
-        Assert.Null(InterfaceParameterNameDiagnostic.Read(blanked, root));
+        InterfaceParameterNameDiagnostic.Read(blanked, root).ShouldBeNull();
     }
 
     [Fact]
@@ -63,7 +64,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
 
         var foreign = Recreated(created, descriptor: Descriptors.CancellationTokenDefault);
 
-        Assert.Null(InterfaceParameterNameDiagnostic.Read(foreign, root));
+        InterfaceParameterNameDiagnostic.Read(foreign, root).ShouldBeNull();
     }
 
     [Fact]
@@ -75,7 +76,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
 
         var misplaced = Recreated(created, location: Location.Create(root.SyntaxTree, new TextSpan(0, "interface".Length)));
 
-        Assert.Null(InterfaceParameterNameDiagnostic.Read(misplaced, root));
+        InterfaceParameterNameDiagnostic.Read(misplaced, root).ShouldBeNull();
     }
 
     [Fact]
@@ -87,7 +88,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
         var (_, interfaceParameter, _) = Mismatch();
         var equals = interfaceParameter.Type.GetMembers(nameof(Equals)).OfType<IMethodSymbol>().First();
 
-        Assert.Null(InterfaceParameterNameDiagnostic.Create(equals.Parameters.Single(), interfaceParameter));
+        InterfaceParameterNameDiagnostic.Create(equals.Parameters.Single(), interfaceParameter).ShouldBeNull();
     }
 
     /// <summary>
@@ -114,7 +115,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
     private static Diagnostic Created(IParameterSymbol parameter, IParameterSymbol interfaceParameter)
     {
         var diagnostic = InterfaceParameterNameDiagnostic.Create(parameter, interfaceParameter);
-        Assert.NotNull(diagnostic);
+        diagnostic.ShouldNotBeNull();
         return diagnostic;
     }
 
@@ -143,7 +144,7 @@ public sealed class InterfaceParameterNameDiagnosticTests
 
     private static IParameterSymbol OnlyParameterOfM(INamedTypeSymbol? type)
     {
-        Assert.NotNull(type);
-        return Assert.IsAssignableFrom<IMethodSymbol>(type.GetMembers("M").Single()).Parameters.Single();
+        type.ShouldNotBeNull();
+        return type.GetMembers("M").Single().ShouldBeAssignableTo<IMethodSymbol>().Parameters.Single();
     }
 }

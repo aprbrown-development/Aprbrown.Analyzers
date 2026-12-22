@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
 using Microsoft.CodeAnalysis.Text;
-using Xunit;
+using Shouldly;
 
 namespace Aprbrown.Analyzers.Tests;
 
@@ -81,8 +81,8 @@ internal static class CSharpCodeFixVerifier<TAnalyzer, TCodeFix>
 
         if (expectedTitle is not null)
         {
-            Assert.NotEmpty(test.OfferedTitles);
-            Assert.All(test.OfferedTitles, title => Assert.Equal(expectedTitle, title));
+            test.OfferedTitles.ShouldNotBeEmpty();
+            test.OfferedTitles.ShouldAllBe(title => string.Equals(title, expectedTitle, StringComparison.Ordinal));
         }
     }
 
