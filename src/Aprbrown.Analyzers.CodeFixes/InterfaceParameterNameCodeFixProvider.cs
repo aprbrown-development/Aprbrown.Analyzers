@@ -28,8 +28,7 @@ namespace Aprbrown.Analyzers.CodeFixes;
 public sealed class InterfaceParameterNameCodeFixProvider : CodeFixProvider
 {
     /// <inheritdoc />
-    public override ImmutableArray<string> FixableDiagnosticIds { get; }
-        = ImmutableArray.Create(Descriptors.InterfaceParameterName.Id);
+    public override ImmutableArray<string> FixableDiagnosticIds { get; } = [Descriptors.InterfaceParameterName.Id];
 
     /// <summary>
     /// No batch fix-all support, deliberately. Every fix-all implementation available here

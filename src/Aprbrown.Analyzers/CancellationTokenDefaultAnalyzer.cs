@@ -54,8 +54,7 @@ public sealed class CancellationTokenDefaultAnalyzer : DiagnosticAnalyzer
     private const string CancellationTokenMetadataName = "System.Threading.CancellationToken";
 
     /// <inheritdoc />
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; }
-        = ImmutableArray.Create(Descriptors.CancellationTokenDefault);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptors.CancellationTokenDefault];
 
     /// <inheritdoc />
     public override void Initialize(AnalysisContext context)
@@ -68,8 +67,7 @@ public sealed class CancellationTokenDefaultAnalyzer : DiagnosticAnalyzer
             // Null when the type is missing from the compilation's references, and also when it is
             // ambiguous across several of them. Either way there is nothing this rule can compare
             // against, so it declines to register and the compilation sees no APB0002 at all.
-            if (compilationStart.Compilation.GetTypeByMetadataName(CancellationTokenMetadataName)
-                is not { } cancellationTokenType)
+            if (compilationStart.Compilation.GetTypeByMetadataName(CancellationTokenMetadataName) is not { } cancellationTokenType)
             {
                 return;
             }
@@ -112,8 +110,7 @@ public sealed class CancellationTokenDefaultAnalyzer : DiagnosticAnalyzer
                 continue;
             }
 
-            if (context.SemanticModel.GetDeclaredSymbol(parameter, context.CancellationToken)
-                is not { } parameterSymbol)
+            if (context.SemanticModel.GetDeclaredSymbol(parameter, context.CancellationToken) is not { } parameterSymbol)
             {
                 continue;
             }

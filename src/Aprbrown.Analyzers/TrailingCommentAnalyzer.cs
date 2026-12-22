@@ -19,12 +19,10 @@ namespace Aprbrown.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class TrailingCommentAnalyzer : DiagnosticAnalyzer
 {
-    private static readonly ImmutableArray<string> ToolDirectivePrefixes =
-        ImmutableArray.Create("NOSONAR", "ReSharper ", "lang=", "language=");
+    private static readonly ImmutableArray<string> ToolDirectivePrefixes = ["NOSONAR", "ReSharper ", "lang=", "language="];
 
     /// <inheritdoc />
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; }
-        = ImmutableArray.Create(Descriptors.TrailingComment);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptors.TrailingComment];
 
     /// <inheritdoc />
     public override void Initialize(AnalysisContext context)

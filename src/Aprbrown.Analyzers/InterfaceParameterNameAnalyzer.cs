@@ -26,8 +26,7 @@ namespace Aprbrown.Analyzers;
 public sealed class InterfaceParameterNameAnalyzer : DiagnosticAnalyzer
 {
     /// <inheritdoc />
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; }
-        = ImmutableArray.Create(Descriptors.InterfaceParameterName);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptors.InterfaceParameterName];
 
     /// <inheritdoc />
     public override void Initialize(AnalysisContext context)

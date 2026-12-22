@@ -21,8 +21,7 @@ namespace Aprbrown.Analyzers;
 public sealed class ExpressionBodyArrowAnalyzer : DiagnosticAnalyzer
 {
     /// <inheritdoc />
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; }
-        = ImmutableArray.Create(Descriptors.ExpressionBodyArrow);
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptors.ExpressionBodyArrow];
 
     /// <inheritdoc />
     public override void Initialize(AnalysisContext context)

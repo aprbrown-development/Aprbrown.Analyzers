@@ -16,8 +16,7 @@ namespace Aprbrown.Analyzers;
 public sealed class InterfaceParameterNameSuppressor : DiagnosticSuppressor
 {
     /// <inheritdoc />
-    public override ImmutableArray<SuppressionDescriptor> SupportedSuppressions { get; }
-        = ImmutableArray.Create(Descriptors.InterfaceParameterNameSuppression);
+    public override ImmutableArray<SuppressionDescriptor> SupportedSuppressions { get; } = [Descriptors.InterfaceParameterNameSuppression];
 
     /// <inheritdoc />
     public override void ReportSuppressions(SuppressionAnalysisContext context)
