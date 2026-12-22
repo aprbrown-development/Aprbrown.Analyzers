@@ -36,8 +36,8 @@
     The vendor analyzers a consumer receives through the package, referenced directly here at the
     versions Directory.Packages.props pins, since no project here consumes the package under build.
     src/Aprbrown.Analyzers sets VendorAnalyzersFromPackage: it consumes the published package, which
-    brings the vendor analyzers at that release's pins, and a direct reference at any other version
-    would fail its restore with NU1608.
+    brings the vendor analyzers at that release's versions, and a direct reference at any other
+    version of one that release pins exactly would fail its restore with NU1608.
   -->
   <ItemGroup Condition="'$(VendorAnalyzersFromPackage)' != 'true'">
     <PackageReference Include="Meziantou.Analyzer" PrivateAssets="all" />

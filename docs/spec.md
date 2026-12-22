@@ -35,8 +35,9 @@ README. Do not duplicate them here.
 `DiagnosticSuppressor`, `APBS0001`, that leaves interface implementations to `APB0003` (section 3.3,
 ADR-0005).
 
-The package depends on `Meziantou.Analyzer` and `StyleCop.Analyzers` at exact versions (ADR-0011,
-superseding ADR-0002 decision 1, under which it took no dependency on either).
+The package depends on `Meziantou.Analyzer` and `StyleCop.Analyzers` at minimum versions
+(ADR-0011 as amended by ADR-0014, superseding ADR-0002 decision 1, under which it took no
+dependency on either).
 
 ---
 
@@ -928,9 +929,9 @@ Only `EveIndustryTools` has config of its own, but the pattern is general:
 - **Reconcile by subtraction.** Delete every local entry the shipped config now sets identically.
   What remains is the repository's genuine deviation set, and it should be short enough to justify
   line by line.
-- **Its own `Meziantou.Analyzer` pin is deleted.** The package carries the vendor analyzers at exact
-  versions (ADR-0011), and a direct reference at any other version fails the restore with `NU1608`
-  or `NU1605`.
+- **Its own `Meziantou.Analyzer` pin is deleted.** The package carries the vendor analyzers
+  (ADR-0011), and a direct Meziantou reference below its minimum fails the restore with `NU1605`,
+  while one above it holds the repository at a version of its own (ADR-0014).
 - **Keep local anything path-scoped**, which cannot travel regardless.
 - **Adoption cost on naming is zero fleet-wide; on accessibility it is not** — private-field
   `_camelCase` and private-static `PascalCase` measured 0 across all six repositories. `IDE0040`

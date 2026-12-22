@@ -1,7 +1,7 @@
 <Project>
   <!--
-    A restore can leave a vendor analyzer out of the compilation without a warning: NuGet's resolver
-    drops an exact-pinned dependency when central transitive pinning sets a higher version.
+    A restore can leave a vendor analyzer out of the compilation without a warning, for example
+    when a reference excludes its analyzer assets.
   -->
   <Target Name="AprbrownAnalyzersRequireVendorAnalyzers" BeforeTargets="CoreCompile">
     <ItemGroup>
@@ -9,6 +9,6 @@
       <_AprbrownVendorAnalyzer Remove="@(Analyzer->'%(Filename)')" />
     </ItemGroup>
     <Error Condition="'@(_AprbrownVendorAnalyzer)' != ''"
-           Text="Aprbrown.Analyzers requires the vendor analyzer %(_AprbrownVendorAnalyzer.Identity), but its assembly is not among the compiler's analyzers, so its rules in the shipped config are unenforced. Remove any direct reference, central version or ExcludeAssets that keeps out the version Aprbrown.Analyzers depends on, then restore." />
+           Text="Aprbrown.Analyzers requires the vendor analyzer %(_AprbrownVendorAnalyzer.Identity), but its assembly is not among the compiler's analyzers, so its rules in the shipped config are unenforced. Remove any ExcludeAssets, or direct reference, that keeps it out, then restore." />
   </Target>
 </Project>

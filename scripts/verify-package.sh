@@ -22,7 +22,7 @@
 # StyleCop rules and the IDE, naming and style tier, all under the blanket — so the assertions
 # are:
 #   - the given .nupkg holds exactly the packed-file list;
-#   - its .nuspec depends on exactly Meziantou.Analyzer and StyleCop.Analyzers, each at an exact
+#   - its .nuspec depends on exactly Meziantou.Analyzer and StyleCop.Analyzers, each at a minimum
 #     version and with no asset excluded, so both reach a consumer's compiler;
 #   - both MSBuild property defaults (EnforceCodeStyleInBuild, TreatWarningsAsErrors) arrive —
 #     a silent failure otherwise;
@@ -147,24 +147,24 @@ if [ "$ACTUAL" != "$EXPECTED" ]; then
 fi
 info "package contents match the §4.2 allowlist"
 
-# --- Assertion: the vendor analyzers are exact, unexcluded dependencies ----------------------
+# --- Assertion: the vendor analyzers are unexcluded dependencies at minimum versions ---------
 # A consumer references this package alone, so these two dependencies are the only way the vendor
-# rules in the shipped config get an assembly to bind to. An exact range keeps the vendor version
-# the one this release names; an exclude attribute, which pack writes for any private asset, would
-# keep the analyzers out of the consumer's compiler while restore still succeeds.
+# rules in the shipped config get an assembly to bind to. A minimum version lets a consumer raise
+# it; an exclude attribute, which pack writes for any private asset, would keep the analyzers out of
+# the consumer's compiler while restore still succeeds.
 VENDOR_ANALYZERS=(Meziantou.Analyzer StyleCop.Analyzers)
 DEPENDENCIES="$(grep -oE '<dependency [^>]*>' "$NUSPEC" | LC_ALL=C sort || true)"
 DEPENDENCY_IDS="$(sed -nE 's/.* id="([^"]*)".*/\1/p' <<< "$DEPENDENCIES" | tr '\n' ' ')"
 [ "$DEPENDENCY_IDS" = "${VENDOR_ANALYZERS[*]} " ] \
   || fail "the package should depend on exactly Meziantou.Analyzer and StyleCop.Analyzers; found: ${DEPENDENCY_IDS:-none}"
 while IFS= read -r dependency; do
-  grep -qE ' version="\[[^],]+\]"' <<< "$dependency" \
-    || fail "a vendor dependency is not at an exact version: $dependency"
+  grep -qE ' version="[0-9][^],)]*"' <<< "$dependency" \
+    || fail "a vendor dependency is not at a minimum version: $dependency"
   if grep -q ' exclude="' <<< "$dependency"; then
     fail "a vendor dependency excludes assets from the consumer: $dependency"
   fi
 done <<< "$DEPENDENCIES"
-info "the package depends on both vendor analyzers at exact versions, excluding nothing"
+info "the package depends on both vendor analyzers at minimum versions, excluding nothing"
 
 # --- Assertion: the packed config is exactly the expected ruleset ----------------------------
 # Read out of the .nupkg, not out of src/: the source file is what was written, the packed one is
@@ -382,7 +382,7 @@ info "SA0001 stayed silent"
 
 # --- Assertion: the guard fails the build when a vendor analyzer is missing ------------------
 # A target hooked in after the SDK resolves the package's analyzers removes one vendor's assembly,
-# as NuGet's resolver does when central transitive pinning outbids the exact pin. The build must
+# as a reference that excludes its analyzer assets does. The build must
 # then fail on the guard's error, which names the vendor; failing on anything else proves nothing.
 DROP_TARGETS="$WORK/drop-vendor-analyzer.targets"
 cat > "$DROP_TARGETS" <<'EOF'

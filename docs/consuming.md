@@ -42,15 +42,18 @@ every project you have now and every one you add later.
 </Project>
 ```
 
-One reference. `Aprbrown.Analyzers` depends on `Meziantou.Analyzer` and `StyleCop.Analyzers` at exact
-versions, so they arrive with it, and upgrading this package is the one step at which a new vendor
-version reaches your build. The .NET SDK's `CA` and `IDE` analyzers need no reference at all; they
+One reference. `Aprbrown.Analyzers` depends on `Meziantou.Analyzer` and `StyleCop.Analyzers`, so they
+arrive with it, and unless you reference one yourself, upgrading this package is the one step at which
+a new vendor version reaches your build. The .NET SDK's `CA` and `IDE` analyzers need no reference at all; they
 arrive with the SDK.
 
-**Never reference a vendor analyzer directly.** A direct `Meziantou.Analyzer` or `StyleCop.Analyzers`
-reference at any other version fails the restore: above the package's version with `NU1608`, an error
-under `TreatWarningsAsErrors`, and below it with `NU1605`. If your repository already references
-either, delete the reference when you add this one.
+**You need no vendor analyzer reference of your own.** If your repository already references
+`Meziantou.Analyzer` or `StyleCop.Analyzers`, delete the reference when you add this one.
+
+Both are carried at minimum versions. Reference one directly, with `PrivateAssets="all"`, only to take a
+newer version before this package does. Rules the newer version adds stay off, but rules already on can
+catch more, and this package has not been tested against it. A reference below the minimum fails the
+restore with `NU1605`.
 
 `PrivateAssets="all"` stops the analyzers flowing on to *your* consumers. It does not cover the project
 that declares the reference, which is why the reference belongs in a repository-wide
@@ -221,12 +224,12 @@ assignments are guarded to apply only when you have not set the property yoursel
 `Nullable` and `ImplicitUsings` do **not** travel. Those are decisions about your project's shape, not
 about code style.
 
-**Two analyzer packages**, `Meziantou.Analyzer` and `StyleCop.Analyzers`, as dependencies at the
-exact versions this release was built against.
+**Two analyzer packages**, `Meziantou.Analyzer` and `StyleCop.Analyzers`, as dependencies: the
+versions this release was built against, or newer.
 
 **A build check** that fails the build if either vendor analyzer's assembly does not reach the
-compiler. NuGet can leave one out without a warning, for example when central transitive pinning
-sets a higher version, and the build would then pass while enforcing none of that vendor's rules.
+compiler. A restore can leave one out without a warning, for example through an `ExcludeAssets`, and the
+build would then pass while enforcing none of that vendor's rules.
 
 **A configuration file** naming every enabled rule. It is a *baseline*: your own `.editorconfig`
 outranks it, always. That is a documented guarantee of the compiler rather than an accident of file
@@ -463,9 +466,9 @@ A few things usually fall out:
 
 - **Blanket category switch-offs are redundant.** The shipped configuration already starts from
   everything-off, so lines disabling a whole analyzer family do nothing. Delete them.
-- **Delete your vendor analyzer references.** Never reference `Meziantou.Analyzer` or
-  `StyleCop.Analyzers` directly: the package carries both at exact versions, and a direct reference at
-  any other version fails the restore with `NU1608` or `NU1605`.
+- **Delete your vendor analyzer references.** The package carries `Meziantou.Analyzer` and
+  `StyleCop.Analyzers`. A leftover reference can fail the restore, or hold the vendor at a
+  version of its own; see [step 1](#1-reference-the-package).
 - **Delete `dotnet_diagnostic.SA0001.severity = none`.** The shipped configuration sets it.
 - **Keep anything path-scoped.** Those cannot travel in a package regardless.
 
@@ -480,11 +483,10 @@ A few things usually fall out:
 - **Check it is live.** Add a primary constructor to a class — `internal sealed class Probe(int n);` —
   and build. You should get `APB0001`. Delete it afterwards.
 - **`Aprbrown.Analyzers requires the vendor analyzer …`.** A vendor analyzer's assembly did not reach
-  the compiler. Look for a central `PackageVersion` of that vendor with
-  `CentralPackageTransitivePinningEnabled`, or an `ExcludeAssets` on the `Aprbrown.Analyzers`
-  reference, remove it, and restore.
-- **`NU1608` or `NU1605` naming `Meziantou.Analyzer` or `StyleCop.Analyzers`.** The repository
-  references a vendor analyzer directly. Delete the reference; see [step 1](#1-reference-the-package).
+  the compiler. Look for an `ExcludeAssets` on the `Aprbrown.Analyzers` reference or on a reference to
+  that vendor, remove it, and restore.
+- **`NU1605` naming `Meziantou.Analyzer` or `StyleCop.Analyzers`.** The repository references a vendor
+  analyzer directly, below the version the package needs. Delete the reference; see [step 1](#1-reference-the-package).
 - **The IDE flags something the build does not.** Expected for `IDE0003`, and only for that rule. See
   above.
 - **The IDE offers to *introduce* something the build rejects.** Seen with ReSharper installed, and
