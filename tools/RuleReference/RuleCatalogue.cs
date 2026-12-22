@@ -100,9 +100,9 @@ internal static partial class RuleCatalogue
     private static IEnumerable<T> Instances<T>(IEnumerable<Type> types)
         where T : class =>
         types
-            .Where(type => !type.IsAbstract && typeof(T).IsAssignableFrom(type) && type.GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, Type.EmptyTypes) is not null)
+            .Where(type => !type.IsAbstract && typeof(T).IsAssignableFrom(type) && type.GetConstructor(Type.EmptyTypes) is not null)
             .OrderBy(type => type.FullName, StringComparer.Ordinal)
-            .Select(type => (T)Activator.CreateInstance(type, nonPublic: true)!);
+            .Select(type => (T)Activator.CreateInstance(type)!);
 
     [GeneratedRegex("^https://github\\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/docs/", RegexOptions.None, matchTimeoutMilliseconds: 1000)]
     private static partial Regex GuideAtCommit();
