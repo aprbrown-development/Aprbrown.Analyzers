@@ -944,12 +944,16 @@ Indentation must match the configured style, which is spaces unless `indent_styl
 
 **Breaks the rule**
 
+<!-- editorconfig-checker-disable -->
+
 ```csharp
 public class Order
 {
 	public decimal Total { get; init; }
 }
 ```
+
+<!-- editorconfig-checker-enable -->
 
 **Fixed**
 
