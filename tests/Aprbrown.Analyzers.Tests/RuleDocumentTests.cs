@@ -92,6 +92,12 @@ public sealed class RuleDocumentTests
         enabled.WithEnabled(ShippedConfig.Severities(string.Empty)).Sections.Single().EnabledAt.ShouldBeNull();
     }
 
+    [Theory]
+    [InlineData("https://github.com/o/r/blob/0123456789abcdef0123456789abcdef01234567/docs/consuming.md#apb", "../consuming.md#apb")]
+    [InlineData("https://github.com/o/r/blob/main/docs/Rules/MA0001.md", "https://github.com/o/r/blob/main/docs/Rules/MA0001.md")]
+    public void A_help_link_never_names_the_commit_built(string helpLink, string expected) =>
+        RuleCatalogue.StableLink(helpLink).ShouldBe(expected);
+
     private static RuleDocument Written(Rule rule)
     {
         var document = RuleDocument.Parse(Empty).WithRules([rule], "Vendor 1.0");

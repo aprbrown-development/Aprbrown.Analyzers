@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.Diagnostics;
@@ -7,7 +8,7 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace Aprbrown.Analyzers.RuleReference;
 
 /// <summary>Reads rules out of the analyzer assemblies themselves.</summary>
-internal static class RuleCatalogue
+internal static partial class RuleCatalogue
 {
     /// <summary>Every C# rule the assemblies define, one entry per diagnostic ID.</summary>
     public static IReadOnlyList<Rule> Load(IEnumerable<AnalyzerAssembly> assemblies)
@@ -28,13 +29,19 @@ internal static class RuleCatalogue
         ];
     }
 
+    /// <summary>
+    /// Points a help link at this checkout's guide when it names the guide at the commit built, as
+    /// this package's own rules do: that address changes with every commit.
+    /// </summary>
+    public static string StableLink(string helpLink) => GuideAtCommit().Replace(helpLink, "../");
+
     private static Rule Describe(DiagnosticDescriptor descriptor, HashSet<string> fixable) =>
         new(
             descriptor.Id,
             descriptor.Title.ToString(CultureInfo.InvariantCulture).TrimEnd('.'),
             VendorDefault(descriptor),
             DotnetFormat.Fixes(descriptor.Id, fixable.Contains(descriptor.Id)),
-            descriptor.HelpLinkUri,
+            StableLink(descriptor.HelpLinkUri),
             ReportedByBuild: !EditorOnlyRules.Contains(descriptor.Id));
 
     private static string VendorDefault(DiagnosticDescriptor descriptor)
@@ -96,4 +103,7 @@ internal static class RuleCatalogue
             .Where(type => !type.IsAbstract && typeof(T).IsAssignableFrom(type) && type.GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, Type.EmptyTypes) is not null)
             .OrderBy(type => type.FullName, StringComparer.Ordinal)
             .Select(type => (T)Activator.CreateInstance(type, nonPublic: true)!);
+
+    [GeneratedRegex("^https://github\\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/docs/", RegexOptions.None, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex GuideAtCommit();
 }

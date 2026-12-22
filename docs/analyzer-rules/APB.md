@@ -27,7 +27,7 @@ The rules this package defines itself. [`docs/consuming.md`](../consuming.md#the
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`
-- [Vendor documentation](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/cc1059d69e0fef489fe123ee298461e92e1737d7/docs/consuming.md#the-custom-rules)
+- [Vendor documentation](../consuming.md#the-custom-rules)
 
 A primary constructor on a class or struct spreads the type's dependencies through its body as mutable captured parameters. An explicit constructor assigning readonly fields keeps them in one place. Records are exempt.
 
@@ -59,7 +59,7 @@ public class OrderService
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`
-- [Vendor documentation](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/cc1059d69e0fef489fe123ee298461e92e1737d7/docs/consuming.md#the-custom-rules)
+- [Vendor documentation](../consuming.md#the-custom-rules)
 
 A defaulted token lets a caller drop cancellation without noticing. Overrides and implementations that repeat an inherited default are exempt.
 
@@ -89,7 +89,7 @@ public class OrderStore
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`
-- [Vendor documentation](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/cc1059d69e0fef489fe123ee298461e92e1737d7/docs/consuming.md#the-custom-rules)
+- [Vendor documentation](../consuming.md#the-custom-rules)
 
 An implementation whose parameter is named differently from the interface's breaks named arguments and misleads readers. Checked against every interface the method implements.
 
@@ -131,7 +131,7 @@ public class Panel : IResizable
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
-- [Vendor documentation](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/cc1059d69e0fef489fe123ee298461e92e1737d7/docs/consuming.md#the-custom-rules)
+- [Vendor documentation](../consuming.md#the-custom-rules)
 
 When an expression body wraps, the `=>` ends the declaration line rather than starting the next one. Lambdas and switch-expression arms are not covered.
 
@@ -161,7 +161,7 @@ public class Order
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
-- [Vendor documentation](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/cc1059d69e0fef489fe123ee298461e92e1737d7/docs/consuming.md#the-custom-rules)
+- [Vendor documentation](../consuming.md#the-custom-rules)
 
 A comment sits on its own line above the code it describes, never trailing it. Block comments, documentation, directive lines and tool directives are exempt.
 
@@ -190,7 +190,7 @@ public class Retry
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`
-- [Vendor documentation](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/cc1059d69e0fef489fe123ee298461e92e1737d7/docs/consuming.md#the-custom-rules)
+- [Vendor documentation](../consuming.md#the-custom-rules)
 
 A conditional expression inside another's condition or branches is hard to follow. Use a switch expression or an `if` statement.
 
