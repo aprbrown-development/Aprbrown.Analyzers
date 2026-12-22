@@ -140,12 +140,12 @@ re-enabling by category is forbidden.
 **Do not set `AnalysisMode` or `AnalysisLevel` anywhere.** They cannot reach past the blanket at any
 value (ADR-0002 decision 4). Setting them would document an intent the build does not honour.
 
-**Step 3 — StyleCop: four ordering rules, and `SA1107` (Unreleased).**
+**Step 3 — StyleCop: four ordering rules, and `SA1107` (4.0.0).**
 
 `SA1201`, `SA1202`, `SA1203`, `SA1204` — member ordering by kind, then access, then const, then
 static. The one mainstream analyzer shipping ordering rules; this is not a StyleCop adoption.
 
-`SA1107` (one statement per line) was added (Unreleased) as a house convention rather than from this
+`SA1107` (one statement per line) was added in 4.0.0 as a house convention rather than from this
 derivation, bringing the tier to five. It passes the universality test: its rationale is the same in
 every kind of project.
 
@@ -158,7 +158,7 @@ Every one of these **must be enumerated by ID**. Verified in #4: under the blank
 whose `dotnet_diagnostic` severity is not set explicitly is *silently unenforced* — it neither fires
 nor warns that it is inactive.
 
-- `IDE1006`, `IDE0003`. `IDE0009` shipped beside them until it was removed (Unreleased): under the
+- `IDE1006`, `IDE0003`. `IDE0009` shipped beside them until it was removed in 4.0.0: under the
   options below it can never report.
 - `CA1725` with `dotnet_code_quality.CA1725.api_surface = all`, so an override keeps its base
   declaration's parameter names at every accessibility. Not an SDK default, so it belongs to this
@@ -171,7 +171,7 @@ nor warns that it is inactive.
 - `dotnet_style_qualification_for_field` / `_property` / `_method` / `_event` = `false`.
 - `IDE0011` with `csharp_prefer_braces = true`, so a control-flow body without braces is reported even
   on one line, which `when_multiline` allows. `dotnet format style` fixes it, which is why it is on
-  and StyleCop's `SA1503`, the same check, is not. Added (Unreleased), taking this tier to 16
+  and StyleCop's `SA1503`, the same check, is not. Added in 4.0.0, taking this tier to 16
   rules and the shipped config to 217.
 - Seven `csharp_style_expression_bodied_*` entries, their IDs at **`warning`**. They first shipped
   at `suggestion` as non-gating nudges; #67 raised them, because a suggestion never reaches a build
@@ -183,7 +183,7 @@ nor warns that it is inactive.
 > behaviour is correct today for a different reason than the comment gives. Do not carry the comment
 > across, and do not preserve declaration order as if it mattered.
 
-**Rules chosen by the owner (Unreleased).** 177 rules picked one by one from
+**Rules chosen by the owner (4.0.0).** 177 rules picked one by one from
 [`docs/analyzer-rules/`](analyzer-rules/README.md), all at `warning`: 30 StyleCop (`SA1000`–`SA1028`,
 `SA1100`), 59 `CA` and 88 `IDE`. With `IDE0009` gone, they take the shipped config to 393 rules.
 
@@ -1096,8 +1096,8 @@ Recorded so a reader of the map's history is not misled.
     false`, in the same compilation where `IDE1006` and `IDE0040` both fired: `IDE0003` silent.
     `IDE0009`, the add-qualification half driven by the same options, *does* fire in a build — but
     only when the options say `true`, which the house ruleset never does, so it is enumerated and
-    unreachable in practice too. It was removed for that reason (Unreleased).
-    Both stay in the shipped config. In an editor the pair works, which is where a developer meets
+    unreachable in practice too. It was removed for that reason in 4.0.0.
+    `IDE0003` stays in the shipped config. In an editor it works, which is where a developer meets
     a `this.` they did not mean to write, and the alternative is dropping a house convention over a
     tooling gap. What changes is the claim: "no `this.` qualification" is enforced by the IDE, not
     by the build, and `docs/consuming.md` says so. The smoke test pins the silence with `IDE1006`

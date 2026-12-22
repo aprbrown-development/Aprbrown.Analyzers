@@ -37,16 +37,16 @@ number, from the highest bump any of them demands, and renames the heading to it
 The entry for a vendor analyzer version change links that vendor's release notes, since the
 detection changes it brings are the vendor's to describe.
 
-## Unreleased
+## 4.0.0
 
 The analyzers are now built against Roslyn 5.9 instead of 5.0, so the minimum toolchain rises to
-**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**. 179 rules also join the ruleset: StyleCop's
-`SA1107`, which reports two statements on one line, `IDE0011`, which requires braces around
-control-flow bodies, and 177 more StyleCop spacing, `CA` and `IDE` style rules. Expect a build that was
-green on `3.0.0` to fail. `IDE0009` leaves, since it could never report. The ruleset is now 393 rules,
-388 of them warnings and five errors.
-`Meziantou.Analyzer` moves to `3.0.359`, and both vendor analyzers are now carried at minimum versions
-rather than exact ones.
+**.NET SDK 10.0.400** or **Visual Studio 2026 18.9**, which is what makes this a major version. 179
+rules also join the ruleset: StyleCop's `SA1107`, which reports two statements on one line,
+`IDE0011`, which requires braces around control-flow bodies, and 177 more StyleCop spacing, `CA` and
+`IDE` style rules. Expect a build that was green on `3.0.0` to fail. `IDE0009` leaves, since it could
+never report. The ruleset is now 393 rules, 388 of them warnings and five errors.
+`Meziantou.Analyzer` moves to `3.0.359`, and both vendor analyzers are now carried at minimum
+versions rather than exact ones.
 
 ### Fails a green build — by design
 
@@ -91,31 +91,39 @@ rather than exact ones.
   [the rules](docs/consuming.md#the-rules).
 - **`Meziantou.Analyzer` moves from `3.0.354` to `3.0.359`.** No rule this package enables is known to
   catch more: the one detection change is to `MA0036`, which stays off. The `MA0061` code fix now also
-  corrects neighbouring parameters where fixing one alone would not compile. See the
+  corrects neighbouring parameters where fixing one alone would not compile. A direct reference of your
+  own at `3.0.354`, which `3.0.0` accepted, now fails the restore with `NU1605`: delete it. See the
   [release notes](https://github.com/meziantou/Meziantou.Analyzer/releases) for `3.0.355` to
   `3.0.359`.
 
 ### Fails a green build — silently
 
-_Nothing. No existing rule catches more than it did in `3.0.0`._
+_Nothing. No `APB` rule reports anything it did not report on `3.0.0`. The vendor analyzer's own
+changes are listed above._
+
+### Voids config you own
+
+- **`IDE0009` (add `this.`) is no longer on, so a `dotnet_style_qualification_for_*` option you set to
+  `true` stops reporting**, without a message. The package sets all four to `false`, under which the
+  rule can never report. If you set one to `true`, add `dotnet_diagnostic.IDE0009.severity = warning`
+  beside it to keep it reporting; otherwise nothing changes for you.
 
 ### Cannot fail a green build
 
 - **`Meziantou.Analyzer` and `StyleCop.Analyzers` are now carried at minimum versions, not exact
   ones.** A repository may reference a newer version of either directly without failing the restore.
-  With no reference of your own, you still get the versions this package names. See
+  With no reference of your own, you still get the versions this package names. The build error for a
+  missing vendor analyzer now points at `ExcludeAssets`, the likeliest cause left. See
   [Reference the package](docs/consuming.md#1-reference-the-package).
-- **`IDE0009` (add `this.`) is no longer on.** It reports only where a
-  `dotnet_style_qualification_for_*` option is `true`, and the package sets all four to `false`. If you
-  set one to `true` yourself, add `dotnet_diagnostic.IDE0009.severity = warning` to keep it reporting.
-- **The package is now tested on the .NET 11 SDK** as well as on .NET SDK 10.0.4xx. The `CA` rules
-  the .NET 11 SDK adds stay off, like any rule the ruleset does not name.
 - **The install guide names the new minimum toolchain** in its
-  [requirements](docs/consuming.md#requirements).
-- **The install guide documents `SA1107`**, the forms it does not report and how to fix a whole
-  repository, and its tier table and totals count it.
-- **The install guide documents `IDE0011`** under [the rules](docs/consuming.md#the-rules), and its
-  tier table and totals count it.
+  [requirements](docs/consuming.md#requirements), and says the .NET 11 SDK works too: the package is
+  now tested on it as well as on .NET SDK 10.0.4xx. The `CA` rules the .NET 11 SDK adds stay off, like
+  any rule the ruleset does not name.
+- **The install guide documents the 179 new rules**: the ones that need more than their name under
+  [the rules](docs/consuming.md#the-rules), and the `dotnet format` runs that fix most of them under
+  [Build, and fix what it reports](docs/consuming.md#3-build-and-fix-what-it-reports). Its tier table
+  and totals count them, and it links a new [reference](docs/analyzer-rules/README.md) with an example
+  of every rule.
 
 ## 3.0.0
 
