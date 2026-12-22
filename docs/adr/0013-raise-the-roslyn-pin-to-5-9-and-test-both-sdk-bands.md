@@ -6,6 +6,15 @@
 - **Supersedes:** [ADR-0007](0007-pin-roslyn-to-5-0-and-treat-a-raised-floor-as-major.md)'s
   `5.0.0` pin and its two reasons for moving the pin; a raised toolchain floor stays a major bump
 
+## Amendments
+
+1. **`Microsoft.CodeAnalysis.Analyzers` joins the pin and Dependabot's ignore list** (2026-12-22,
+   decision 1 and the consequence about the ignore list). It is pinned to `[5.9.0]` with
+   `Microsoft.CodeAnalysis.CSharp` and `.Workspaces`, and all three move together. Dependabot had
+   raised `Microsoft.CodeAnalysis.CSharp` alongside it although that package was ignored
+   ([#126](https://github.com/aprbrown-development/Aprbrown.Analyzers/pull/126)), so it is now
+   ignored too. The text below is left as first written.
+
 ## Context
 
 ADR-0007 pinned Roslyn to `5.0.0` so that every .NET 10 SDK could load the analyzers, and allowed the

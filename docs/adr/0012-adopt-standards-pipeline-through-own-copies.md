@@ -18,6 +18,10 @@
 2. **Standards guards two jobs against Dependabot, not one** (2026-12-22, decision 5). Its starter
    workflow skips Dependabot's pull requests in the PR project's cleanup as well as in the Sonar job.
    The decision to skip fork and Dependabot pull requests here stands.
+3. **Dependabot also ignores `Microsoft.CodeAnalysis.Analyzers`** (2026-12-22, decision 6). It is
+   pinned to the same exact version as the other two Roslyn packages and moves with them
+   ([ADR-0013](0013-raise-the-roslyn-pin-to-5-9-and-test-both-sdk-bands.md)), so an update to it
+   alone is never wanted. The rest of decision 6 stands.
 
 ## Context
 

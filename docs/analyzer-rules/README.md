@@ -16,7 +16,7 @@ the ones already on.
 | [`ASPNET.md`](ASPNET.md) | 48 | 0 | 0 | 48 | 4 |
 | [`SYSLIB.md`](SYSLIB.md) | 13 | 0 | 0 | 13 | 5 |
 | [`xUnit.md`](xUnit.md) | 115 | 0 | 0 | 115 | 57 |
-| [`EF.md`](EF.md) | 3 | 0 | 0 | 3 | 1 |
+| [`EF.md`](EF.md) | 4 | 0 | 0 | 4 | 2 |
 <!-- overview:end -->
 
 A rule marked ✅ **Enabled** is on in the shipped config at `warning` or `error`. To enable another,
