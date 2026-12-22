@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Keeps docs/analyzer-rules in step with the analyzers; run it through scripts/rule-reference.
+
+    The Web SDK is here for its analyzers alone: with it, this project's own compilation is handed
+    every analyzer assembly a consumer's could be, and WriteAnalyzerManifest records which those are.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Aprbrown.Analyzers.RuleReference</RootNamespace>
+    <AssemblyName>Aprbrown.Analyzers.RuleReference</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Deprecated by the SDK, which warns with ASPDEPR007, but still delivered to whoever asks. -->
+    <IncludeOpenAPIAnalyzers>true</IncludeOpenAPIAnalyzers>
+    <NoWarn>$(NoWarn);ASPDEPR007</NoWarn>
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The SDK's IDE code fixes need a copy beside them, and the SDK keeps its own out of reach. -->
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="xunit.analyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Aprbrown.Analyzers\Aprbrown.Analyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\Aprbrown.Analyzers.CodeFixes\Aprbrown.Analyzers.CodeFixes.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Aprbrown.Analyzers.Tests" />
+  </ItemGroup>
+
+  <Target Name="WriteAnalyzerManifest" AfterTargets="CopyFilesToOutputDirectory">
+    <WriteLinesToFile File="$(OutDir)analyzers.txt" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="$(NETCoreSdkVersion);@(Analyzer->'%(FullPath)|%(NuGetPackageId)|%(NuGetPackageVersion)')" />
+  </Target>
+
+</Project>
