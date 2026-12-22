@@ -15,6 +15,9 @@
    with the options Standards uses, in place of Visual Studio XML, from which SonarQube imported
    line coverage but no branch coverage. The rest of decision 2 stands: the job still runs on the
    `homelab-public` runner. The text below is left as first written.
+2. **Standards guards two jobs against Dependabot, not one** (2026-12-22, decision 5). Its starter
+   workflow skips Dependabot's pull requests in the PR project's cleanup as well as in the Sonar job.
+   The decision to skip fork and Dependabot pull requests here stands.
 
 ## Context
 
