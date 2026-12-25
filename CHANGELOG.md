@@ -37,12 +37,14 @@ number, from the highest bump any of them demands, and renames the heading to it
 The entry for a vendor analyzer version change links that vendor's release notes, since the
 detection changes it brings are the vendor's to describe.
 
-## Unreleased
+## 5.0.0
 
-29 rules join the ruleset, each matching a pattern SonarQube reports, so expect a build that was green on
-`4.0.0` to fail where it breaks one. `MA0016`, which asked public signatures for a collection abstraction
-instead of `List<T>` or `Dictionary<TKey, TValue>`, leaves. The ruleset is now 421 rules, 416 of them
-warnings and five errors.
+`MA0016`, which asked public signatures for a collection abstraction instead of `List<T>` or
+`Dictionary<TKey, TValue>`, leaves the ruleset, which is what makes this a major version: a severity or
+suppression you wrote for it may now do nothing. 29 rules also join, each matching a pattern SonarQube
+reports, so a build that was green on `4.0.0` fails where it breaks one. The ruleset is now 421 rules,
+416 of them warnings and five errors. The minimum toolchain and the vendor analyzer versions are
+unchanged.
 
 ### Fails a green build — by design
 
@@ -53,12 +55,14 @@ warnings and five errors.
   - `IDE`: `IDE0047` and `IDE0220`;
   - StyleCop: `SA1120` and `SA1300`.
 
-  Across the five repositories measured, only `IDE0047` (22 hits, with a code fix) and `MA0243` (6)
-  reported anything. See [the rules](docs/consuming.md#the-rules).
+  Across the five repositories measured, only `IDE0047` (22 hits) and `MA0243` (6) reported anything, and
+  both have a code fix. `CA5350` and `CA5351` report every use of SHA-1, MD5, DES and Triple DES: where a
+  protocol or file format requires one, suppress the rule at that call, with the reason. See
+  [the rules](docs/consuming.md#the-rules).
 
 ### Fails a green build — silently
 
-_Nothing. No rule reports anything it did not report on `4.0.0`._
+_Nothing. No rule that was already on reports anything it did not report on `4.0.0`._
 
 ### Voids config you own
 

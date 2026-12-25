@@ -37,7 +37,7 @@ every project you have now and every one you add later.
 ```xml
 <Project>
   <ItemGroup>
-    <PackageReference Include="Aprbrown.Analyzers" Version="4.0.0" PrivateAssets="all" />
+    <PackageReference Include="Aprbrown.Analyzers" Version="5.0.0" PrivateAssets="all" />
   </ItemGroup>
 </Project>
 ```

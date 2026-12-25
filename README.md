@@ -18,7 +18,7 @@ nuget.org page. In short: reference the package from your `Directory.Build.props
 `.editorconfig` entries that a package cannot carry for you.
 
 ```xml
-<PackageReference Include="Aprbrown.Analyzers" Version="4.0.0" PrivateAssets="all" />
+<PackageReference Include="Aprbrown.Analyzers" Version="5.0.0" PrivateAssets="all" />
 ```
 
 The package carries `Meziantou.Analyzer` and `StyleCop.Analyzers`, so a repository needs no reference to
