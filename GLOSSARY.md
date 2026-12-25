@@ -2,7 +2,7 @@
 
 A Roslyn analyzer package that carries one .NET coding standard to every repository in a small
 personal fleet. The package ships six custom analyzers and — more importantly — the configuration
-that decides which of the 393 rules from several analyzer vendors are switched on.
+that decides which of the 392 rules from several analyzer vendors are switched on.
 
 ## Language
 
@@ -78,7 +78,8 @@ _Avoid_: bug fix, improvement
 **Sonar verdict**:
 The decision recorded for a SonarQube rule that fires in the fleet: *covered*, when a rule in the
 house ruleset enforces it in the build; *signal*, when the house ruleset agrees with it but leaves
-it to SonarQube; or *rejected*, when it fails the universality test and SonarQube stops reporting it.
+it to SonarQube; or *rejected*, when it fails the universality test, so its SonarQube issues are
+expected.
 _Avoid_: triage outcome, Sonar status, mapping
 
 **Detection gap**:

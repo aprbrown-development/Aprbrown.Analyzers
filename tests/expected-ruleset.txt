@@ -31,12 +31,13 @@ dotnet_diagnostic.APB0004.severity = warning
 dotnet_diagnostic.APB0005.severity = warning
 dotnet_diagnostic.APB0006.severity = warning
 
-# --- Meziantou: 106 rules -----------------------------------------------------------------------
-# Every rule enabled by default at a build-gating severity, minus MA0004, plus MA0032. MA0220, MA0240
-# and MA0241 meet that criterion only from 3.0.305 onwards.
+# --- Meziantou: 105 rules -----------------------------------------------------------------------
+# Every rule enabled by default at a build-gating severity, minus MA0004 and MA0016, plus MA0032.
+# MA0220, MA0240 and MA0241 meet that criterion only from 3.0.305 onwards.
 #
 # MA0004 (ConfigureAwait) is deliberately absent. It is the sole universality-test exclusion: its
-# rationale is false for a library such as EveEsiClient.
+# rationale is false for a library such as EveEsiClient. MA0016 (collection abstractions in public
+# signatures) is absent by the owner's choice.
 
 dotnet_diagnostic.MA0002.severity = warning
 dotnet_diagnostic.MA0005.severity = warning
@@ -49,7 +50,6 @@ dotnet_diagnostic.MA0012.severity = warning
 dotnet_diagnostic.MA0013.severity = warning
 dotnet_diagnostic.MA0014.severity = warning
 dotnet_diagnostic.MA0015.severity = warning
-dotnet_diagnostic.MA0016.severity = warning
 dotnet_diagnostic.MA0017.severity = warning
 dotnet_diagnostic.MA0019.severity = warning
 dotnet_diagnostic.MA0021.severity = warning

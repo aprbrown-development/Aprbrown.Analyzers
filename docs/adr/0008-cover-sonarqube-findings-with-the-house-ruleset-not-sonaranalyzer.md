@@ -5,6 +5,13 @@
 - **Builds on:** [ADR-0002](0002-sealed-allowlist-ruleset-architecture.md),
   [ADR-0006](0006-sonarqube-analysis-from-a-contained-repo-scoped-homelab-runner.md)
 
+## Amendments
+
+1. **There is no "House ruleset" quality profile** (decision 3). The server has none, and the owner
+   chose on 2026-12-25 not to add it. The fleet is analysed with "Sonar way comprehensive", so SonarQube keeps
+   reporting rejected rules. A verdict records what the house ruleset does about a rule, not what
+   SonarQube shows. Decision 3 and the consequences are corrected in place below.
+
 ## Context
 
 Most of the fleet now publishes SonarQube analyses, and SonarQube reports issues on code that every
@@ -41,9 +48,9 @@ the fleet pins.
    test: *covered* by a house rule (an existing equivalent switched on, or a new `APB` rule),
    *signal* (agreed with, left to SonarQube), or *rejected*. The verdicts are kept in
    [`spec.md` section 2.5](../spec.md#25-sonarqube-verdicts).
-3. **A homelab "House ruleset" quality profile** extends Sonar way comprehensive and deactivates the
-   rejected rules only. Covered rules stay active: a finding under one is a detection gap in its
-   covering rule, not a duplicate, because the build already fails wherever that rule fires.
+3. **SonarQube keeps its own quality profile**, "Sonar way comprehensive", and no verdict changes it.
+   Covered rules stay active: a finding under one is a detection gap in its covering rule, not a
+   duplicate, because the build already fails wherever that rule fires.
 4. **A newly firing Sonar rule is triaged** to a verdict when it appears, found by comparing the
    rules SonarQube reports against the verdict table.
 
@@ -66,8 +73,7 @@ Info and Hidden vendor rules stay off governs what a sweep admits, not a rule na
 
 ## Consequences
 
-- SonarQube keeps reporting signal rules on green builds; those issues are expected, not gaps.
-- The quality profile is homelab state, kept as a backup in the `Containers` repository, because
-  consumers outside the homelab have no SonarQube.
+- SonarQube keeps reporting signal and rejected rules on green builds; those issues are expected, not
+  gaps.
 - Switching a new equivalent on is a minor release under ADR-0004 and can fail a consumer's green
   build; `CA1849` alone accounts for about 54 fixes across the fleet.

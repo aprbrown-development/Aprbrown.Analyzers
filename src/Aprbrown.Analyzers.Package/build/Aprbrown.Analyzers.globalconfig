@@ -7,7 +7,7 @@
 #
 # The house ruleset is complete: APB0001-APB0006, the Meziantou tier, the SDK CA tier, the
 # StyleCop tier and the IDE, naming and style tier are all enumerated below, along with the
-# performance tier — 393 rules under the blanket. Everything else is off, including rules that do
+# performance tier — 392 rules under the blanket. Everything else is off, including rules that do
 # not exist yet, and adding one from here is a deliberate act: a rule added or a severity raised is
 # a minor version bump.
 #
@@ -48,18 +48,20 @@ dotnet_diagnostic.APB0006.severity = warning
 # below at the severity its vendor assigns, read rather than assumed. The remaining 70 enabled
 # rules default to Info or Hidden, do not gate a build, and are not part of the house ruleset.
 #
-# Two deliberate departures from that sweep, and only two:
+# Three deliberate departures from that sweep, and only three:
 #   - MA0004 (ConfigureAwait) is omitted. The sole universality-test exclusion: its rationale is
 #     false for a class library. An all-web repository may re-enable it in its own .editorconfig.
 #   - MA0032 is added at warning although the vendor defaults it to off. It is the call-site half
 #     of the cancellation rule, standing opposite APB0002's declaration half, and it stands alone:
 #     MA0040 and CA2016 are enabled by default but at Info, so they do not gate a build and
-#     neither tier's sweep carries them. Adding either would be a third departure from the sweep.
-# 103 default-on, minus one, plus one — 103 rules.
+#     neither tier's sweep carries them. Adding either would be a further departure from the sweep.
+#   - MA0016 (collection abstractions in public signatures) is omitted by the owner's choice: a
+#     signature may name List<T> or Dictionary<TKey, TValue> directly.
+# 103 default-on, minus two, plus one — 102 rules.
 #
 # MA0220, MA0240 and MA0241, at the end of the list, are silent until a repository writes a regex
 # option for MA0003, MA0048 or MA0104, or a BannedSyntaxes.txt, and then report only its own bans
-# or the typos that would quietly void its configuration — 106 rules.
+# or the typos that would quietly void its configuration — 105 rules.
 #
 # Re-running the derivation against a newer Meziantou.Analyzer would silently admit whatever
 # rules that version added, which is precisely what the seal exists to prevent. Do not regenerate
@@ -99,8 +101,6 @@ dotnet_diagnostic.MA0013.severity = warning
 dotnet_diagnostic.MA0014.severity = warning
 # MA0015 — Specify the parameter name in ArgumentException
 dotnet_diagnostic.MA0015.severity = warning
-# MA0016 — Prefer using collection abstraction instead of implementation
-dotnet_diagnostic.MA0016.severity = warning
 # MA0017 — Abstract types should not have public or internal constructors
 dotnet_diagnostic.MA0017.severity = warning
 # MA0019 — Use EventArgs.Empty

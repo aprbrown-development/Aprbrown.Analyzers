@@ -11,7 +11,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 [About these documents](README.md)
 
 <!-- index:start -->
-129 of 245 rules are enabled.
+128 of 245 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0013](#ma0013-types-should-not-extend-systemapplicationexception) | Types should not extend System.ApplicationException | ✅ `warning` |  | `warning` |
 | [MA0014](#ma0014-do-not-raise-systemapplicationexception-type) | Do not raise System.ApplicationException type | ✅ `warning` |  | `warning` |
 | [MA0015](#ma0015-specify-the-parameter-name-in-argumentexception) | Specify the parameter name in ArgumentException | ✅ `warning` |  | `warning` |
-| [MA0016](#ma0016-prefer-using-collection-abstraction-instead-of-implementation) | Prefer using collection abstraction instead of implementation | ✅ `warning` |  | `warning` |
+| [MA0016](#ma0016-prefer-using-collection-abstraction-instead-of-implementation) | Prefer using collection abstraction instead of implementation |  |  | `warning` |
 | [MA0017](#ma0017-abstract-types-should-not-have-public-or-internal-constructors) | Abstract types should not have public or internal constructors | ✅ `warning` | yes | `warning` |
 | [MA0018](#ma0018-do-not-declare-static-members-on-generic-types-deprecated-use-ca1000-instead) | Do not declare static members on generic types (deprecated; use CA1000 instead) |  |  | `suggestion` |
 | [MA0019](#ma0019-use-eventargsempty) | Use EventArgs.Empty | ✅ `warning` | yes | `warning` |
@@ -719,8 +719,6 @@ public class Order
 ```
 
 ## MA0016: Prefer using collection abstraction instead of implementation
-
-✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `warning`

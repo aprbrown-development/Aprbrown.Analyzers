@@ -104,7 +104,7 @@ Derive against these pinned versions:
 Record each rule at **the severity the vendor assigns it**; read that value during generation rather
 than assuming `warning`. Then apply the steps below.
 
-**Step 1 — Meziantou: all 103 default-on rules, minus one, plus one.**
+**Step 1 — Meziantou: all 103 default-on rules, minus two, plus one.**
 
 Take every `Meziantou.Analyzer` rule with `isEnabledByDefault = true` — 103 rules, of which 100
 default to `Warning` and `MA0037`, `MA0039`, `MA0049` default to `Error`. Then:
@@ -114,6 +114,9 @@ default to `Warning` and `MA0037`, `MA0039`, `MA0049` default to `Error`. Then:
 - **Add `MA0032`** at `warning`. It is default-*off*, so a default-on sweep misses it; the house wants
   the call-site half of the cancellation rule, completing the trio `CA2016` + `MA0040` + `MA0032`
   alongside `APB0002`'s declaration half.
+- **Omit `MA0016`** (collection abstractions in public signatures) (Unreleased). The owner's choice, not
+  a universality-test exclusion: a public signature may name `List<T>` or `Dictionary<TKey, TValue>`.
+  This takes the shipped config from 393 rules to 392.
 
 Rules that are framework-specific but **inert** elsewhere ship on — `MA0115`–`MA0119`, `MA0123`,
 `MA0124`–`MA0126`, `MA0139`, `MA0153` (Blazor, `Microsoft.Extensions.Logging`, Serilog). They are
@@ -226,8 +229,9 @@ day one.
 
 Every SonarQube C# rule that has fired in the fleet carries a Sonar verdict
 ([ADR-0008](adr/0008-cover-sonarqube-findings-with-the-house-ruleset-not-sonaranalyzer.md)). A
-*covered* rule names the house rule that enforces it in the build; a *rejected* rule is deactivated
-in the homelab "House ruleset" quality profile; a *signal* rule stays active there and nowhere else.
+*covered* rule names the house rule that enforces it in the build; a *signal* rule
+is agreed with but left to SonarQube; a *rejected* rule is not enforced, and its SonarQube issues are
+expected.
 A rule that fires without a row here is untriaged, and gets one.
 
 | Sonar rule | Verdict | Covering rule or reason |
