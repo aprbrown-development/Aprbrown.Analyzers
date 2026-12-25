@@ -114,7 +114,7 @@ default to `Warning` and `MA0037`, `MA0039`, `MA0049` default to `Error`. Then:
 - **Add `MA0032`** at `warning`. It is default-*off*, so a default-on sweep misses it; the house wants
   the call-site half of the cancellation rule, completing the trio `CA2016` + `MA0040` + `MA0032`
   alongside `APB0002`'s declaration half.
-- **Omit `MA0016`** (collection abstractions in public signatures) (Unreleased). The owner's choice, not
+- **Omit `MA0016`** (collection abstractions in public signatures), since 5.0.0. The owner's choice, not
   a universality-test exclusion: a public signature may name `List<T>` or `Dictionary<TKey, TValue>`.
   This takes the shipped config from 393 rules to 392.
 
@@ -201,7 +201,7 @@ nor warns that it is inactive.
 - `EnableGenerateDocumentationFile` ships at `none`. The SDK reports it, with no location, in every
   project that enables `IDE0005` without generating a documentation file, which would fail the build.
 
-**Rules matching SonarQube (Unreleased).** 29 rules whose pattern an active rule of the "Sonar way
+**Rules matching SonarQube (5.0.0).** 29 rules whose pattern an active rule of the "Sonar way
 comprehensive" profile also reports, all at `warning`: 18 `CA` (`CA1044`, `CA1051`, `CA2002`, `CA2011`,
 `CA2012`, `CA2019`, `CA2201`, `CA2241`, `CA2244`, `CA2245`, `CA2254`, `CA5350`, `CA5351`, `CA5358`, `CA5364`,
 `CA5379`, `CA5385`, `CA5397`), seven Meziantou (`MA0050`, `MA0067`, `MA0090`, `MA0113`, `MA0114`, `MA0172`,
