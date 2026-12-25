@@ -114,6 +114,9 @@ default to `Warning` and `MA0037`, `MA0039`, `MA0049` default to `Error`. Then:
 - **Add `MA0032`** at `warning`. It is default-*off*, so a default-on sweep misses it; the house wants
   the call-site half of the cancellation rule, completing the trio `CA2016` + `MA0040` + `MA0032`
   alongside `APB0002`'s declaration half.
+- **Omit `MA0016`** (collection abstractions in public signatures) (Unreleased). The owner's choice, not
+  a universality-test exclusion: a public signature may name `List<T>` or `Dictionary<TKey, TValue>`.
+  This takes the shipped config from 393 rules to 392.
 
 Rules that are framework-specific but **inert** elsewhere ship on — `MA0115`–`MA0119`, `MA0123`,
 `MA0124`–`MA0126`, `MA0139`, `MA0153` (Blazor, `Microsoft.Extensions.Logging`, Serilog). They are

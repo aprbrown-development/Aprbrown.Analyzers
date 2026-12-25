@@ -78,7 +78,8 @@ _Avoid_: bug fix, improvement
 **Sonar verdict**:
 The decision recorded for a SonarQube rule that fires in the fleet: *covered*, when a rule in the
 house ruleset enforces it in the build; *signal*, when the house ruleset agrees with it but leaves
-it to SonarQube; or *rejected*, when it fails the universality test and SonarQube stops reporting it.
+it to SonarQube; or *rejected*, when it fails the universality test, so its SonarQube issues are
+expected.
 _Avoid_: triage outcome, Sonar status, mapping
 
 **Detection gap**:
