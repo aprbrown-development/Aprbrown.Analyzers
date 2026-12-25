@@ -11,7 +11,7 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 [About these documents](README.md)
 
 <!-- index:start -->
-121 of 318 rules are enabled.
+139 of 318 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
@@ -41,12 +41,12 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA1040](#ca1040-avoid-empty-interfaces) | Avoid empty interfaces |  |  | `none` |
 | [CA1041](#ca1041-provide-obsoleteattribute-message) | Provide ObsoleteAttribute message |  |  | `suggestion` |
 | [CA1043](#ca1043-use-integral-or-string-argument-for-indexers) | Use Integral Or String Argument For Indexers |  |  | `none` |
-| [CA1044](#ca1044-properties-should-not-be-write-only) | Properties should not be write only |  |  | `none` |
+| [CA1044](#ca1044-properties-should-not-be-write-only) | Properties should not be write only | ✅ `warning` |  | `none` |
 | [CA1045](#ca1045-do-not-pass-types-by-reference) | Do not pass types by reference |  |  | `none` |
 | [CA1046](#ca1046-do-not-overload-equality-operator-on-reference-types) | Do not overload equality operator on reference types |  |  | `none` |
 | [CA1047](#ca1047-do-not-declare-protected-member-in-sealed-type) | Do not declare protected member in sealed type |  |  | `suggestion` |
 | [CA1050](#ca1050-declare-types-in-namespaces) | Declare types in namespaces |  |  | `suggestion` |
-| [CA1051](#ca1051-do-not-declare-visible-instance-fields) | Do not declare visible instance fields |  |  | `silent` |
+| [CA1051](#ca1051-do-not-declare-visible-instance-fields) | Do not declare visible instance fields | ✅ `warning` |  | `silent` |
 | [CA1052](#ca1052-static-holder-types-should-be-static-or-notinheritable) | Static holder types should be Static or NotInheritable | ✅ `warning` | yes | `none` |
 | [CA1054](#ca1054-uri-like-parameters-should-not-be-strings) | URI-like parameters should not be strings | ✅ `warning` | yes | `none` |
 | [CA1055](#ca1055-uri-like-return-values-should-not-be-strings) | URI-like return values should not be strings | ✅ `warning` |  | `none` |
@@ -175,19 +175,19 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA1874](#ca1874-use-regexismatch) | Use 'Regex.IsMatch' | ✅ `warning` | yes | `suggestion` |
 | [CA1875](#ca1875-use-regexcount) | Use 'Regex.Count' | ✅ `warning` | yes | `suggestion` |
 | [CA2000](#ca2000-dispose-objects-before-losing-scope) | Dispose objects before losing scope |  |  | `none` |
-| [CA2002](#ca2002-do-not-lock-on-objects-with-weak-identity) | Do not lock on objects with weak identity |  |  | `none` |
+| [CA2002](#ca2002-do-not-lock-on-objects-with-weak-identity) | Do not lock on objects with weak identity | ✅ `warning` |  | `none` |
 | [CA2007](#ca2007-consider-calling-configureawait-on-the-awaited-task) | Consider calling ConfigureAwait on the awaited task |  | yes | `none` |
 | [CA2008](#ca2008-do-not-create-tasks-without-passing-a-taskscheduler) | Do not create tasks without passing a TaskScheduler |  |  | `none` |
 | [CA2009](#ca2009-do-not-call-toimmutablecollection-on-an-immutablecollection-value) | Do not call ToImmutableCollection on an ImmutableCollection value |  | yes | `suggestion` |
-| [CA2011](#ca2011-avoid-infinite-recursion) | Avoid infinite recursion |  |  | `suggestion` |
-| [CA2012](#ca2012-use-valuetasks-correctly) | Use ValueTasks correctly |  |  | `suggestion` |
+| [CA2011](#ca2011-avoid-infinite-recursion) | Avoid infinite recursion | ✅ `warning` |  | `suggestion` |
+| [CA2012](#ca2012-use-valuetasks-correctly) | Use ValueTasks correctly | ✅ `warning` |  | `suggestion` |
 | [CA2013](#ca2013-do-not-use-referenceequals-with-value-types) | Do not use ReferenceEquals with value types | ✅ `warning` |  | `warning` |
 | [CA2014](#ca2014-do-not-use-stackalloc-in-loops) | Do not use stackalloc in loops | ✅ `warning` |  | `warning` |
 | [CA2015](#ca2015-do-not-define-finalizers-for-types-derived-from-memorymanagert) | Do not define finalizers for types derived from MemoryManager\<T\> | ✅ `warning` |  | `warning` |
 | [CA2016](#ca2016-forward-the-cancellationtoken-parameter-to-methods) | Forward the 'CancellationToken' parameter to methods |  | yes | `suggestion` |
 | [CA2017](#ca2017-parameter-count-mismatch) | Parameter count mismatch | ✅ `warning` |  | `warning` |
 | [CA2018](#ca2018-bufferblockcopy-expects-the-number-of-bytes-to-be-copied-for-the-count-argument) | 'Buffer.BlockCopy' expects the number of bytes to be copied for the 'count' argument | ✅ `warning` |  | `warning` |
-| [CA2019](#ca2019-improper-threadstatic-field-initialization) | Improper 'ThreadStatic' field initialization |  |  | `suggestion` |
+| [CA2019](#ca2019-improper-threadstatic-field-initialization) | Improper 'ThreadStatic' field initialization | ✅ `warning` |  | `suggestion` |
 | [CA2020](#ca2020-prevent-behavioral-change) | Prevent behavioral change |  |  | `suggestion` |
 | [CA2021](#ca2021-do-not-call-enumerablecastt-or-enumerableoftypet-with-incompatible-types) | Do not call Enumerable.Cast\<T\> or Enumerable.OfType\<T\> with incompatible types | ✅ `warning` |  | `warning` |
 | [CA2022](#ca2022-avoid-inexact-read-with-streamread) | Avoid inexact read with 'Stream.Read' | ✅ `warning` | yes | `warning` |
@@ -199,7 +199,7 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA2119](#ca2119-seal-methods-that-satisfy-private-interfaces) | Seal methods that satisfy private interfaces |  | yes | `none` |
 | [CA2153](#ca2153-do-not-catch-corrupted-state-exceptions) | Do Not Catch Corrupted State Exceptions |  |  | `none` |
 | [CA2200](#ca2200-rethrow-to-preserve-stack-details) | Rethrow to preserve stack details | ✅ `warning` | yes | `warning` |
-| [CA2201](#ca2201-do-not-raise-reserved-exception-types) | Do not raise reserved exception types |  |  | `silent` |
+| [CA2201](#ca2201-do-not-raise-reserved-exception-types) | Do not raise reserved exception types | ✅ `warning` |  | `silent` |
 | [CA2207](#ca2207-initialize-value-type-static-fields-inline) | Initialize value type static fields inline |  |  | `none` |
 | [CA2208](#ca2208-instantiate-argument-exceptions-correctly) | Instantiate argument exceptions correctly |  | yes | `suggestion` |
 | [CA2211](#ca2211-non-constant-fields-should-not-be-visible) | Non-constant fields should not be visible |  |  | `suggestion` |
@@ -216,11 +216,11 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA2234](#ca2234-pass-system-uri-objects-instead-of-strings) | Pass system uri objects instead of strings |  |  | `none` |
 | [CA2235](#ca2235-mark-all-non-serializable-fields) | Mark all non-serializable fields |  | yes | `none` |
 | [CA2237](#ca2237-mark-iserializable-types-with-serializable) | Mark ISerializable types with serializable |  | yes | `none` |
-| [CA2241](#ca2241-provide-correct-arguments-to-formatting-methods) | Provide correct arguments to formatting methods |  |  | `suggestion` |
+| [CA2241](#ca2241-provide-correct-arguments-to-formatting-methods) | Provide correct arguments to formatting methods | ✅ `warning` |  | `suggestion` |
 | [CA2242](#ca2242-test-for-nan-correctly) | Test for NaN correctly |  | yes | `suggestion` |
 | [CA2243](#ca2243-attribute-string-literals-should-parse-correctly) | Attribute string literals should parse correctly |  |  | `none` |
-| [CA2244](#ca2244-do-not-duplicate-indexed-element-initializations) | Do not duplicate indexed element initializations |  | yes | `suggestion` |
-| [CA2245](#ca2245-do-not-assign-a-property-to-itself) | Do not assign a property to itself |  |  | `suggestion` |
+| [CA2244](#ca2244-do-not-duplicate-indexed-element-initializations) | Do not duplicate indexed element initializations | ✅ `warning` | yes | `suggestion` |
+| [CA2245](#ca2245-do-not-assign-a-property-to-itself) | Do not assign a property to itself | ✅ `warning` |  | `suggestion` |
 | [CA2246](#ca2246-assigning-symbol-and-its-member-in-the-same-statement) | Assigning symbol and its member in the same statement |  |  | `suggestion` |
 | [CA2247](#ca2247-argument-passed-to-taskcompletionsource-constructor-should-be-taskcreationoptions-enum-instead-of-taskcontinuationoptions-enum) | Argument passed to TaskCompletionSource constructor should be TaskCreationOptions enum instead of TaskContinuationOptions enum | ✅ `warning` | yes | `warning` |
 | [CA2248](#ca2248-provide-correct-enum-argument-to-enumhasflag) | Provide correct 'enum' argument to 'Enum.HasFlag' |  |  | `suggestion` |
@@ -229,7 +229,7 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA2251](#ca2251-use-stringequals) | Use 'string.Equals' |  | yes | `silent` |
 | [CA2252](#ca2252-this-api-requires-opting-into-preview-features) | This API requires opting into preview features | ✅ `error` |  | `error` |
 | [CA2253](#ca2253-named-placeholders-should-not-be-numeric-values) | Named placeholders should not be numeric values |  |  | `suggestion` |
-| [CA2254](#ca2254-template-should-be-a-static-expression) | Template should be a static expression |  |  | `suggestion` |
+| [CA2254](#ca2254-template-should-be-a-static-expression) | Template should be a static expression | ✅ `warning` |  | `suggestion` |
 | [CA2255](#ca2255-the-moduleinitializer-attribute-should-not-be-used-in-libraries) | The 'ModuleInitializer' attribute should not be used in libraries | ✅ `warning` |  | `warning` |
 | [CA2256](#ca2256-all-members-declared-in-parent-interfaces-must-have-an-implementation-in-a-dynamicinterfacecastableimplementation-attributed-interface) | All members declared in parent interfaces must have an implementation in a DynamicInterfaceCastableImplementation-attributed interface | ✅ `warning` | yes | `warning` |
 | [CA2257](#ca2257-members-defined-on-an-interface-with-the-dynamicinterfacecastableimplementationattribute-should-be-static) | Members defined on an interface with the 'DynamicInterfaceCastableImplementationAttribute' should be 'static' | ✅ `warning` | yes | `warning` |
@@ -283,15 +283,15 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA3076](#ca3076-insecure-xslt-script-processing) | Insecure XSLT script processing |  |  | `silent` |
 | [CA3077](#ca3077-insecure-processing-in-api-design-xmldocument-and-xmltextreader) | Insecure Processing in API Design, XmlDocument and XmlTextReader |  |  | `silent` |
 | [CA3147](#ca3147-mark-verb-handlers-with-validate-antiforgery-token) | Mark Verb Handlers With Validate Antiforgery Token |  |  | `silent` |
-| [CA5350](#ca5350-do-not-use-weak-cryptographic-algorithms) | Do Not Use Weak Cryptographic Algorithms |  |  | `silent` |
-| [CA5351](#ca5351-do-not-use-broken-cryptographic-algorithms) | Do Not Use Broken Cryptographic Algorithms |  |  | `silent` |
-| [CA5358](#ca5358-review-cipher-mode-usage-with-cryptography-experts) | Review cipher mode usage with cryptography experts |  |  | `none` |
+| [CA5350](#ca5350-do-not-use-weak-cryptographic-algorithms) | Do Not Use Weak Cryptographic Algorithms | ✅ `warning` |  | `silent` |
+| [CA5351](#ca5351-do-not-use-broken-cryptographic-algorithms) | Do Not Use Broken Cryptographic Algorithms | ✅ `warning` |  | `silent` |
+| [CA5358](#ca5358-review-cipher-mode-usage-with-cryptography-experts) | Review cipher mode usage with cryptography experts | ✅ `warning` |  | `none` |
 | [CA5359](#ca5359-do-not-disable-certificate-validation) | Do Not Disable Certificate Validation |  |  | `silent` |
 | [CA5360](#ca5360-do-not-call-dangerous-methods-in-deserialization) | Do Not Call Dangerous Methods In Deserialization |  |  | `silent` |
 | [CA5361](#ca5361-do-not-disable-schannel-use-of-strong-crypto) | Do Not Disable SChannel Use of Strong Crypto |  |  | `none` |
 | [CA5362](#ca5362-potential-reference-cycle-in-deserialized-object-graph) | Potential reference cycle in deserialized object graph |  |  | `none` |
 | [CA5363](#ca5363-do-not-disable-request-validation) | Do Not Disable Request Validation |  |  | `silent` |
-| [CA5364](#ca5364-do-not-use-deprecated-security-protocols) | Do Not Use Deprecated Security Protocols |  |  | `silent` |
+| [CA5364](#ca5364-do-not-use-deprecated-security-protocols) | Do Not Use Deprecated Security Protocols | ✅ `warning` |  | `silent` |
 | [CA5365](#ca5365-do-not-disable-http-header-checking) | Do Not Disable HTTP Header Checking |  |  | `silent` |
 | [CA5366](#ca5366-use-xmlreader-for-datasetreadxml) | Use XmlReader for 'DataSet.ReadXml()' |  |  | `silent` |
 | [CA5367](#ca5367-do-not-serialize-types-with-pointer-fields) | Do Not Serialize Types With Pointer Fields |  |  | `none` |
@@ -306,13 +306,13 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA5376](#ca5376-use-sharedaccessprotocol-httpsonly) | Use SharedAccessProtocol HttpsOnly |  |  | `none` |
 | [CA5377](#ca5377-use-container-level-access-policy) | Use Container Level Access Policy |  |  | `none` |
 | [CA5378](#ca5378-do-not-disable-servicepointmanagersecurityprotocols) | Do not disable ServicePointManagerSecurityProtocols |  |  | `none` |
-| [CA5379](#ca5379-ensure-key-derivation-function-algorithm-is-sufficiently-strong) | Ensure Key Derivation Function algorithm is sufficiently strong |  |  | `silent` |
+| [CA5379](#ca5379-ensure-key-derivation-function-algorithm-is-sufficiently-strong) | Ensure Key Derivation Function algorithm is sufficiently strong | ✅ `warning` |  | `silent` |
 | [CA5380](#ca5380-do-not-add-certificates-to-root-store) | Do Not Add Certificates To Root Store |  |  | `none` |
 | [CA5381](#ca5381-ensure-certificates-are-not-added-to-root-store) | Ensure Certificates Are Not Added To Root Store |  |  | `none` |
 | [CA5382](#ca5382-use-secure-cookies-in-aspnet-core) | Use Secure Cookies In ASP.NET Core |  |  | `none` |
 | [CA5383](#ca5383-ensure-use-secure-cookies-in-aspnet-core) | Ensure Use Secure Cookies In ASP.NET Core |  |  | `none` |
 | [CA5384](#ca5384-do-not-use-digital-signature-algorithm-dsa) | Do Not Use Digital Signature Algorithm (DSA) |  |  | `silent` |
-| [CA5385](#ca5385-use-rivest-shamir-adleman-rsa-algorithm-with-sufficient-key-size) | Use Rivest-Shamir-Adleman (RSA) Algorithm With Sufficient Key Size |  |  | `silent` |
+| [CA5385](#ca5385-use-rivest-shamir-adleman-rsa-algorithm-with-sufficient-key-size) | Use Rivest-Shamir-Adleman (RSA) Algorithm With Sufficient Key Size | ✅ `warning` |  | `silent` |
 | [CA5386](#ca5386-avoid-hardcoding-securityprotocoltype-value) | Avoid hardcoding SecurityProtocolType value |  |  | `none` |
 | [CA5387](#ca5387-do-not-use-weak-key-derivation-function-with-insufficient-iteration-count) | Do Not Use Weak Key Derivation Function With Insufficient Iteration Count |  |  | `none` |
 | [CA5388](#ca5388-ensure-sufficient-iteration-count-when-using-weak-key-derivation-function) | Ensure Sufficient Iteration Count When Using Weak Key Derivation Function |  |  | `none` |
@@ -324,7 +324,7 @@ Many design and naming rules check only public types unless `dotnet_code_quality
 | [CA5394](#ca5394-do-not-use-insecure-randomness) | Do not use insecure randomness |  |  | `none` |
 | [CA5395](#ca5395-miss-httpverb-attribute-for-action-methods) | Miss HttpVerb attribute for action methods |  |  | `none` |
 | [CA5396](#ca5396-set-httponly-to-true-for-httpcookie) | Set HttpOnly to true for HttpCookie |  |  | `none` |
-| [CA5397](#ca5397-do-not-use-deprecated-sslprotocols-values) | Do not use deprecated SslProtocols values |  |  | `silent` |
+| [CA5397](#ca5397-do-not-use-deprecated-sslprotocols-values) | Do not use deprecated SslProtocols values | ✅ `warning` |  | `silent` |
 | [CA5398](#ca5398-avoid-hardcoded-sslprotocols-values) | Avoid hardcoded SslProtocols values |  |  | `none` |
 | [CA5399](#ca5399-httpclients-should-enable-certificate-revocation-list-checks) | HttpClients should enable certificate revocation list checks |  |  | `none` |
 | [CA5400](#ca5400-ensure-httpclient-certificate-revocation-list-check-is-not-disabled) | Ensure HttpClient certificate revocation list check is not disabled |  |  | `none` |
@@ -1173,6 +1173,8 @@ public class Rota
 
 ## CA1044: Properties should not be write only
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1044)
@@ -1323,6 +1325,8 @@ public class Order
 ```
 
 ## CA1051: Do not declare visible instance fields
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -5345,6 +5349,8 @@ public static class Retry
 
 ## CA2002: Do not lock on objects with weak identity
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2002)
@@ -5476,6 +5482,8 @@ public static class Orders
 
 ## CA2011: Avoid infinite recursion
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2011)
@@ -5513,6 +5521,8 @@ public class Order
 ```
 
 ## CA2012: Use ValueTasks correctly
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -5726,6 +5736,8 @@ Buffer.BlockCopy(totals, 0, copy, 0, totals.Length * sizeof(int));
 ```
 
 ## CA2019: Improper 'ThreadStatic' field initialization
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -6151,6 +6163,8 @@ catch (IOException exception)
 ```
 
 ## CA2201: Do not raise reserved exception types
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -6761,6 +6775,8 @@ public class Order(int id) : ISerializable
 
 ## CA2241: Provide correct arguments to formatting methods
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2241)
@@ -6846,6 +6862,8 @@ public sealed class HelpPageAttribute(string url) : Attribute
 
 ## CA2244: Do not duplicate indexed element initializations
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2244)
@@ -6874,6 +6892,8 @@ var stock = new Dictionary<string, int>
 ```
 
 ## CA2245: Do not assign a property to itself
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -7157,6 +7177,8 @@ public class OrderService(ILogger<OrderService> logger)
 ```
 
 ## CA2254: Template should be a static expression
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `suggestion`
@@ -9228,6 +9250,8 @@ public class OrdersController : Controller
 
 ## CA5350: Do Not Use Weak Cryptographic Algorithms
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5350)
@@ -9258,6 +9282,8 @@ public static class InvoiceSigner
 
 ## CA5351: Do Not Use Broken Cryptographic Algorithms
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5351)
@@ -9287,6 +9313,8 @@ public static class InvoiceSigner
 ```
 
 ## CA5358: Review cipher mode usage with cryptography experts
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -9456,6 +9484,8 @@ public class CommentsController : Controller
 ```
 
 ## CA5364: Do Not Use Deprecated Security Protocols
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -9924,6 +9954,8 @@ AppContext.SetSwitch("Switch.System.ServiceModel.DisableUsingServicePointManager
 
 ## CA5379: Ensure Key Derivation Function algorithm is sufficiently strong
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
 - [Vendor documentation](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5379)
@@ -10162,6 +10194,8 @@ public class InvoiceSigner
 ```
 
 ## CA5385: Use Rivest-Shamir-Adleman (RSA) Algorithm With Sufficient Key Size
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`
@@ -10570,6 +10604,8 @@ cookie.HttpOnly = true;
 ```
 
 ## CA5397: Do not use deprecated SslProtocols values
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `silent`

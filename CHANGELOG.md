@@ -39,13 +39,22 @@ detection changes it brings are the vendor's to describe.
 
 ## Unreleased
 
-`MA0016`, which asked public signatures for a collection abstraction instead of `List<T>` or
-`Dictionary<TKey, TValue>`, leaves the ruleset. Nothing new is reported, so a build that was green on
-`4.0.0` stays green. The ruleset is now 392 rules, 387 of them warnings and five errors.
+29 rules join the ruleset, each matching a pattern SonarQube reports, so expect a build that was green on
+`4.0.0` to fail where it breaks one. `MA0016`, which asked public signatures for a collection abstraction
+instead of `List<T>` or `Dictionary<TKey, TValue>`, leaves. The ruleset is now 421 rules, 416 of them
+warnings and five errors.
 
 ### Fails a green build — by design
 
-_Nothing. No rule is added and no severity is raised._
+- **29 more rules are on at warning.** They are:
+  - `CA`: `CA1044`, `CA1051`, `CA2002`, `CA2011`, `CA2012`, `CA2019`, `CA2201`, `CA2241`, `CA2244`, `CA2245`,
+    `CA2254`, `CA5350`, `CA5351`, `CA5358`, `CA5364`, `CA5379`, `CA5385` and `CA5397`;
+  - `Meziantou.Analyzer`: `MA0050`, `MA0067`, `MA0090`, `MA0113`, `MA0114`, `MA0172` and `MA0243`;
+  - `IDE`: `IDE0047` and `IDE0220`;
+  - StyleCop: `SA1120` and `SA1300`.
+
+  Across the five repositories measured, only `IDE0047` (22 hits, with a code fix) and `MA0243` (6)
+  reported anything. See [the rules](docs/consuming.md#the-rules).
 
 ### Fails a green build — silently
 
@@ -60,8 +69,8 @@ _Nothing. No rule reports anything it did not report on `4.0.0`._
 
 ### Cannot fail a green build
 
-- **The install guide no longer counts `MA0016`** in its tier table and totals. See
-  [the rules](docs/consuming.md#the-rules).
+- **The install guide follows the ruleset** in its tier table and totals, and now says that `IDE0370`
+  reports nothing where `GenerateDocumentationFile` is `true`. See [the rules](docs/consuming.md#the-rules).
 
 ## 4.0.0
 

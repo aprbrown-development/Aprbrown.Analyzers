@@ -31,7 +31,7 @@ dotnet_diagnostic.APB0004.severity = warning
 dotnet_diagnostic.APB0005.severity = warning
 dotnet_diagnostic.APB0006.severity = warning
 
-# --- Meziantou: 105 rules -----------------------------------------------------------------------
+# --- Meziantou: 112 rules -----------------------------------------------------------------------
 # Every rule enabled by default at a build-gating severity, minus MA0004 and MA0016, plus MA0032.
 # MA0220, MA0240 and MA0241 meet that criterion only from 3.0.305 onwards.
 #
@@ -141,6 +141,16 @@ dotnet_diagnostic.MA0220.severity = warning
 dotnet_diagnostic.MA0240.severity = warning
 dotnet_diagnostic.MA0241.severity = warning
 
+# On for parity with SonarQube, off or non-gating upstream.
+
+dotnet_diagnostic.MA0050.severity = warning
+dotnet_diagnostic.MA0067.severity = warning
+dotnet_diagnostic.MA0090.severity = warning
+dotnet_diagnostic.MA0113.severity = warning
+dotnet_diagnostic.MA0114.severity = warning
+dotnet_diagnostic.MA0172.severity = warning
+dotnet_diagnostic.MA0243.severity = warning
+
 # MA0032 is default-off upstream and added deliberately, at warning.
 
 dotnet_diagnostic.MA0032.severity = warning
@@ -152,7 +162,7 @@ dotnet_diagnostic.MA0037.severity = error
 dotnet_diagnostic.MA0039.severity = error
 dotnet_diagnostic.MA0049.severity = error
 
-# --- SDK CA: 90 rules ---------------------------------------------------------------------------
+# --- SDK CA: 108 rules --------------------------------------------------------------------------
 # The rules the SDK's NetAnalyzers enable by default at a build-gating severity: 27 at Warning and
 # the two below at Error. Then two default-off rules, named at the end of the tier.
 #
@@ -265,6 +275,27 @@ dotnet_diagnostic.CA1827.severity = warning
 dotnet_diagnostic.CA1829.severity = warning
 dotnet_diagnostic.CA1830.severity = warning
 
+# On for parity with SonarQube, off or non-gating upstream.
+
+dotnet_diagnostic.CA1044.severity = warning
+dotnet_diagnostic.CA1051.severity = warning
+dotnet_diagnostic.CA2002.severity = warning
+dotnet_diagnostic.CA2011.severity = warning
+dotnet_diagnostic.CA2012.severity = warning
+dotnet_diagnostic.CA2019.severity = warning
+dotnet_diagnostic.CA2201.severity = warning
+dotnet_diagnostic.CA2241.severity = warning
+dotnet_diagnostic.CA2244.severity = warning
+dotnet_diagnostic.CA2245.severity = warning
+dotnet_diagnostic.CA2254.severity = warning
+dotnet_diagnostic.CA5350.severity = warning
+dotnet_diagnostic.CA5351.severity = warning
+dotnet_diagnostic.CA5358.severity = warning
+dotnet_diagnostic.CA5364.severity = warning
+dotnet_diagnostic.CA5379.severity = warning
+dotnet_diagnostic.CA5385.severity = warning
+dotnet_diagnostic.CA5397.severity = warning
+
 # --- Performance: 53 rules ----------------------------------------------------------------------
 # Meziantou and CA rules from the vendors' Performance category whose rewrite keeps behaviour and
 # costs less, raised to warning whatever their default. Where a Meziantou rule and a CA rule cover
@@ -325,9 +356,9 @@ dotnet_diagnostic.CA1872.severity = warning
 dotnet_diagnostic.CA1874.severity = warning
 dotnet_diagnostic.CA1875.severity = warning
 
-# --- StyleCop: 35 rules -------------------------------------------------------------------------
-# Spacing (SA1000-SA1028), needless `base.` (SA1100), one statement per line (SA1107) and member
-# ordering (SA1201-SA1204), and only those: not a StyleCop adoption. SA0001 is named at none because the blanket cannot reach a diagnostic reported with no
+# --- StyleCop: 37 rules -------------------------------------------------------------------------
+# Spacing (SA1000-SA1028), needless `base.` (SA1100), one statement per line (SA1107), empty
+# comments (SA1120), member ordering (SA1201-SA1204) and upper-case names (SA1300), and only those: not a StyleCop adoption. SA0001 is named at none because the blanket cannot reach a diagnostic reported with no
 # location.
 
 dotnet_diagnostic.SA0001.severity = none
@@ -362,12 +393,14 @@ dotnet_diagnostic.SA1027.severity = warning
 dotnet_diagnostic.SA1028.severity = warning
 dotnet_diagnostic.SA1100.severity = warning
 dotnet_diagnostic.SA1107.severity = warning
+dotnet_diagnostic.SA1120.severity = warning
 dotnet_diagnostic.SA1201.severity = warning
 dotnet_diagnostic.SA1202.severity = warning
 dotnet_diagnostic.SA1203.severity = warning
 dotnet_diagnostic.SA1204.severity = warning
+dotnet_diagnostic.SA1300.severity = warning
 
-# --- IDE, naming and style: 103 rules and the options they enforce --------------------------------
+# --- IDE, naming and style: 105 rules and the options they enforce --------------------------------
 # Under the blanket an IDE rule whose severity is not set explicitly is silently unenforced, so a
 # line missing here is a rule that quietly does nothing.
 #
@@ -475,6 +508,7 @@ dotnet_diagnostic.IDE0039.severity = warning
 dotnet_diagnostic.IDE0041.severity = warning
 dotnet_diagnostic.IDE0042.severity = warning
 dotnet_diagnostic.IDE0044.severity = warning
+dotnet_diagnostic.IDE0047.severity = warning
 dotnet_diagnostic.IDE0048.severity = warning
 dotnet_diagnostic.IDE0049.severity = warning
 dotnet_diagnostic.IDE0054.severity = warning
@@ -510,6 +544,7 @@ dotnet_diagnostic.IDE0170.severity = warning
 dotnet_diagnostic.IDE0180.severity = warning
 dotnet_diagnostic.IDE0200.severity = warning
 dotnet_diagnostic.IDE0210.severity = warning
+dotnet_diagnostic.IDE0220.severity = warning
 dotnet_diagnostic.IDE0230.severity = warning
 dotnet_diagnostic.IDE0240.severity = warning
 dotnet_diagnostic.IDE0241.severity = warning

@@ -5,9 +5,9 @@ namespace Fixture.Consumer;
 // consumer would — so every diagnostic below is the shipped config binding to the assembly the
 // package carried, and this file is where that binding is measured.
 //
-// The three rules declared here are a deliberate sample of the 105, not all of them. What the other
-// 102 get is weaker and worth naming: the expected ruleset pins that they are present at the right
-// severities, but nothing observes them fire. Proving every one behaviourally would mean 102 more
+// The three rules declared here are a deliberate sample of the 112, not all of them. What the other
+// 109 get is weaker and worth naming: the expected ruleset pins that they are present at the right
+// severities, but nothing observes them fire. Proving every one behaviourally would mean 109 more
 // violations here, each re-demonstrating the binding these three already establish.
 public static class Kettle
 {

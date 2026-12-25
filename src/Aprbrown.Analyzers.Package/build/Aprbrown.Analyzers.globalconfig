@@ -7,7 +7,7 @@
 #
 # The house ruleset is complete: APB0001-APB0006, the Meziantou tier, the SDK CA tier, the
 # StyleCop tier and the IDE, naming and style tier are all enumerated below, along with the
-# performance tier — 392 rules under the blanket. Everything else is off, including rules that do
+# performance tier — 421 rules under the blanket. Everything else is off, including rules that do
 # not exist yet, and adding one from here is a deliberate act: a rule added or a severity raised is
 # a minor version bump.
 #
@@ -59,9 +59,10 @@ dotnet_diagnostic.APB0006.severity = warning
 #     signature may name List<T> or Dictionary<TKey, TValue> directly.
 # 103 default-on, minus two, plus one — 102 rules.
 #
-# MA0220, MA0240 and MA0241, at the end of the list, are silent until a repository writes a regex
+# MA0220, MA0240 and MA0241 are silent until a repository writes a regex
 # option for MA0003, MA0048 or MA0104, or a BannedSyntaxes.txt, and then report only its own bans
-# or the typos that would quietly void its configuration — 105 rules.
+# or the typos that would quietly void its configuration — 105 rules. Seven more, named last, are on for
+# parity with SonarQube — 112 rules.
 #
 # Re-running the derivation against a newer Meziantou.Analyzer would silently admit whatever
 # rules that version added, which is precisely what the seal exists to prevent. Do not regenerate
@@ -290,6 +291,24 @@ dotnet_diagnostic.MA0220.severity = warning
 dotnet_diagnostic.MA0240.severity = warning
 # MA0241 — The banned syntax entry is not valid
 dotnet_diagnostic.MA0241.severity = warning
+
+# Seven rules off or non-gating upstream, on because the C# rules of SonarQube's Sonar way
+# comprehensive profile report the same patterns.
+
+# MA0050 — Validate arguments correctly in iterator methods
+dotnet_diagnostic.MA0050.severity = warning
+# MA0067 — Use Guid.Empty
+dotnet_diagnostic.MA0067.severity = warning
+# MA0090 — Remove empty else/finally block
+dotnet_diagnostic.MA0090.severity = warning
+# MA0113 — Use DateTime.UnixEpoch
+dotnet_diagnostic.MA0113.severity = warning
+# MA0114 — Use DateTimeOffset.UnixEpoch
+dotnet_diagnostic.MA0114.severity = warning
+# MA0172 — Both sides of the logical operation are identical
+dotnet_diagnostic.MA0172.severity = warning
+# MA0243 — Use an escape sequence for invisible characters
+dotnet_diagnostic.MA0243.severity = warning
 
 # ---------------------------------------------------------------------------------------------
 # The SDK CA tier — Microsoft.CodeAnalysis.NetAnalyzers as shipped in .NET SDK 10.0.110.
@@ -524,6 +543,46 @@ dotnet_diagnostic.CA1829.severity = warning
 # CA1830 — Prefer strongly-typed Append and Insert method overloads on StringBuilder
 dotnet_diagnostic.CA1830.severity = warning
 
+# Eighteen rules off or non-gating upstream, on because the C# rules of SonarQube's Sonar way
+# comprehensive profile report the same patterns.
+
+# CA1044 — Properties should not be write only
+dotnet_diagnostic.CA1044.severity = warning
+# CA1051 — Do not declare visible instance fields
+dotnet_diagnostic.CA1051.severity = warning
+# CA2002 — Do not lock on objects with weak identity
+dotnet_diagnostic.CA2002.severity = warning
+# CA2011 — Avoid infinite recursion
+dotnet_diagnostic.CA2011.severity = warning
+# CA2012 — Use ValueTasks correctly
+dotnet_diagnostic.CA2012.severity = warning
+# CA2019 — Improper 'ThreadStatic' field initialization
+dotnet_diagnostic.CA2019.severity = warning
+# CA2201 — Do not raise reserved exception types
+dotnet_diagnostic.CA2201.severity = warning
+# CA2241 — Provide correct arguments to formatting methods
+dotnet_diagnostic.CA2241.severity = warning
+# CA2244 — Do not duplicate indexed element initializations
+dotnet_diagnostic.CA2244.severity = warning
+# CA2245 — Do not assign a property to itself
+dotnet_diagnostic.CA2245.severity = warning
+# CA2254 — Template should be a static expression
+dotnet_diagnostic.CA2254.severity = warning
+# CA5350 — Do Not Use Weak Cryptographic Algorithms
+dotnet_diagnostic.CA5350.severity = warning
+# CA5351 — Do Not Use Broken Cryptographic Algorithms
+dotnet_diagnostic.CA5351.severity = warning
+# CA5358 — Review cipher mode usage with cryptography experts
+dotnet_diagnostic.CA5358.severity = warning
+# CA5364 — Do Not Use Deprecated Security Protocols
+dotnet_diagnostic.CA5364.severity = warning
+# CA5379 — Ensure Key Derivation Function algorithm is sufficiently strong
+dotnet_diagnostic.CA5379.severity = warning
+# CA5385 — Use Rivest-Shamir-Adleman (RSA) Algorithm With Sufficient Key Size
+dotnet_diagnostic.CA5385.severity = warning
+# CA5397 — Do not use deprecated SslProtocols values
+dotnet_diagnostic.CA5397.severity = warning
+
 # ---------------------------------------------------------------------------------------------
 # The performance tier — Meziantou.Analyzer 3.0.305 and the NetAnalyzers in .NET SDK 10.0.112.
 #
@@ -649,8 +708,8 @@ dotnet_diagnostic.CA1875.severity = warning
 # ---------------------------------------------------------------------------------------------
 # The StyleCop tier — StyleCop.Analyzers 1.3.180.
 #
-# 35 rules: spacing (SA1000-SA1028), needless `base.` (SA1100), one statement per line (SA1107) and
-# member ordering (SA1201-SA1204). This is not a StyleCop adoption. Every other SA rule stays off under the blanket, so no
+# 37 rules: spacing (SA1000-SA1028), needless `base.` (SA1100), one statement per line (SA1107), empty
+# comments (SA1120), member ordering (SA1201-SA1204) and upper-case names (SA1300). This is not a StyleCop adoption. Every other SA rule stays off under the blanket, so no
 # category-StyleCop.CSharp.*.severity = none line is needed: under a blanket it is redundant, and a
 # category line in this file would break the seal even when it points downwards.
 #
@@ -726,6 +785,8 @@ dotnet_diagnostic.SA1028.severity = warning
 dotnet_diagnostic.SA1100.severity = warning
 # SA1107 — Code should not contain multiple statements on one line
 dotnet_diagnostic.SA1107.severity = warning
+# SA1120 — Comments should contain text
+dotnet_diagnostic.SA1120.severity = warning
 # SA1201 — Elements should appear in the correct order
 dotnet_diagnostic.SA1201.severity = warning
 # SA1202 — Elements should be ordered by access
@@ -734,6 +795,8 @@ dotnet_diagnostic.SA1202.severity = warning
 dotnet_diagnostic.SA1203.severity = warning
 # SA1204 — Static elements should appear before instance elements
 dotnet_diagnostic.SA1204.severity = warning
+# SA1300 — Element should begin with upper-case letter
+dotnet_diagnostic.SA1300.severity = warning
 
 # ---------------------------------------------------------------------------------------------
 # The IDE, naming and style tier — the C# compiler's own code-style analyzers.
@@ -944,6 +1007,8 @@ dotnet_diagnostic.IDE0041.severity = warning
 dotnet_diagnostic.IDE0042.severity = warning
 # IDE0044 — Add readonly modifier
 dotnet_diagnostic.IDE0044.severity = warning
+# IDE0047 — Remove unnecessary parentheses
+dotnet_diagnostic.IDE0047.severity = warning
 # IDE0048 — Add parentheses for clarity
 dotnet_diagnostic.IDE0048.severity = warning
 # IDE0049 — Use language keywords instead of framework type names for type references
@@ -1017,6 +1082,8 @@ dotnet_diagnostic.IDE0180.severity = warning
 dotnet_diagnostic.IDE0200.severity = warning
 # IDE0210 — Convert to top-level statements
 dotnet_diagnostic.IDE0210.severity = warning
+# IDE0220 — Add explicit cast
+dotnet_diagnostic.IDE0220.severity = warning
 # IDE0230 — Use UTF-8 string literal
 dotnet_diagnostic.IDE0230.severity = warning
 # IDE0240 — Remove redundant nullable directive

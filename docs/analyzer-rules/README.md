@@ -9,10 +9,10 @@ the ones already on.
 | Document | Rules | Enabled | Cannot be enabled | Not enabled | Not enabled, fixed by `dotnet format` |
 |---|---|---|---|---|---|
 | [`APB.md`](APB.md) | 6 | 6 | 0 | 0 | 0 |
-| [`IDE.md`](IDE.md) | 123 | 102 | 4 | 17 | 13 |
-| [`CA.md`](CA.md) | 318 | 121 | 0 | 197 | 30 |
-| [`SA.md`](SA.md) | 202 | 35 | 4 | 163 | 111 |
-| [`MA.md`](MA.md) | 245 | 128 | 0 | 117 | 69 |
+| [`IDE.md`](IDE.md) | 123 | 104 | 4 | 15 | 11 |
+| [`CA.md`](CA.md) | 318 | 139 | 0 | 179 | 29 |
+| [`SA.md`](SA.md) | 202 | 37 | 4 | 161 | 109 |
+| [`MA.md`](MA.md) | 245 | 135 | 0 | 110 | 63 |
 | [`ASPNET.md`](ASPNET.md) | 48 | 0 | 0 | 48 | 4 |
 | [`SYSLIB.md`](SYSLIB.md) | 13 | 0 | 0 | 13 | 5 |
 | [`xUnit.md`](xUnit.md) | 115 | 0 | 0 | 115 | 57 |
