@@ -11,7 +11,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 [About these documents](README.md)
 
 <!-- index:start -->
-128 of 245 rules are enabled.
+135 of 245 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0047](#ma0047-declare-types-in-namespaces) | Declare types in namespaces | ✅ `warning` |  | `warning` |
 | [MA0048](#ma0048-file-name-must-match-type-name) | File name must match type name | ✅ `warning` |  | `warning` |
 | [MA0049](#ma0049-type-name-should-not-match-containing-namespace) | Type name should not match containing namespace | ✅ `error` |  | `error` |
-| [MA0050](#ma0050-validate-arguments-correctly-in-iterator-methods) | Validate arguments correctly in iterator methods |  | yes | `suggestion` |
+| [MA0050](#ma0050-validate-arguments-correctly-in-iterator-methods) | Validate arguments correctly in iterator methods | ✅ `warning` | yes | `suggestion` |
 | [MA0051](#ma0051-method-is-too-long) | Method is too long | ✅ `warning` |  | `warning` |
 | [MA0052](#ma0052-replace-constant-enumtostring-with-nameof) | Replace constant Enum.ToString with nameof | ✅ `warning` | yes | `suggestion` |
 | [MA0053](#ma0053-make-class-or-record-sealed) | Make class or record sealed |  | yes | `suggestion` |
@@ -80,7 +80,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0064](#ma0064-avoid-locking-on-publicly-accessible-instance) | Avoid locking on publicly accessible instance | ✅ `warning` |  | `warning` |
 | [MA0065](#ma0065-default-valuetypeequals-or-hashcode-is-used-for-struct-equality) | Default ValueType.Equals or HashCode is used for struct equality | ✅ `warning` |  | `warning` |
 | [MA0066](#ma0066-hash-table-unfriendly-type-is-used-in-a-hash-table) | Hash table unfriendly type is used in a hash table | ✅ `warning` |  | `warning` |
-| [MA0067](#ma0067-use-guidempty) | Use Guid.Empty |  | yes | `suggestion` |
+| [MA0067](#ma0067-use-guidempty) | Use Guid.Empty | ✅ `warning` | yes | `suggestion` |
 | [MA0068](#ma0068-invalid-parameter-name-for-nullable-attribute) | Invalid parameter name for nullable attribute | ✅ `warning` |  | `warning` |
 | [MA0069](#ma0069-non-constant-static-fields-should-not-be-visible) | Non-constant static fields should not be visible | ✅ `warning` |  | `warning` |
 | [MA0070](#ma0070-obsolete-attributes-should-include-explanations) | Obsolete attributes should include explanations | ✅ `warning` |  | `warning` |
@@ -103,7 +103,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0087](#ma0087-parameters-with-defaultparametervalue-attributes-should-also-be-marked-optional) | Parameters with \[DefaultParameterValue\] attributes should also be marked \[Optional\] | ✅ `warning` | yes | `warning` |
 | [MA0088](#ma0088-use-defaultparametervalue-instead-of-defaultvalue) | Use \[DefaultParameterValue\] instead of \[DefaultValue\] | ✅ `warning` | yes | `warning` |
 | [MA0089](#ma0089-optimize-string-method-usage) | Optimize string method usage | ✅ `warning` | yes | `suggestion` |
-| [MA0090](#ma0090-remove-empty-elsefinally-block) | Remove empty else/finally block |  | yes | `suggestion` |
+| [MA0090](#ma0090-remove-empty-elsefinally-block) | Remove empty else/finally block | ✅ `warning` | yes | `suggestion` |
 | [MA0091](#ma0091-sender-should-be-this-for-instance-events) | Sender should be 'this' for instance events | ✅ `warning` | yes | `warning` |
 | [MA0092](#ma0092-sender-should-be-null-for-static-events) | Sender should be 'null' for static events | ✅ `warning` |  | `warning` |
 | [MA0093](#ma0093-eventargs-should-not-be-null-when-raising-an-event) | EventArgs should not be null when raising an event | ✅ `warning` | yes | `warning` |
@@ -126,8 +126,8 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0110](#ma0110-use-the-regex-source-generator) | Use the Regex source generator | ✅ `warning` | yes | `suggestion` |
 | [MA0111](#ma0111-use-stringcreate-instead-of-formattablestring) | Use string.Create instead of FormattableString | ✅ `warning` | yes | `suggestion` |
 | [MA0112](#ma0112-use-count--0-instead-of-any) | Use 'Count \> 0' instead of 'Any()' | ✅ `warning` | yes | `none` |
-| [MA0113](#ma0113-use-datetimeunixepoch) | Use DateTime.UnixEpoch |  | yes | `suggestion` |
-| [MA0114](#ma0114-use-datetimeoffsetunixepoch) | Use DateTimeOffset.UnixEpoch |  | yes | `suggestion` |
+| [MA0113](#ma0113-use-datetimeunixepoch) | Use DateTime.UnixEpoch | ✅ `warning` | yes | `suggestion` |
+| [MA0114](#ma0114-use-datetimeoffsetunixepoch) | Use DateTimeOffset.UnixEpoch | ✅ `warning` | yes | `suggestion` |
 | [MA0115](#ma0115-unknown-component-parameter) | Unknown component parameter | ✅ `warning` |  | `warning` |
 | [MA0116](#ma0116-parameters-with-supplyparameterfromquery-attributes-should-also-be-marked-as-parameter) | Parameters with \[SupplyParameterFromQuery\] attributes should also be marked as \[Parameter\] | ✅ `warning` | yes | `warning` |
 | [MA0117](#ma0117-parameters-with-editorrequired-attributes-should-also-be-marked-as-parameter) | Parameters with \[EditorRequired\] attributes should also be marked as \[Parameter\] | ✅ `warning` | yes | `warning` |
@@ -184,7 +184,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0169](#ma0169-use-equals-method-instead-of-operator) | Use Equals method instead of operator | ✅ `warning` | yes | `warning` |
 | [MA0170](#ma0170-type-cannot-be-used-as-an-attribute-argument) | Type cannot be used as an attribute argument |  |  | `none` |
 | [MA0171](#ma0171-use-is-null--is-not-null-instead-of-nullablethasvalue) | Use 'is null' / 'is not null' instead of Nullable\<T\>.HasValue |  | yes | `none` |
-| [MA0172](#ma0172-both-sides-of-the-logical-operation-are-identical) | Both sides of the logical operation are identical |  |  | `none` |
+| [MA0172](#ma0172-both-sides-of-the-logical-operation-are-identical) | Both sides of the logical operation are identical | ✅ `warning` |  | `none` |
 | [MA0173](#ma0173-use-lazyinitializerensureinitialize) | Use LazyInitializer.EnsureInitialize |  | yes | `suggestion` |
 | [MA0174](#ma0174-record-should-use-explicit-class-keyword) | Record should use explicit 'class' keyword |  | yes | `none` |
 | [MA0175](#ma0175-record-should-not-use-explicit-class-keyword) | Record should not use explicit 'class' keyword |  | yes | `none` |
@@ -254,7 +254,7 @@ Meziantou stays silent on a pattern while the `CA` rule for the same pattern is 
 | [MA0240](#ma0240-do-not-use-banned-syntax) | Do not use banned syntax | ✅ `warning` |  | `warning` |
 | [MA0241](#ma0241-the-banned-syntax-entry-is-not-valid) | The banned syntax entry is not valid | ✅ `warning` |  | `warning` |
 | [MA0242](#ma0242-use-a-value-factory-to-compute-the-value-only-when-the-key-is-not-in-the-concurrentdictionary) | Use a value factory to compute the value only when the key is not in the ConcurrentDictionary | ✅ `warning` | yes | `suggestion` |
-| [MA0243](#ma0243-use-an-escape-sequence-for-invisible-characters) | Use an escape sequence for invisible characters |  | yes | `none` |
+| [MA0243](#ma0243-use-an-escape-sequence-for-invisible-characters) | Use an escape sequence for invisible characters | ✅ `warning` | yes | `none` |
 | [MA0244](#ma0244-use-a-decimal-literal-instead-of-converting-a-floating-point-constant-to-decimal) | Use a decimal literal instead of converting a floating-point constant to decimal |  | yes | `warning` |
 | [MA0245](#ma0245-review-the-conversion-of-a-floating-point-value-to-decimal) | Review the conversion of a floating-point value to decimal |  |  | `none` |
 | [MA0246](#ma0246-conditional-nullable-attribute-requires-a-member-that-returns-bool) | Conditional nullable attribute requires a member that returns bool |  |  | `warning` |
@@ -1740,6 +1740,8 @@ public class Invoice
 
 ## MA0050: Validate arguments correctly in iterator methods
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0050.md)
@@ -2320,6 +2322,8 @@ record struct ShelfPosition
 ```
 
 ## MA0067: Use Guid.Empty
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -3095,6 +3099,8 @@ Console.WriteLine(compact);
 
 ## MA0090: Remove empty else/finally block
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0090.md)
@@ -3846,6 +3852,8 @@ if (orders.Count > 0)
 
 ## MA0113: Use DateTime.UnixEpoch
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
 - [Vendor documentation](https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0113.md)
@@ -3869,6 +3877,8 @@ Console.WriteLine(createdAt);
 ```
 
 ## MA0114: Use DateTimeOffset.UnixEpoch
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `suggestion`
@@ -5810,6 +5820,8 @@ Console.WriteLine(shippedOn is not null ? "Shipped" : "Pending");
 ```
 
 ## MA0172: Both sides of the logical operation are identical
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** no
 - **Vendor default:** `none`
@@ -7928,6 +7940,8 @@ public class TemplateCache
 ```
 
 ## MA0243: Use an escape sequence for invisible characters
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `none`

@@ -9,7 +9,7 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 [About these documents](README.md)
 
 <!-- index:start -->
-35 of 202 rules are enabled.
+37 of 202 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 | [SA1117](#sa1117-parameters-should-be-on-same-line-or-separate-lines) | Parameters should be on same line or separate lines |  | yes | `warning` |
 | [SA1118](#sa1118-parameter-should-not-span-multiple-lines) | Parameter should not span multiple lines |  |  | `warning` |
 | [SA1119](#sa1119-statement-should-not-use-unnecessary-parenthesis) | Statement should not use unnecessary parenthesis |  | yes | `warning` |
-| [SA1120](#sa1120-comments-should-contain-text) | Comments should contain text |  | yes | `warning` |
+| [SA1120](#sa1120-comments-should-contain-text) | Comments should contain text | ✅ `warning` | yes | `warning` |
 | [SA1121](#sa1121-use-built-in-type-alias) | Use built-in type alias |  | yes | `warning` |
 | [SA1122](#sa1122-use-stringempty-for-empty-strings) | Use string.Empty for empty strings |  | yes | `warning` |
 | [SA1123](#sa1123-do-not-place-regions-within-elements) | Do not place regions within elements |  | yes | `warning` |
@@ -103,7 +103,7 @@ The rules of `StyleCop.Analyzers`, which this package carries. The `SX` rules ar
 | [SA1214](#sa1214-readonly-fields-should-appear-before-non-readonly-fields) | Readonly fields should appear before non-readonly fields |  | yes | `warning` |
 | [SA1216](#sa1216-using-static-directives-should-be-placed-at-the-correct-location) | Using static directives should be placed at the correct location |  | yes | `warning` |
 | [SA1217](#sa1217-using-static-directives-should-be-ordered-alphabetically) | Using static directives should be ordered alphabetically |  | yes | `warning` |
-| [SA1300](#sa1300-element-should-begin-with-upper-case-letter) | Element should begin with upper-case letter |  | yes | `warning` |
+| [SA1300](#sa1300-element-should-begin-with-upper-case-letter) | Element should begin with upper-case letter | ✅ `warning` | yes | `warning` |
 | [SA1301](#sa1301-element-should-begin-with-lower-case-letter) | Element should begin with lower-case letter |  |  | `none` |
 | [SA1302](#sa1302-interface-names-should-begin-with-i) | Interface names should begin with I |  |  | `warning` |
 | [SA1303](#sa1303-const-field-names-should-begin-with-upper-case-letter) | Const field names should begin with upper-case letter |  | yes | `warning` |
@@ -1617,6 +1617,8 @@ Console.WriteLine(total);
 
 ## SA1120: Comments should contain text
 
+✅ **Enabled** at `warning`
+
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`
 - [Vendor documentation](https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1120.html)
@@ -2727,6 +2729,8 @@ WriteLine(Max(10, 20));
 ```
 
 ## SA1300: Element should begin with upper-case letter
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `warning`

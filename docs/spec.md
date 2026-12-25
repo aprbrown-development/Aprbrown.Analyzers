@@ -201,6 +201,16 @@ nor warns that it is inactive.
 - `EnableGenerateDocumentationFile` ships at `none`. The SDK reports it, with no location, in every
   project that enables `IDE0005` without generating a documentation file, which would fail the build.
 
+**Rules matching SonarQube (Unreleased).** 29 rules whose pattern an active rule of the "Sonar way
+comprehensive" profile also reports, all at `warning`: 18 `CA` (`CA1044`, `CA1051`, `CA2002`, `CA2011`,
+`CA2012`, `CA2019`, `CA2201`, `CA2241`, `CA2244`, `CA2245`, `CA2254`, `CA5350`, `CA5351`, `CA5358`, `CA5364`,
+`CA5379`, `CA5385`, `CA5397`), seven Meziantou (`MA0050`, `MA0067`, `MA0090`, `MA0113`, `MA0114`, `MA0172`,
+`MA0243`), `SA1120`, `SA1300`, `IDE0047` and `IDE0220`. They take the shipped config to 421 rules.
+
+- `CA2000`, `CA2100`, `CA5394` and `MA0182` were measured and left out as too noisy: 307, 28, 25 and 43
+  hits in five fleet repositories, mostly on correct code.
+- `CA1046` was left out because it rejects the `==` that `CA1036` and `MA0097` require.
+
 **Step 5 — the three `APB` rules**, at the default severities in section 3.
 
 ### 2.4 What deliberately stays local
@@ -229,10 +239,9 @@ day one.
 
 Every SonarQube C# rule that has fired in the fleet carries a Sonar verdict
 ([ADR-0008](adr/0008-cover-sonarqube-findings-with-the-house-ruleset-not-sonaranalyzer.md)). A
-*covered* rule names the house rule that enforces it in the build; a *signal* rule
-is agreed with but left to SonarQube; a *rejected* rule is not enforced, and its SonarQube issues are
-expected.
-A rule that fires without a row here is untriaged, and gets one.
+*covered* rule names the house rule that enforces it in the build; a *signal* rule is agreed with but
+left to SonarQube; a *rejected* rule is not enforced, and its SonarQube issues are expected. A rule
+that fires without a row here is untriaged, and gets one.
 
 | Sonar rule | Verdict | Covering rule or reason |
 |---|---|---|
@@ -247,12 +256,19 @@ A rule that fires without a row here is untriaged, and gets one.
 | `S2699` Tests should include assertions | signal | No equivalent; recognising every assertion library is SonarQube's strength |
 | `S2092` Cookies should have the "secure" flag | signal | `CA5382` and `CA5383` never fire on ASP.NET Core 3.0 or later: they only analyse calls through `Microsoft.AspNetCore.Http.Internal.ResponseCookies`, a type that version removed |
 | `S3330` Cookies should have the "HttpOnly" flag | signal | `CA5396` covers `System.Web` only |
-| `S8969` Null-forgiving operators should not be redundant | signal | `IDE0080` covers `!is` only; `MA0191` bans every `!` |
+| `S8969` Null-forgiving operators should not be redundant | covered | `IDE0370`, which found 13 of 15 open issues; silent where `GenerateDocumentationFile` is `true` |
 | `S3218` Inner class members should not shadow outer class static or type members | signal | No equivalent; `MA0084` covers locals only |
 | `S1192` String literals should not be duplicated | signal | No equivalent |
 | `S1075` URIs should not be hardcoded | signal | No equivalent; `CA1054`–`CA1056` concern string-typed URIs, not literals |
-| `S108` Nested blocks of code should not be left empty | signal | Partial only: `MA0090` (Info), and `MA0037`/`SA1106` for empty statements |
+| `S108` Nested blocks of code should not be left empty | signal | Partial only: `MA0090` for `else` and `finally`, and `MA0037`/`SA1106` for empty statements |
 | `S4136` Method overloads should be grouped together | signal | No equivalent; `SA1201`–`SA1204` order by kind, not overload |
+| `S2325` Methods and properties that don't access instance data should be static | covered | `CA1822` |
+| `S9415` Local functions should be marked "static" when they don't capture variables | covered | `IDE0062` |
+| `S3236` Caller information arguments should not be provided explicitly | rejected | Contradicts `MA0015`, which needs an explicit `nameof` when the checked value is a member of a parameter |
+| `S6672` Generic logger injection should match enclosing type | signal | `MA0180` matches it, but the fleet uses marker types as log categories on purpose |
+| `S6667` Logging in a catch clause should pass the caught exception as a parameter | signal | No equivalent |
+| `S4502` CSRF protections should not be disabled | signal | `CA5391` reports only where the project already uses an antiforgery attribute |
+| `S1135` Track uses of "TODO" tags | signal | Partial only: `MA0026` matches a `TODO` that starts a comment |
 
 `CA1849`, `CA1052`, `IDE0004`, `IDE0051`, `IDE0052` and `APB0006` join the house ruleset in 2.1.0;
 until then their rows are the plan, not the shipped config.

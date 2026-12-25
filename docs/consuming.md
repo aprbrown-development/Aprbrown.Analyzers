@@ -3,7 +3,7 @@
 One .NET coding standard, delivered as a NuGet package.
 
 It ships two things: six custom Roslyn analyzers (`APB0001`–`APB0006`), and — the larger half — a
-configuration that decides which **392 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
+configuration that decides which **421 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
 the .NET SDK's own `CA` and `IDE` analyzers are switched on.
 
 There is one universal ruleset. No profiles, no presets, no tiers to pick from, nothing to configure.
@@ -252,13 +252,13 @@ Nothing else. No runtime assembly, no `.props` or `.targets` you have to import 
 | Tier | Count | What is on |
 |---|---|---|
 | `APB` | 6 | The [custom rules](#the-custom-rules) below |
-| `Meziantou.Analyzer` | 105 | Every rule it enables by default *at a build-gating severity*, minus `MA0004` and `MA0016`, plus `MA0032` |
-| .NET SDK `CA` | 90 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods), `CA1052` (static holder types, at every accessibility) and 59 design, globalization, naming, maintainability and performance rules |
+| `Meziantou.Analyzer` | 112 | Every rule it enables by default *at a build-gating severity*, minus `MA0004` and `MA0016`, plus `MA0032` and seven that match SonarQube rules |
+| .NET SDK `CA` | 108 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods), `CA1052` (static holder types, at every accessibility), 59 design, globalization, naming, maintainability and performance rules, and 18 that match SonarQube rules, seven of them on cryptography |
 | Performance (`Meziantou.Analyzer` + `CA`) | 53 | 23 `Meziantou.Analyzer` and 30 `CA` rules whose rewrite keeps behaviour and costs less, raised to warning. [Mostly auto-fixable](#3-build-and-fix-what-it-reports) |
-| `StyleCop.Analyzers` | 35 | `SA1000`–`SA1028`, spacing, `SA1100`, needless `base.`, `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
-| `IDE` / naming | 103 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, braces around control-flow bodies, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, `CA1725`: an override keeps its base declaration's parameter names, at every accessibility, and most of the SDK's other style rules, `var` and file-scoped namespaces among them |
+| `StyleCop.Analyzers` | 37 | `SA1000`–`SA1028`, spacing, `SA1100`, needless `base.`, `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), `SA1120`, empty comments, `SA1300`, upper-case names, and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
+| `IDE` / naming | 105 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, braces around control-flow bodies, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, `CA1725`: an override keeps its base declaration's parameter names, at every accessibility, and most of the SDK's other style rules, `var` and file-scoped namespaces among them |
 
-392 rules in total. **387 are warnings and five are errors.**
+421 rules in total. **416 are warnings and five are errors.**
 
 [`docs/analyzer-rules/`](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/main/docs/analyzer-rules/README.md)
 lists every rule with an example, and marks the ones that are on. Some need more than their entry says:
@@ -267,6 +267,11 @@ lists every rule with an example, and marks the ones that are on. Some need more
   runs it in a build only there; elsewhere an editor reports it and a build does not. Turning that
   property on also turns on `CS1591`, which asks for documentation on every public member, so add
   `CS1591` to `NoWarn` if you do not want it.
+- **`IDE0370` (unnecessary `!`) is silent where `GenerateDocumentationFile` is `true`**, measured on
+  .NET SDK 10.0.405, so a project cannot gate on it and `IDE0005` in the same build.
+- **`CA5350` and `CA5351` report every use of SHA-1, MD5, DES and Triple DES**, including one a protocol
+  or file format requires. Suppress it at that call, with the reason.
+- **`IDE0047` keeps the parentheses `IDE0048` asks for** and removes the rest.
 - **`IDE0007` asks for `var` everywhere**, built-in types included. Delete any `csharp_style_var_*`
   lines of your own.
 - **`IDE2001` reports a block on one line as well**, such as `() => { A(); B(); }`.

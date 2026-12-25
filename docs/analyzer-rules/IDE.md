@@ -11,7 +11,7 @@ Most follow an `.editorconfig` option as well as a severity. An entry names the 
 [About these documents](README.md)
 
 <!-- index:start -->
-102 of 123 rules are enabled.
+104 of 123 rules are enabled.
 
 | Rule | Title | Enabled | Fixed by `dotnet format` | Vendor default |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ Most follow an `.editorconfig` option as well as a severity. An entry names the 
 | [IDE0044](#ide0044-add-readonly-modifier) | Add readonly modifier | ✅ `warning` | yes | `silent` |
 | [IDE0045](#ide0045-convert-to-conditional-expression) | Convert to conditional expression | ⛔ by [APB0006](APB.md#apb0006-do-not-nest-conditional-expressions) | yes | `silent` |
 | [IDE0046](#ide0046-convert-to-conditional-expression) | Convert to conditional expression | ⛔ by [APB0006](APB.md#apb0006-do-not-nest-conditional-expressions) | yes | `silent` |
-| [IDE0047](#ide0047-remove-unnecessary-parentheses) | Remove unnecessary parentheses |  | yes | `silent` |
+| [IDE0047](#ide0047-remove-unnecessary-parentheses) | Remove unnecessary parentheses | ✅ `warning` | yes | `silent` |
 | [IDE0048](#ide0048-add-parentheses-for-clarity) | Add parentheses for clarity | ✅ `warning` | yes | `silent` |
 | [IDE0049](#ide0049-use-language-keywords-instead-of-framework-type-names-for-type-references) | Use language keywords instead of framework type names for type references | ✅ `warning` | yes | `silent` |
 | [IDE0051](#ide0051-remove-unused-private-members) | Remove unused private members | ✅ `warning` | yes | `silent` |
@@ -101,7 +101,7 @@ Most follow an `.editorconfig` option as well as a severity. An entry names the 
 | [IDE0200](#ide0200-remove-unnecessary-lambda-expression) | Remove unnecessary lambda expression | ✅ `warning` | yes | `silent` |
 | [IDE0210](#ide0210-convert-to-top-level-statements) | Convert to top-level statements | ✅ `warning` | yes | `silent` |
 | [IDE0211](#ide0211-convert-to-programmain-style-program) | Convert to 'Program.Main' style program |  | yes | `silent` |
-| [IDE0220](#ide0220-add-explicit-cast) | Add explicit cast |  | yes | `silent` |
+| [IDE0220](#ide0220-add-explicit-cast) | Add explicit cast | ✅ `warning` | yes | `silent` |
 | [IDE0221](#ide0221-add-explicit-cast) | Add explicit cast |  | yes | `silent` |
 | [IDE0230](#ide0230-use-utf-8-string-literal) | Use UTF-8 string literal | ✅ `warning` | yes | `silent` |
 | [IDE0240](#ide0240-remove-redundant-nullable-directive) | Remove redundant nullable directive | ✅ `warning` | yes | `silent` |
@@ -1528,6 +1528,8 @@ public static class Shipping
 ```
 
 ## IDE0047: Remove unnecessary parentheses
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
@@ -3060,6 +3062,8 @@ internal class Program
 ```
 
 ## IDE0220: Add explicit cast
+
+✅ **Enabled** at `warning`
 
 - **Fixed by `dotnet format`:** yes
 - **Vendor default:** `silent`
