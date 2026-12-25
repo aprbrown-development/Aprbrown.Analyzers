@@ -37,6 +37,32 @@ number, from the highest bump any of them demands, and renames the heading to it
 The entry for a vendor analyzer version change links that vendor's release notes, since the
 detection changes it brings are the vendor's to describe.
 
+## Unreleased
+
+`MA0016`, which asked public signatures for a collection abstraction instead of `List<T>` or
+`Dictionary<TKey, TValue>`, leaves the ruleset. Nothing new is reported, so a build that was green on
+`4.0.0` stays green. The ruleset is now 392 rules, 387 of them warnings and five errors.
+
+### Fails a green build — by design
+
+_Nothing. No rule is added and no severity is raised._
+
+### Fails a green build — silently
+
+_Nothing. No rule reports anything it did not report on `4.0.0`._
+
+### Voids config you own
+
+- **`MA0016` (prefer a collection abstraction) is no longer on.** A public or protected signature may
+  name a concrete collection such as `List<T>`. Any `#pragma warning disable MA0016` or
+  `dotnet_diagnostic.MA0016.severity` line you added to silence it no longer does anything and can go. To
+  keep the rule, set `dotnet_diagnostic.MA0016.severity = warning` in your `.editorconfig`.
+
+### Cannot fail a green build
+
+- **The install guide no longer counts `MA0016`** in its tier table and totals. See
+  [the rules](docs/consuming.md#the-rules).
+
 ## 4.0.0
 
 The analyzers are now built against Roslyn 5.9 instead of 5.0, so the minimum toolchain rises to

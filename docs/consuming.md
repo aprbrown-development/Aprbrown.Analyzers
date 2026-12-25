@@ -3,7 +3,7 @@
 One .NET coding standard, delivered as a NuGet package.
 
 It ships two things: six custom Roslyn analyzers (`APB0001`–`APB0006`), and — the larger half — a
-configuration that decides which **393 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
+configuration that decides which **392 rules** from `Meziantou.Analyzer`, `StyleCop.Analyzers` and
 the .NET SDK's own `CA` and `IDE` analyzers are switched on.
 
 There is one universal ruleset. No profiles, no presets, no tiers to pick from, nothing to configure.
@@ -252,13 +252,13 @@ Nothing else. No runtime assembly, no `.props` or `.targets` you have to import 
 | Tier | Count | What is on |
 |---|---|---|
 | `APB` | 6 | The [custom rules](#the-custom-rules) below |
-| `Meziantou.Analyzer` | 106 | Every rule it enables by default *at a build-gating severity*, minus `MA0004`, plus `MA0032` |
+| `Meziantou.Analyzer` | 105 | Every rule it enables by default *at a build-gating severity*, minus `MA0004` and `MA0016`, plus `MA0032` |
 | .NET SDK `CA` | 90 | The rules the SDK enables by default as build warnings or errors, plus `CA1849` (blocking calls in async methods), `CA1052` (static holder types, at every accessibility) and 59 design, globalization, naming, maintainability and performance rules |
 | Performance (`Meziantou.Analyzer` + `CA`) | 53 | 23 `Meziantou.Analyzer` and 30 `CA` rules whose rewrite keeps behaviour and costs less, raised to warning. [Mostly auto-fixable](#3-build-and-fix-what-it-reports) |
 | `StyleCop.Analyzers` | 35 | `SA1000`–`SA1028`, spacing, `SA1100`, needless `base.`, `SA1107`, one statement per line, which [has a code fix](#3-build-and-fix-what-it-reports), and `SA1201`–`SA1204`, member ordering, which **have none**: [size them first](#3-build-and-fix-what-it-reports). This is not a StyleCop adoption |
 | `IDE` / naming | 103 | `_camelCase` private fields, `PascalCase` private statics, explicit accessibility modifiers, no `this.` qualification, braces around control-flow bodies, seven expression-bodied-member preferences, no redundant casts or unused or unread private members, `CA1725`: an override keeps its base declaration's parameter names, at every accessibility, and most of the SDK's other style rules, `var` and file-scoped namespaces among them |
 
-393 rules in total. **388 are warnings and five are errors.**
+392 rules in total. **387 are warnings and five are errors.**
 
 [`docs/analyzer-rules/`](https://github.com/aprbrown-development/Aprbrown.Analyzers/blob/main/docs/analyzer-rules/README.md)
 lists every rule with an example, and marks the ones that are on. Some need more than their entry says:
@@ -414,12 +414,14 @@ generates no documentation file.
   enforces. A comment trailing a line of code is a **trailing comment**. Whether a comment is
   justified is a judgment for review, and no rule checks it.
 
-### Two rules you might expect that are deliberately off
+### Three rules you might expect that are deliberately off
 
 - **`MA0004` (`ConfigureAwait`)** — its rationale, that ASP.NET Core installs no synchronization
   context, is simply false for a class library. If your repository is all-web, turn it on locally.
 - **`CA1707` (identifiers should not contain underscores)** — it would ban the underscores that the
   `_camelCase` private field convention requires.
+- **`MA0016` (prefer a collection abstraction)** — a public signature may name `List<T>` or another
+  concrete collection. If you publish a library and want abstractions there, turn it on locally.
 
 ### The list is a sealed allowlist
 

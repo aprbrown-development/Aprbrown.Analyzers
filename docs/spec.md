@@ -104,7 +104,7 @@ Derive against these pinned versions:
 Record each rule at **the severity the vendor assigns it**; read that value during generation rather
 than assuming `warning`. Then apply the steps below.
 
-**Step 1 — Meziantou: all 103 default-on rules, minus one, plus one.**
+**Step 1 — Meziantou: all 103 default-on rules, minus two, plus one.**
 
 Take every `Meziantou.Analyzer` rule with `isEnabledByDefault = true` — 103 rules, of which 100
 default to `Warning` and `MA0037`, `MA0039`, `MA0049` default to `Error`. Then:
@@ -229,8 +229,9 @@ day one.
 
 Every SonarQube C# rule that has fired in the fleet carries a Sonar verdict
 ([ADR-0008](adr/0008-cover-sonarqube-findings-with-the-house-ruleset-not-sonaranalyzer.md)). A
-*covered* rule names the house rule that enforces it in the build; a *rejected* rule is deactivated
-in the homelab "House ruleset" quality profile; a *signal* rule stays active there and nowhere else.
+*covered* rule names the house rule that enforces it in the build; a *signal* rule
+is agreed with but left to SonarQube; a *rejected* rule is not enforced, and its SonarQube issues are
+expected.
 A rule that fires without a row here is untriaged, and gets one.
 
 | Sonar rule | Verdict | Covering rule or reason |
