@@ -4,12 +4,12 @@
     ".NETStandard,Version=v2.0": {
       "Aprbrown.Analyzers": {
         "type": "Direct",
-        "requested": "[3.0.0, )",
-        "resolved": "3.0.0",
-        "contentHash": "y2HXlTC78UgbK80HpX7d6yiKv8ReRRZxf6yuUUHfvvo0zJtE41yeKVF3zPWBJfmmGiO+8a4j14EOrowjntxS4Q==",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "GtveWMrnsnBNKszWjxjTKDwpyl7pd2gmTf2gBiqR00ve7N3w53d5wxLz+1DzZvFZUEkvphKF07UC8jwzKwyw7w==",
         "dependencies": {
-          "Meziantou.Analyzer": "[3.0.354]",
-          "StyleCop.Analyzers": "[1.3.180]"
+          "Meziantou.Analyzer": "3.0.359",
+          "StyleCop.Analyzers": "1.3.180"
         }
       },
       "Microsoft.CodeAnalysis.Analyzers": {
@@ -128,8 +128,8 @@
       "Meziantou.Analyzer": {
         "type": "CentralTransitive",
         "requested": "[3.0.359, )",
-        "resolved": "3.0.354",
-        "contentHash": "YNLhRctGEHazSMLbG9mwHjt4Tyl7r2Qd/dZl4OclI0NO2t25M+ZrH/93rDfKKLcWhOGrUjYpBKJYazihnPeMDg=="
+        "resolved": "3.0.359",
+        "contentHash": "CBaezvN539ze4Sdr357ulqInzj5KpEWLNNDy+OGwLFPD64MWzG0cxylnuHteoTyFZd/97d8o8NB7qsxIfJL6TA=="
       },
       "StyleCop.Analyzers": {
         "type": "CentralTransitive",

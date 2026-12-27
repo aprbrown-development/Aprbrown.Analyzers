@@ -13,7 +13,7 @@
 
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="[5.9.0]" />
 
-    <PackageVersion Include="Aprbrown.Analyzers" Version="3.0.0" />
+    <PackageVersion Include="Aprbrown.Analyzers" Version="5.0.0" />
 
     <!-- The package carries these as dependencies, and pack copies each version into the nuspec as
          written: a minimum, which a consumer may raise with a reference of its own. -->
